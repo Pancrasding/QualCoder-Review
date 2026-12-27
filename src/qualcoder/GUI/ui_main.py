@@ -359,8 +359,8 @@ class Ui_MainWindow(object):
         if getattr(builtins, '_qc_review_lang', 'en') == 'zh':
             names = {'Code organiser': '编码整理图', 'Code text': '文本编码',
                      'Colour scheme': '配色方案', 'Code colour scheme': '编码配色方案',
-                     'Code categories': '编码分类', 'Coding': review.ui_text('编码'),
-                     'Files': review.ui_text('文件'), 'Manage': '管理', 'Settings': '设置'}
+                     'Code categories': '编码分类', 'Coding': '编码',
+                     'Files': '文件', 'Manage': '管理', 'Settings': '设置'}
             def _translate(context, label, *args):
                 if label in names:
                     return names[label]
