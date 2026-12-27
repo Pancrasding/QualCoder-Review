@@ -1,0 +1,49 @@
+name: Build desktop
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build.yml'
+      - 'requirements.txt'
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 55
+    env:
+      PYTHONPATH: src
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install -U pip
+          sed '/^--/d' requirements.txt > "$RUNNER_TEMP/mac.txt"
+          python -m pip install -r "$RUNNER_TEMP/mac.txt" > "$RUNNER_TEMP/install.log" || { tail -60 "$RUNNER_TEMP/install.log"; exit 1; }
+          python -m pip check
+          python -m pip freeze > mac-dependencies.txt
+      - name: Test and bundle
+        if: hashFiles('QualCoder-Review.spec') != ''
+        run: |
+          python -m unittest discover tests
+          python -m PyInstaller -y --clean QualCoder-Review.spec > "$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
+          APP=dist/QualCoder-Review.app
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict "$APP"
+          "$APP/Contents/MacOS/QualCoder-Review" --review-self-test
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "QualCoder-Review-macOS-$(uname -m).zip"
+          shasum -a 256 *.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-build
+          path: |
+            QualCoder-Review-macOS-*.zip
+            mac-dependencies.txt
+          compression-level: 0
+          retention-days: 7
