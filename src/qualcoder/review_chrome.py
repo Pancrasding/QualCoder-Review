@@ -77,7 +77,9 @@ class WindowHeader(C.QObject):
 
     def update_title(self):
         text = self.win.windowTitle()
-        width = max(0, min(self.win.width() // 3, self.win.width() - 590, 360))
+        # QMenuBar caches the width of its left corner during resize. A stable
+        # width keeps long project titles out of the click area of the first menu.
+        width = 290
         self.title.setFixedWidth(width)
         self.title.setTextFormat(Qt.TextFormat.PlainText)
         self.title.setText(self.title.fontMetrics().elidedText(text, Qt.TextElideMode.ElideRight, max(0, width - 12)))

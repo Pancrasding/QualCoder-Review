@@ -41,6 +41,16 @@ def verify():
     if hasattr(main, 'review_header'):
         assert main.review_header.title.isVisible()
         assert bar.actionGeometry(bar.actions()[0]).left() >= main.review_header.title.width()
+        main.resize(2300, 800)
+        main.setWindowTitle('QualCoder Review 18 · ' + 'Long title ' * 15)
+        application.processEvents()
+        assert main.review_header.title.geometry().right() < bar.actionGeometry(bar.actions()[0]).left()
+        main.review_header.max_button.click()
+        application.processEvents()
+        assert main.isMaximized()
+        main.review_header.max_button.click()
+        application.processEvents()
+        assert not main.isMaximized()
     main.close()
     assert review.ui_text('刷新') == 'Refresh'
     builtins._qc_review_lang = 'zh'
