@@ -2,7 +2,9 @@ name: Build desktop
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
+      - 'src/qualcoder/review_version.py'
       - '.github/workflows/build.yml'
       - 'requirements.txt'
 permissions:
@@ -16,8 +18,8 @@ jobs:
       QT_QPA_PLATFORM: offscreen
       PYTHONUTF8: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: pip
@@ -36,13 +38,14 @@ jobs:
           codesign --force --deep --sign - "$APP"
           codesign --verify --deep --strict "$APP"
           "$APP/Contents/MacOS/QualCoder-Review" --review-self-test
-          ditto -c -k --sequesterRsrc --keepParent "$APP" "QualCoder-Review-macOS-$(uname -m).zip"
+          tag=$(python src/qualcoder/review_version.py)
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "QualCoder-Review-$tag-macOS-$(uname -m).zip"
           shasum -a 256 *.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: mac-build
           path: |
-            QualCoder-Review-macOS-*.zip
+            QualCoder-Review-v*-macOS-*.zip
             mac-dependencies.txt
           compression-level: 0
           retention-days: 7
@@ -54,8 +57,8 @@ jobs:
       QT_QPA_PLATFORM: offscreen
       PYTHONUTF8: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: pip
@@ -76,14 +79,16 @@ jobs:
           $exe = 'dist/QualCoder-Review/QualCoder-Review.exe'
           $process = Start-Process -FilePath $exe -ArgumentList '--review-self-test' -PassThru -WindowStyle Hidden
           if (!$process.WaitForExit(180000) -or $process.ExitCode -ne 0) { throw 'Bundle test failed' }
-          7z a -tzip -mx=3 QualCoder-Review-Windows-x64.zip ./dist/QualCoder-Review
+          $tag = python src/qualcoder/review_version.py
+          if ((Get-Item $exe).VersionInfo.ProductVersion -ne $tag.Substring(1)) { throw 'Incorrect product version' }
+          7z a -tzip -mx=3 "QualCoder-Review-$tag-Windows-x64.zip" ./dist/QualCoder-Review
           if ($LASTEXITCODE) { exit 1 }
           Get-FileHash *.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: windows-build
           path: |
-            QualCoder-Review-Windows-x64.zip
+            QualCoder-Review-v*-Windows-x64.zip
             windows-dependencies.txt
           compression-level: 0
           retention-days: 7

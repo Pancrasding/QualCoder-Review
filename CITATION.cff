@@ -1,18 +1,24 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "Please cite this edition and the original QualCoder software listed in references."
+title: "QualCoder Review"
+version: "1.1"
+type: software
 authors:
-  - family-names: Curtain
-    given-names: Colin
-    orcid: https://orcid.org/0000-0001-5029-7541
-  - family-names: Dröge
-    given-names: Kai
-    family-names: Missaghieh--Poncet
-    given-names: Justin
-    family-names: Salomón
-    given-names: Lorenzo
-title: "QualCoder"
-version: 4.0 
-keywords: qualitative
-license: LGPL v3
-repository-code: https://github.com/ccbogel/QualCoder/releases/tag/4.0 [SOON]
-date-released: 2026-08-31 [SOON]
+  - name: Pancrasding
+repository-code: https://github.com/Pancrasding/QualCoder-Review
+license: LGPL-3.0-or-later
+references:
+  - type: software
+    title: "QualCoder"
+    version: "4.0"
+    repository-code: https://github.com/ccbogel/QualCoder
+    authors:
+      - family-names: Curtain
+        given-names: Colin
+        orcid: https://orcid.org/0000-0001-5029-7541
+      - family-names: Dröge
+        given-names: Kai
+      - family-names: Missaghieh--Poncet
+        given-names: Justin
+      - family-names: Salomón
+        given-names: Lorenzo

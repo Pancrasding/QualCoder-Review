@@ -25,6 +25,7 @@ https://qualcoder.org/
 import base64
 import datetime
 import gettext
+from qualcoder import review_version
 import json  # To get the latest GitHub release information
 import logging
 from logging.handlers import RotatingFileHandler
@@ -3194,31 +3195,19 @@ Click "Yes" to start now.')
     def get_latest_github_release(self):
         """ Get latest github release. Some issues on some platforms, so in try except. """
 
-        self.ui.textEdit.append(_("This version: ") + "QualCoder Review 18 · " + self.app.version)
-        if "beta" in self.app.version.lower():
-            self.ui.textEdit.append(self.app.citation.split('Retrieved')[0])
-            return
+        self.ui.textEdit.append(_("This version: ") + review_version.TITLE)
         try:
-            _json = json.loads(urllib.request.urlopen(urllib.request.Request(
-                'https://api.github.com/repos/ccbogel/QualCoder/releases/latest',
-                headers={'Accept': 'application/vnd.github.v3+json'},
-            )).read())
-            release_version_number = _json['name'].split()[1]
-            tmp_release_num = release_version_number.split('.', 1)
-            release_num = float(tmp_release_num[0] + '.' + tmp_release_num[1].replace('.', ''))
-            temp_this_version = self.app.version.replace("QualCoder", "")
-            tmp_this_version_num = temp_this_version.split('.', 1)
-            this_version_num = float(tmp_this_version_num[0] + '.' + tmp_this_version_num[1].replace('.', ''))
-            if release_num > this_version_num:
-                html = '<span style="color:red">' + _("Newer release available: ") + _json['name'] + '</span>'
-                self.ui.textEdit.append(html)
-                html = f'<span style="color:red">{_json["html_url"]}</span><br />'
-                self.ui.textEdit.append(html)
-            elif str(release_num) == str(this_version_num):
-                self.ui.textEdit.append(_("Latest Release: ") + _json['name'])
-                self.ui.textEdit.append(_json['html_url'] + "\n")
-            else:
-                self.ui.textEdit.append(_("This version may be a pre-release version."))
+            request = urllib.request.Request(
+                f'https://api.github.com/repos/{review_version.REPOSITORY}/releases/latest',
+                headers={'Accept': 'application/vnd.github.v3+json'})
+            with urllib.request.urlopen(request, timeout=4) as response:
+                tag = json.load(response)['tag_name']
+            latest = review_version.release_number(tag)
+            current = review_version.release_number(review_version.TAG)
+            if latest and latest >= current:
+                label = _("Newer release available: ") if latest > current else _("Latest Release: ")
+                self.ui.textEdit.append(label + "QualCoder Review " + tag[1:])
+                self.ui.textEdit.append(f"https://github.com/{review_version.REPOSITORY}/releases/tag/{tag}\n")
         except Exception as err:
             print(err)
             logger.warning(str(err))
@@ -3241,6 +3230,7 @@ def gui():
     QtWidgets.QApplication.setAttribute(
         QtCore.Qt.ApplicationAttribute.AA_DontCreateNativeWidgetSiblings)
     app = QtWidgets.QApplication(sys.argv)
+    app.setApplicationVersion(review_version.VERSION)
     app._qc_installed_translators = []
     # Noto Sans - for general application
     install_noto_sans()

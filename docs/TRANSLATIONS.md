@@ -1,8 +1,8 @@
 # Language maintenance
 
-English is the source language. The Settings selector exposes English and Simplified Chinese. Review 18 uses the two compiled resources from this repository so an older language ZIP does not silently replace them.
+English is the source language. The Settings selector exposes English and Simplified Chinese. Review 1.1 uses the two compiled resources from this repository so an older language ZIP does not silently replace them.
 
-| Source | Runtime | Review 18 audit |
+| Source | Runtime | Review 1.1 audit |
 | --- | --- | --- |
 | zh.po | zh.mo via GNU gettext | 3,160 active entries checked, 1,216 enabled |
 | zh.ts | zh.qm via Qt Linguist | 1,028 messages checked, 712 enabled |

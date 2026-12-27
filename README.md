@@ -1,6 +1,6 @@
 # QualCoder Review
 
-**Review 18** · [Downloads / 下载](https://github.com/Pancrasding/QualCoder-Review/releases) · [English guide](docs/README.md) · [中文使用手册](docs/README.zh-CN.md) · [Build checks](https://github.com/Pancrasding/QualCoder-Review/actions/workflows/build.yml)
+**QualCoder Review 1.1** · [Downloads / 下载](https://github.com/Pancrasding/QualCoder-Review/releases) · [English guide](docs/README.md) · [中文使用手册](docs/README.zh-CN.md) · [Build checks](https://github.com/Pancrasding/QualCoder-Review/actions/workflows/build.yml)
 
 An independent English and Simplified Chinese edition of [QualCoder 4.0](https://github.com/ccbogel/QualCoder/tree/4.0) for qualitative research.
 
@@ -11,6 +11,12 @@ I’m a PhD student in human geography and urban planning. I used **vibe coding*
 My thanks to Colin Curtain, the QualCoder developers, translators and community for their work. This is an independent modification, with no claim of endorsement. See the [original manual](https://qualcoder.org/), [upstream introduction](UPSTREAM.md) and [LGPL licence](LICENSE.txt).
 
 Based on upstream tag 4.0, commit `b95e021c93eb29a646ee7a8de196c281b7890ddf`. The modifications are distributed under LGPL-3.0-or-later.
+
+## Versions / 版本
+
+**Review** refers to revisiting excerpts and checking codes against the transcript. This edition has its own release numbers. [Review 18](https://github.com/Pancrasding/QualCoder-Review/releases/tag/v4.0-review.18) used the old build count. **1.1** succeeds it. A fix can be released as **1.1.1**, a feature update as **1.2** and a major change as **2.0**.
+
+**Review** 指回看原文、复核编码。**1.1** 接续原先按开发轮次命名的 Review 18。后续修复用 **1.1.1**，新增功能用 **1.2**，重大改版用 **2.0**。原版 QualCoder 的版本号单独保留，方便查阅和引用。
 
 ## A typical workflow
 

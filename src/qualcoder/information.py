@@ -157,7 +157,8 @@ class DialogInformation(QtWidgets.QDialog):
         self.information = ""
         self.setWindowTitle(title)
         if html_string == "":
-            about_modifed = about.replace("qualcoder_version", app.version)
+            from qualcoder.review_version import TITLE
+            about_modifed = about.replace("qualcoder_version", TITLE + "<br>" + app.version)
             about_modifed = about_modifed.replace("qualcoder_citation", app.citation)
             self.setHtml(about_modifed)
         else:

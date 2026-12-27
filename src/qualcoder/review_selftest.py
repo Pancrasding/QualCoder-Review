@@ -1,4 +1,5 @@
 """Offline Review bundle checks using only a temporary directory."""
+from qualcoder.review_version import TITLE
 import builtins
 import gettext
 from pathlib import Path
@@ -32,7 +33,7 @@ def verify():
     main = W.QMainWindow()
     bar = main.menuBar()
     bar.addMenu('Project')
-    main.setWindowTitle('QualCoder Review 18')
+    main.setWindowTitle(TITLE)
     install(main, SimpleNamespace(menubar=bar, horizontalLayout=W.QHBoxLayout()))
     main.resize(1300, 720)
     main.show()
@@ -42,7 +43,7 @@ def verify():
         assert main.review_header.title.isVisible()
         assert bar.actionGeometry(bar.actions()[0]).left() >= main.review_header.title.width()
         main.resize(2300, 800)
-        main.setWindowTitle('QualCoder Review 18 · ' + 'Long title ' * 15)
+        main.setWindowTitle(TITLE + ' · ' + 'Long title ' * 15)
         application.processEvents()
         assert main.review_header.title.geometry().right() < bar.actionGeometry(bar.actions()[0]).left()
         main.review_header.max_button.click()
@@ -84,4 +85,4 @@ def verify():
         draft.timer.stop()
         graph.deleteLater()
         application.processEvents()
-    print('Review 18 bundle checks passed')
+    print(TITLE + ' bundle checks passed')

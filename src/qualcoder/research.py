@@ -1652,7 +1652,7 @@ def organizer_setup(o):
 
 def main_menu(ui,window):
     def title_changed(title):
-        prefix='QualCoder Review 18'
+        from qualcoder.review_version import TITLE as prefix
         if title.startswith(prefix):return
         project=title.removeprefix('QualCoder').strip()
         window.setWindowTitle(prefix+(' · '+project if project else ''))
@@ -1666,7 +1666,7 @@ def main_menu(ui,window):
         action.setEnabled(ui.actionCode_organiser.isEnabled())
         ui.actionCode_organiser.changed.connect(lambda a=action:a.setEnabled(ui.actionCode_organiser.isEnabled()))
 
-"""Code-level flags and text memo views for QualCoder Review 2."""
+"""Code-level flags and text memo views for QualCoder Review."""
 from collections import defaultdict
 from PyQt6 import QtCore as C, QtGui as G, QtWidgets as W
 from html import escape

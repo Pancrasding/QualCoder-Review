@@ -1,4 +1,4 @@
-# QualCoder Review 18 user guide
+# QualCoder Review 1.1 user guide
 
 [简体中文](README.zh-CN.md) · [Downloads and release notes](https://github.com/Pancrasding/QualCoder-Review/releases) · [Original QualCoder manual](https://qualcoder.org/) · [Report an issue](https://github.com/Pancrasding/QualCoder-Review/issues)
 
@@ -8,7 +8,7 @@ This guide supplements the QualCoder 4.0 manual. It follows an interview project
 
 - **Windows x64** — Extract the entire ZIP and open QualCoder-Review.exe. Keep the _internal folder beside it. Drag the title or unused menu space to move the window. Double-click the title to maximise or restore. Set the environment variable `QUALCODER_NATIVE_FRAME=1` before launching if you need the standard Windows frame.
 - **macOS** — Choose the archive matching your processor. An arm64 build is for Apple silicon. Extract it, move the .app to Applications and use the system menu bar at the top of the screen. See the release notes for signing and test coverage.
-- **Language** — A fresh installation starts in English. Choose **Project → Settings → Language**, select English or 简体中文 and restart. Review 18 reuses Review 17 settings. Some untranslated upstream prompts appear in English. Changing language leaves your research material intact.
+- **Language** — A fresh installation starts in English. Choose **Project → Settings → Language**, select English or 简体中文 and restart. Version 1.1 keeps settings from Review 17 and 18. Some untranslated upstream prompts appear in English. Changing language leaves your research material intact.
 - **Projects** — Create a project from Project or open an existing .qda folder. To make a named copy, apply pending edits, close the project and copy the entire folder. Keep the .qda suffix and back up any externally linked media separately. Open the copy to check file and code counts and inspect a few excerpts.
 
 ## 2. Try a small interview project

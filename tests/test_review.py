@@ -4,6 +4,14 @@ from qualcoder.review_selftest import verify
 
 
 class ReviewChecks(unittest.TestCase):
+    def test_release_numbers(self):
+        from qualcoder.review_version import release_number, TAG, TITLE
+        self.assertIsNotNone(release_number(TAG))
+        self.assertTrue(TITLE.endswith(TAG[1:]))
+        self.assertIsNone(release_number('v4.0-review.18'))
+        self.assertGreater(release_number('v1.10'), release_number('v1.9.1'))
+        self.assertEqual(release_number('v1.1'), release_number('v1.1.0'))
+
     def test_bundle(self):
         verify()
 

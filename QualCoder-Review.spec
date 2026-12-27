@@ -1,6 +1,28 @@
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import collect_data_files, copy_metadata, collect_submodules
 import sys
+from runpy import run_path
+
+release = run_path('src/qualcoder/review_version.py')
+version = release['VERSION']
+numeric = release['release_number'](release['TAG']) + (0,)
+win_version = None
+if sys.platform == 'win32':
+    from PyInstaller.utils.win32.versioninfo import (
+        VSVersionInfo, FixedFileInfo, StringFileInfo, StringTable, StringStruct,
+        VarFileInfo, VarStruct)
+    win_version = VSVersionInfo(
+        ffi=FixedFileInfo(filevers=numeric, prodvers=numeric, fileType=1),
+        kids=[
+            StringFileInfo([StringTable('040904B0', [
+                StringStruct('FileDescription', release['TITLE']),
+                StringStruct('FileVersion', version),
+                StringStruct('ProductName', 'QualCoder Review'),
+                StringStruct('ProductVersion', version),
+                StringStruct('OriginalFilename', 'QualCoder-Review.exe'),
+            ])]),
+            VarFileInfo([VarStruct('Translation', [1033, 1200])]),
+        ])
 sys.setrecursionlimit(sys.getrecursionlimit() * 5)
 
 block_cipher = None
@@ -79,6 +101,7 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    version=win_version,
     icon='qualcoder.png'
 )
 
@@ -98,4 +121,6 @@ if sys.platform == "darwin":
     app = BUNDLE(coll,
              name='QualCoder-Review.app',
              icon='src/qualcoder/GUI/qualcoder.icns',
+             version=version,
+             info_plist={'CFBundleShortVersionString': version, 'CFBundleVersion': version},
              bundle_identifier='io.github.pancrasding.qualcoderreview')

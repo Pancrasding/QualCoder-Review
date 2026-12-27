@@ -1,4 +1,4 @@
-# QualCoder Review 18 使用手册
+# QualCoder Review 1.1 使用手册
 
 [English](README.md) · [下载与版本说明](https://github.com/Pancrasding/QualCoder-Review/releases) · [QualCoder 原版手册](https://qualcoder.org/) · [反馈问题](https://github.com/Pancrasding/QualCoder-Review/issues)
 
@@ -8,7 +8,7 @@
 
 - **Windows x64**　完整解压 Windows 压缩包，打开文件夹里的 QualCoder-Review.exe。保留同目录的 _internal 文件夹。窗口第一行是版本、项目名、菜单和窗口按钮。拖动标题或菜单间的空白可移动窗口，双击可最大化或还原。需要系统标题栏时，可在启动前设置环境变量 QUALCODER_NATIVE_FRAME=1。
 - **macOS**　下载与处理器匹配的包。arm64 适用于 Apple 芯片。解压后将 .app 拖入“应用程序”。激活窗口后从屏幕顶部的系统菜单栏访问各项功能。发布说明标明签名与验证范围。
-- **语言**　首次启动为英文。打开 **Project → Settings**，将 **Language** 设为“简体中文”，确认并完全退出后重开。改回英文也是同样的步骤。Review 18 沿用 Review 17 的设置。界面语言不会翻译访谈或编码内容。部分未校订的原版提示仍用英文。
+- **语言**　首次启动为英文。打开 **Project → Settings**，将 **Language** 设为“简体中文”，确认并完全退出后重开。改回英文也是同样的步骤。1.1 沿用 Review 17 和 18 的设置。界面语言不会翻译访谈或编码内容。部分未校订的原版提示仍用英文。
 - **项目**　在“项目”菜单新建项目或打开已有的 .qda 文件夹。要换名字或保留一个副本，先正式保存整理、关闭项目，再复制整个 .qda 文件夹，为副本改名并保留 .qda 后缀。打开副本核对文件数、编码数和几段原文。外部链接的音视频需要另行备份。
 
 初次练习可用两份虚构文本，命名为 I1 和 I2。I1 写“我骑车去上课，雨天改乘公交。”，I2 写“下雨的时候，我会坐公交去学校。”。在 **管理 → 文件** 中导入，打开 **编码 → 文本编码**，选择 I1。

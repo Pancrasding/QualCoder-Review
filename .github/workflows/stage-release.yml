@@ -28,7 +28,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$RUN_ID" =~ ^[0-9]+$ && "$TAG" =~ ^v[0-9]+\.[0-9]+-review\.[0-9]+$ ]]
+          [[ "$RUN_ID" =~ ^[0-9]+$ && "$TAG" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
           gh api "repos/$GH_REPO/actions/runs/$RUN_ID" > run.json
           jq -e --arg repo "$GH_REPO" '.conclusion == "success" and .path == ".github/workflows/build.yml" and .head_branch == "main" and .head_repository.full_name == $repo and (.event == "push" or .event == "workflow_dispatch")' run.json
           revision=$(jq -r .head_sha run.json)
@@ -43,10 +43,11 @@ jobs:
         run: |
           from pathlib import Path
           from zipfile import ZipFile
-          import hashlib, plistlib, re
+          import hashlib, os, plistlib, re
+          tag = os.environ['TAG']
           packages = {
-              'windows/QualCoder-Review-Windows-x64.zip': 'QualCoder-Review/QualCoder-Review.exe',
-              'mac/QualCoder-Review-macOS-arm64.zip': 'QualCoder-Review.app/Contents/MacOS/QualCoder-Review'
+              f'windows/QualCoder-Review-{tag}-Windows-x64.zip': 'QualCoder-Review/QualCoder-Review.exe',
+              f'mac/QualCoder-Review-{tag}-macOS-arm64.zip': 'QualCoder-Review.app/Contents/MacOS/QualCoder-Review'
           }
           with open('SHA256SUMS.txt', 'w') as checksums:
               for archive, exe in packages.items():
@@ -59,11 +60,13 @@ jobs:
                       if archive.startswith('mac/'):
                           base = 'QualCoder-Review.app/Contents/'
                           assert base + '_CodeSignature/CodeResources' in z.namelist()
-                          assert plistlib.loads(z.read(base + 'Info.plist'))['CFBundleIdentifier'] == 'io.github.pancrasding.qualcoderreview'
+                          info = plistlib.loads(z.read(base + 'Info.plist'))
+                          assert info['CFBundleShortVersionString'] == tag[1:]
+                          assert info['CFBundleIdentifier'] == 'io.github.pancrasding.qualcoderreview'
                   with open(archive, 'rb') as f:
                       checksum = hashlib.file_digest(f, 'sha256').hexdigest()
                   print(checksum, Path(archive).name, sep='  ', file=checksums)
       - name: Stage verified packages without publishing
         run: |
           cat SHA256SUMS.txt
-          gh release upload "$TAG" windows/QualCoder-Review-Windows-x64.zip mac/QualCoder-Review-macOS-arm64.zip SHA256SUMS.txt
+          gh release upload "$TAG" "windows/QualCoder-Review-$TAG-Windows-x64.zip" "mac/QualCoder-Review-$TAG-macOS-arm64.zip" SHA256SUMS.txt
