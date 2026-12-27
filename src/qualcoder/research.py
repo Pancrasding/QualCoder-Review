@@ -295,7 +295,7 @@ REVIEW_EN = {
     '编码 Memo 或当前范围内的文本片段 Memo，忽略空白内容。': 'Non-blank code or excerpt memos in scope.',
     '刷新并整理': 'Refresh and arrange',
     '按当前层级重排节点，保留未保存的修改和缩放': 'Arrange by hierarchy. Keep edits and zoom.',
-    '编码整理图上次刷新\u3000': 'Diagram last refreshed  ',
+    '编码整理图上次刷新\u3000': 'Refreshed  ',
     '图中有未保存的修改，请先按 Apply 保存。当前视图已保留。': 'Save changes first. The current view is retained.',
     '虚线': 'Dashed',
     '没有符合条件的编码': 'No matching codes',
@@ -1652,7 +1652,7 @@ def organizer_setup(o):
 
 def main_menu(ui,window):
     def title_changed(title):
-        prefix='QualCoder Review 17'
+        prefix='QualCoder Review 18'
         if title.startswith(prefix):return
         project=title.removeprefix('QualCoder').strip()
         window.setWindowTitle(prefix+(' · '+project if project else ''))

@@ -18,9 +18,30 @@ def verify():
     app = App.__new__(App)
     assert app.get_initial_language_code() == 'en'
     assert [k for k, _ in app.get_builtin_language_labels()] == ['en', 'zh']
-    assert QtCore.QTranslator().load(app.get_language_file_path('zh', 'qm'))
+    qt_labels = QtCore.QTranslator()
+    assert qt_labels.load(app.get_language_file_path('zh', 'qm'))
+    assert qt_labels.translate('MainWindow', 'Action Log') == '日志'
+    assert qt_labels.translate('MainWindow', 'AI') == 'AI'
+    assert qt_labels.translate('MainWindow', 'Code organiser') == '编码整理图'
     with open(app.get_language_file_path('zh', 'mo'), 'rb') as handle:
-        assert gettext.GNUTranslations(handle).gettext('Cancel') == '取消'
+        labels = gettext.GNUTranslations(handle)
+        assert labels.gettext('Cancel') == '取消'
+        assert labels.gettext('AI: Ready') == 'AI 就绪'
+        assert labels.gettext('AI: Checked all documents, memory is up to date.') == 'AI 已检查全部文件，索引已是最新。'
+    from qualcoder.review_chrome import install
+    main = W.QMainWindow()
+    bar = main.menuBar()
+    bar.addMenu('Project')
+    main.setWindowTitle('QualCoder Review 18')
+    install(main, SimpleNamespace(menubar=bar, horizontalLayout=W.QHBoxLayout()))
+    main.resize(1300, 720)
+    main.show()
+    application.processEvents()
+    assert bar.actions()[0].text() == 'Project'
+    if hasattr(main, 'review_header'):
+        assert main.review_header.title.isVisible()
+        assert bar.actionGeometry(bar.actions()[0]).left() >= main.review_header.title.width()
+    main.close()
     assert review.ui_text('刷新') == 'Refresh'
     builtins._qc_review_lang = 'zh'
     try:
@@ -53,4 +74,4 @@ def verify():
         draft.timer.stop()
         graph.deleteLater()
         application.processEvents()
-    print('Review 17 bundle checks passed')
+    print('Review 18 bundle checks passed')

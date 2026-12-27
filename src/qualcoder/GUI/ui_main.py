@@ -355,17 +355,6 @@ class Ui_MainWindow(object):
 
     def retranslateUi(self, MainWindow):
         _translate = QtCore.QCoreApplication.translate
-        import builtins
-        if getattr(builtins, '_qc_review_lang', 'en') == 'zh':
-            names = {'Code organiser': '编码整理图', 'Code text': '文本编码',
-                     'Colour scheme': '配色方案', 'Code colour scheme': '编码配色方案',
-                     'Code categories': '编码分类', 'Coding': '编码',
-                     'Files': '文件', 'Manage': '管理', 'Settings': '设置'}
-            def _translate(context, label, *args):
-                if label in names:
-                    return names[label]
-                return QtCore.QCoreApplication.translate(context, label, *args)
-
         MainWindow.setWindowTitle(_translate("MainWindow", "QualCoder"))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_action_log), _translate("MainWindow", "Action Log"))
         self.textBrowser_manage.setPlainText(_translate("MainWindow", "Select an option from the Manage menu"))

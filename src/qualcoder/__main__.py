@@ -343,11 +343,8 @@ class MainWindow(QtWidgets.QMainWindow):
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
         self.init_placeholder_tab_layouts()
-        # Test of macOS menu bar
-        if self.app.settings['stylesheet'] == "native":
-            self.ui.menubar.setNativeMenuBar(True)
-        else:
-            self.ui.menubar.setNativeMenuBar(False)
+        from qualcoder.review_chrome import install
+        install(self, self.ui)
         self.get_latest_github_release()
         try:
             # Restore main window geometry (size, position, maximized state) from config
@@ -1215,28 +1212,34 @@ Click "Yes" to start now.')
     def settings_report(self, swith_to_action_log: bool = True):
         """ Display general settings and project summary """
 
+        def value_label(value):
+            if self.app.settings['language'] == 'zh':
+                return {'True': '是', 'False': '否', 'zh': '简体中文', 'native': '跟随系统',
+                        'dark': '深色', 'light': '浅色'}.get(str(value), value)
+            return value
+
         self.ui.textEdit.append("<h1>" + _("Settings") + "</h1>")
         msg = "<p>" + _("Coder") + f": {self.app.settings['codername']}<br />"
         msg += _("Font") + f": {self.app.settings['font']} {self.app.settings['fontsize']} | "
         msg += _("Tree font size") + f": {self.app.settings['treefontsize']}<br />"
         msg += _("Working directory") + f": {self.app.settings['directory']}<br />"
-        msg += _("Language") + f": {self.app.settings['language']} | "
-        msg += _("Show IDs") + f": {self.app.settings['showids']}<br />"
+        msg += _("Language") + f": {value_label(self.app.settings['language'])} | "
+        msg += _("Show IDs") + f": {value_label(self.app.settings['showids'])}<br />"
         msg += _("Timestamp format") + f": {self.app.settings['timestampformat']} | "
         msg += _("Speaker name format") + f": {self.app.settings['speakernameformat']}<br />"
         msg += _("Report text context characters: ") + f"{self.app.settings['report_text_context_characters']}<br /> "
-        msg += _("Style") + f": {self.app.settings['stylesheet']}<br />"
-        msg += _("Backup on open") + f": {self.app.settings['backup_on_open']} | "
-        msg += _("Backup AV files") + f": {self.app.settings['backup_av_files']}<br />"
+        msg += _("Style") + f": {value_label(self.app.settings['stylesheet'])}<br />"
+        msg += _("Backup on open") + f": {value_label(self.app.settings['backup_on_open'])} | "
+        msg += _("Backup AV files") + f": {value_label(self.app.settings['backup_av_files'])}<br />"
         if self.app.settings['ai_enable'] == 'True':
             msg += _("AI integration is enabled")
         else:
             msg += _("AI integration is disabled")
         ai_permissions = self.app.settings.get('ai_permissions', 1)
         ai_permissions_labels = {
-            0: 'Read-only',
-            1: 'Sandboxed',
-            2: 'Full access'
+            0: _('Read-only'),
+            1: _('Sandboxed'),
+            2: _('Full access')
         }
         msg += " | " + _("AI permissions") + f": {ai_permissions_labels.get(ai_permissions, ai_permissions)}</p>"
         self.ui.textEdit.append(msg)
@@ -2928,7 +2931,8 @@ Click "Yes" to start now.')
         text_res = self.app.get_text_filenames()
         image_res = self.app.get_image_filenames()
         av_res = self.app.get_av_filenames()
-        msg += _("Files: ") + f"{files_res[0]} | Text files: {len(text_res)} | Image files: {len(image_res)} | AV files: {len(av_res)}<br />"
+        msg += (f"{_('Files: ')}{files_res[0]} | {_('Text files: ')}{len(text_res)} | "
+                f"{_('Image files: ')}{len(image_res)} | {_('AV files: ')}{len(av_res)}<br />")
         sql = "select count(caseid) from cases"
         cur.execute(sql)
         res = cur.fetchone()
@@ -2952,11 +2956,11 @@ Click "Yes" to start now.')
         cur.execute("select name from source where id=?", [result[4]])
         bookmark_filename = cur.fetchone()
         if bookmark_filename is not None and result[5] is not None:
-            msg += f"Text Bookmark: {bookmark_filename[0]}, position: {result[5]}<br />"
+            msg += f"{_('Text bookmark')} · {bookmark_filename[0]} · {_('Position')} {result[5]}<br />"
         cur.execute("select name from source where id=?", [result[6]])
         avbookmark_filename = cur.fetchone()
         if avbookmark_filename is not None and result[6] is not None:
-            msg += f"A/V Bookmark: {avbookmark_filename[0]}, Milliseconds: {result[7]}, Text position: {result[8]}<br />"
+            msg += f"{_('Media bookmark')} · {avbookmark_filename[0]} · {result[7]} ms · {_('Position')} {result[8]}<br />"
         bad_links = self.app.check_bad_file_links()
         if bad_links:
             span = '<span style="color:red">'
@@ -3190,7 +3194,7 @@ Click "Yes" to start now.')
     def get_latest_github_release(self):
         """ Get latest github release. Some issues on some platforms, so in try except. """
 
-        self.ui.textEdit.append(_("This version: ") + self.app.version)
+        self.ui.textEdit.append(_("This version: ") + "QualCoder Review 18 · " + self.app.version)
         if "beta" in self.app.version.lower():
             self.ui.textEdit.append(self.app.citation.split('Retrieved')[0])
             return
