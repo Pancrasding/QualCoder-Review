@@ -70,7 +70,7 @@ msgstr "按属性显示文件"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_compare_coder_file.py:167
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:4308
 msgid "Show case files"
-msgstr "显示案件档案"
+msgstr "查看案例文件"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_file_summary.py:119
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_pdf.py:2038
@@ -326,7 +326,7 @@ msgstr "案例："
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_file_summary.py:359
 msgid "No case assignment"
-msgstr "无案件分配"
+msgstr "未关联案例"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_file_summary.py:367
 msgid "ATTRIBUTES:"
@@ -849,7 +849,7 @@ msgstr "选择替换编码"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:911
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:2133
 msgid "Change code"
-msgstr "更改编码"
+msgstr "更换编码"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_pdf.py:3240
 #, fuzzy
@@ -877,7 +877,7 @@ msgstr "该文本段已经用选定的编码编码。"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:4310
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:4537
 msgid "Mark speakers"
-msgstr "标记扬声器"
+msgstr "标记发言人"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_pdf.py:3291
 #, fuzzy
@@ -891,7 +891,7 @@ msgstr "未选择文件。"
 msgid ""
 "Coder \"{}\" is currently hidden. Do you want to make it visible, to see the"
 " speaker codings?"
-msgstr "编码员\"QQ\"目前被隐藏. 你想让它显眼，看到扬声器编码吗?"
+msgstr "编码员\"QQ\"目前被隐藏. 你想让它显眼，看到发言人编码吗?"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_pdf.py:3301
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_av.py:756
@@ -1226,7 +1226,7 @@ msgstr "显示标记为重要的编码"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_pdf.py:3832
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:153
 msgid "Annotations"
-msgstr "注释"
+msgstr "批注"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_pdf.py:3832
 #, fuzzy
@@ -1379,7 +1379,7 @@ msgstr "活体编码 (V)"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:910
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:2159
 msgid "Annotate (A)"
-msgstr "注释 (A)"
+msgstr "添加批注 (A)"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_pdf.py:4263
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_pdf.py:5426
@@ -1387,7 +1387,7 @@ msgstr "注释 (A)"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:907
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:2126
 msgid "Unmark (U)"
-msgstr "无标记 (U)"
+msgstr "取消本次编码 (U)"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_pdf.py:4264
 #, fuzzy
@@ -1408,7 +1408,7 @@ msgstr "添加重要标记 (I)"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:909
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:2134
 msgid "Resize"
-msgstr "调整大小"
+msgstr "调整范围"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_pdf.py:4269
 #, fuzzy
@@ -1709,7 +1709,7 @@ msgstr "备忘编码区域"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:908
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:2127
 msgid "Memo coded text (M)"
-msgstr "备忘编码文本 (M)"
+msgstr "编辑片段备忘录 (M)"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_pdf.py:5430
 #, fuzzy
@@ -2706,12 +2706,12 @@ msgstr "无法加载 AI 组件，请重启 QualCoder 或查看日志。"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_runtime.py:137
 #, fuzzy
 msgid "The AI is disabled. Enable it in the AI Setup Wizard or AI Settings."
-msgstr "AI已禁用。请先进入 “AI > 设置向导”。"
+msgstr "AI 已禁用。请先进入 “AI > 设置向导”。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_runtime.py:139
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:6658
 msgid "The AI is busy. Please wait a moment and retry."
-msgstr "AI正忙。请稍等片刻后重试。"
+msgstr "AI 正忙。请稍等片刻后重试。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_runtime.py:141
 msgid ""
@@ -2764,7 +2764,6 @@ msgstr "ChatGPT 认证过期或无法更新。 打开设置对话框并点击“
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:303
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:761
-#, fuzzy
 msgid "AI Models"
 msgstr "AI 模型"
 
@@ -2779,7 +2778,7 @@ msgid ""
 "the AI access still works as expected. You might need to change to a "
 "different AI model in the settings dialog under \"Advanced AI Settings\"."
 msgstr ""
-"您正在旧服务器上使用“Blablador”服务，该服务器很快将被禁用。您的配置将自动更新。请测试AI访问是否仍能正常工作。您可能需要在“高级 AI "
+"您正在旧服务器上使用“Blablador”服务，该服务器很快将被禁用。您的配置将自动更新。请测试AI 访问是否仍能正常工作。您可能需要在“高级 AI "
 "设置”下的设置对话框中更改为不同的 AI 模型。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:1354
@@ -2868,12 +2867,12 @@ msgstr "文本链接到大小写"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:2633
 #, fuzzy
 msgid "Updated case: "
-msgstr "更新的案件 :"
+msgstr "更新的案例 :"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:2634
 #, fuzzy
 msgid "Updated case"
-msgstr "更新案件"
+msgstr "更新案例"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:2641
 #, fuzzy
@@ -3363,11 +3362,11 @@ msgstr "已将 {count} 条{scope}提示词转换为 Markdown 格式。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:4780
 msgid "AI: In the follwoing window, please set up the AI model."
-msgstr "AI：请在以下窗口中设置AI模型。"
+msgstr "AI：请在以下窗口中设置AI 模型。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:4787
 msgid "AI: No model selected, AI is disabled."
-msgstr "AI：未选择模型，AI被禁用。"
+msgstr "AI：未选择模型，AI 被禁用。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:4799
 msgid ""
@@ -3389,7 +3388,7 @@ msgstr ""
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:4814
 msgid "Please enter an API-key for the AI in the following dialog."
-msgstr "请在以下对话框中输入AI的 API 密钥。"
+msgstr "请在以下对话框中输入AI 的 API 密钥。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:4815
 msgid "AI API-key"
@@ -3397,43 +3396,43 @@ msgstr "AI API 密钥"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:4822
 msgid "AI: No API key set, AI is disabled."
-msgstr "AI：未设置 API 密钥，AI已禁用。"
+msgstr "AI：未设置 API 密钥，AI 已禁用。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:4830
 msgid ""
 "In the following dialog, go to \"Advanced AI Options\" and select a large "
 "and a fast AI model (both can be the same)."
-msgstr "在下面的对话框中，转到 “高级AI选项”，选择一个大型AI模型和一个快速AI模型（两者可以相同）。"
+msgstr "在下面的对话框中，转到 “高级AI 选项”，选择一个大型AI 模型和一个快速AI 模型（两者可以相同）。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:4831
 msgid "AI Model Selection"
-msgstr "AI模型选择"
+msgstr "选择 AI 模型"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:4837
 msgid "AI: No large/fast model selected, AI is disabled."
-msgstr "AI：未选择大型/快速模型，AI被禁用。"
+msgstr "AI：未选择大型/快速模型，AI 被禁用。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:4934
 msgid ""
 "An error occured during AI initialization. The AI features will be disabled."
 " Click on Project > Settings to reenable them."
-msgstr "AI初始化过程中发生错误。AI功能将被禁用。点击 “项目”>“设置 ”重新启用这些功能。"
+msgstr "AI 初始化过程中发生错误。AI 功能将被禁用。点击 “项目”>“设置 ”重新启用这些功能。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:4935
 msgid "AI Initialization"
-msgstr "AI初始化"
+msgstr "初始化 AI"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:4959
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:2493
 msgid "Do you really want to cancel the AI operation?"
-msgstr "您真的想取消AI操作吗？"
+msgstr "您真的想取消AI 操作吗？"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:4967
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:2504
 msgid ""
 "The AI operation could not be aborted immediately. It may take a moment for "
 "the AI to be ready again."
-msgstr "AI操作无法立即中止。AI可能需要一些时间才能再次准备就绪。"
+msgstr "AI 操作无法立即中止。AI 可能需要一些时间才能再次准备就绪。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:5023
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_llm.py:5025
@@ -3568,14 +3567,13 @@ msgstr "正在加载 AI 组件。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:583
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:2357
-#, fuzzy
 msgid "AI Settings"
-msgstr "设置"
+msgstr "AI 设置"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:663
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:671
 msgid "Edit AI profile name"
-msgstr "编辑AI配置文件名称"
+msgstr "编辑AI 配置文件名称"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:663
 msgid ""
@@ -3616,7 +3614,7 @@ msgstr "无效的输入"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:839
 #, fuzzy
 msgid "AI temperature parameter must be between 0.0 and 2.0."
-msgstr "AI温度参数必须在0.0到2.0之间。"
+msgstr "AI 温度参数必须在0.0到2.0之间。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:847
 #, fuzzy
@@ -3624,9 +3622,8 @@ msgid "AI top_p parameter must be between 0.0 and 1.0."
 msgstr "AI top p 参数必须在 0.0 到 1.0 之间。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:856
-#, fuzzy
 msgid "AI Authentication"
-msgstr "认证"
+msgstr "AI 身份验证"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:892
 msgid "Choose a default output folder"
@@ -3648,9 +3645,8 @@ msgstr "请勿使用QualCoder数据文件夹。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:916
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:929
-#, fuzzy
 msgid "New AI profile"
-msgstr "新建 AI 简介"
+msgstr "新建 AI 配置"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:930
 #, fuzzy
@@ -3659,24 +3655,24 @@ msgstr "已经存在此名称的 AI 配置文件 :"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:1011
 msgid "Please select an AI profile or disable the AI altogether."
-msgstr "请选择AI配置文件或完全禁用AI。"
+msgstr "请选择AI 配置文件或完全禁用AI。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:1012
 msgid "AI profile"
-msgstr "AI概况"
+msgstr "AI 配置"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:1022
 msgid "Please enter a valid API-key for the AI model."
-msgstr "请输入AI模型的有效 API 密钥。"
+msgstr "请输入AI 模型的有效 API 密钥。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:1023
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:1029
 msgid "AI model"
-msgstr "AI模型"
+msgstr "AI 模型"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:1028
 msgid "Please select a \"large\" and a \"fast\" AI model."
-msgstr "请选择 “大型 ”和 “快速 ”AI模型。"
+msgstr "请选择 “大型 ”和 “快速 ”AI 模型。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/settings.py:1053
 msgid "Restart QualCoder"
@@ -3975,7 +3971,6 @@ msgstr "筛选器 :"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_image.py:1331
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_av.py:2953
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:2694
-#, fuzzy
 msgid "Case sensitive"
 msgstr "区分大小写"
 
@@ -4391,7 +4386,7 @@ msgid ""
 "This will download about 2.5 GB of data. Do you \n"
 "want to continue?"
 msgstr ""
-"由于您是第一次使用AI集成，QualCoder 需要下载并安装一些附加组件。\n"
+"由于您是第一次使用AI 集成，QualCoder 需要下载并安装一些附加组件。\n"
 "\n"
 "这将下载约 2.5 GB 的数据。您是否 \n"
 "要继续吗？"
@@ -4400,7 +4395,7 @@ msgstr ""
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_vectorstore.py:439
 #, fuzzy
 msgid "Download search components"
-msgstr "下载AI组件"
+msgstr "下载AI 组件"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_vectorstore.py:459
 #, fuzzy
@@ -4437,7 +4432,7 @@ msgstr "AI 正在本机为全部文档重建索引，请稍候。"
 #, fuzzy
 msgid ""
 "Migrating the existing AI memory to the new internal search database..."
-msgstr "将现有的AI内存移动到新的内部搜索数据库..."
+msgstr "将现有的AI 内存移动到新的内部搜索数据库..."
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_vectorstore.py:1080
 #, fuzzy
@@ -5020,7 +5015,7 @@ msgstr "无日期"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/manage_files.py:540
 #, fuzzy
 msgid "No case"
-msgstr "无案件"
+msgstr "无案例"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/manage_files.py:547
 #, fuzzy
@@ -5850,7 +5845,7 @@ msgstr "导出的文件"
 msgid ""
 "Search index is busy; the deleted file will be removed from the index on the"
 " next update."
-msgstr "AI索引繁忙;删除的文件将在下一次更新时从索引中删除。"
+msgstr "AI 索引繁忙;删除的文件将在下一次更新时从索引中删除。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/manage_files.py:3649
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/manage_files.py:3767
@@ -5957,7 +5952,7 @@ msgstr "3. 定性文本："
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/manage_files.py:4181
 msgid "Assign attributes to cases (check). Files (uncheck)"
-msgstr "为案件分配属性（勾选）。文件（取消勾选）"
+msgstr "为案例分配属性（勾选）。文件（取消勾选）"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/manage_files.py:4187
 msgid "Autocode text segments using column name"
@@ -6298,9 +6293,8 @@ msgid "Category "
 msgstr "分类 "
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_organiser.py:1509
-#, fuzzy
 msgid "Apply changes to code tree"
-msgstr "将更改应用到编码树"
+msgstr "保存整理"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_organiser.py:1513
 #, fuzzy
@@ -6408,12 +6402,10 @@ msgid "Display memo"
 msgstr "显示备忘"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_organiser.py:2239
-#, fuzzy
 msgid "Delete code"
 msgstr "删除编码"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_organiser.py:2241
-#, fuzzy
 msgid "Delete category"
 msgstr "删除分类"
 
@@ -6752,9 +6744,8 @@ msgstr "用新编码标记"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_av.py:2429
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_av.py:854
-#, fuzzy
 msgid "Clear selection"
-msgstr "编辑器选择"
+msgstr "取消选择"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_av.py:2433
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_av.py:4759
@@ -6852,7 +6843,7 @@ msgstr "结束部分"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_av.py:3194
 msgid "Memo for Segment"
-msgstr "分段"
+msgstr "片段备忘录"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_av.py:3287
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:2935
@@ -6987,9 +6978,8 @@ msgstr "选择要备忘的编码"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_av.py:4275
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:971
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:2507
-#, fuzzy
 msgid "Memo for Coded text: "
-msgstr "编码文本备忘录 :"
+msgstr "片段备忘录： "
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_av.py:4435
 msgid "No transcription"
@@ -7478,7 +7468,7 @@ msgstr "项目交换没有保证符合交换标准。"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/refi.py:2175
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/refi.py:2176
 msgid "Project exported"
-msgstr "导出的项目"
+msgstr "项目已导出"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/refi.py:2192
 #, fuzzy
@@ -7510,7 +7500,7 @@ msgstr "无文件选择"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes_by_segments.py:146
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:289
 msgid "No case selection"
-msgstr "无案例选择"
+msgstr "未选择案例"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes_by_segments.py:268
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_cooccurrence.py:311
@@ -7523,13 +7513,13 @@ msgstr "按属性选择文件"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:393
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_exact_matches.py:211
 msgid "Select all files"
-msgstr "选择所有文件"
+msgstr "全选文件"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes_by_segments.py:283
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:394
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_exact_matches.py:212
 msgid "Select files like"
-msgstr "选择以下文件"
+msgstr "按名称查找文件"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes_by_segments.py:284
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes_by_segments.py:331
@@ -7553,17 +7543,17 @@ msgstr "显示包含文本的文件"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes_by_segments.py:329
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:440
 msgid "Select all cases"
-msgstr "选择所有案例"
+msgstr "全选案例"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes_by_segments.py:330
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:441
 msgid "Select cases like"
-msgstr "选择案例，如"
+msgstr "按名称查找案例"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes_by_segments.py:343
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:460
 msgid "Select some cases"
-msgstr "选择一些案例"
+msgstr "请选择案例"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes_by_segments.py:346
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:463
@@ -7573,7 +7563,7 @@ msgstr "选择包含文本的案例"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes_by_segments.py:583
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:692
 msgid "Select all codes"
-msgstr "选择所有编码"
+msgstr "全选编码"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes_by_segments.py:584
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:693
@@ -7583,7 +7573,7 @@ msgstr "删除选择"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes_by_segments.py:585
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:694
 msgid "Select codes like"
-msgstr "选择以下编码"
+msgstr "按名称查找编码"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes_by_segments.py:615
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:710
@@ -7796,7 +7786,7 @@ msgstr ""
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_comparison_table.py:855
 msgid "Click item for context"
-msgstr "点击项目查看上下文"
+msgstr "点击条目查看上下文"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_compare_coder_file.py:288
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:248
@@ -8119,16 +8109,16 @@ msgstr "链接的文件 :"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/case_file_manager.py:165
 msgid "Add files to case"
-msgstr "为案件添加文件"
+msgstr "将文件关联到案例"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/case_file_manager.py:166
 msgid "Remove files from case"
-msgstr "从案件中删除文件"
+msgstr "解除文件与案例的关联"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/case_file_manager.py:194
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/case_file_manager.py:676
 msgid "File added to case"
-msgstr "文件已添加到案件中"
+msgstr "文件已关联到案例"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/case_file_manager.py:220
 #, fuzzy
@@ -8138,7 +8128,7 @@ msgstr "这个文件已经和这案例子有关"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/case_file_manager.py:228
 #, fuzzy
 msgid "added to case."
-msgstr "文件已添加到案件中"
+msgstr "文件已添加到案例中"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/case_file_manager.py:354
 #, fuzzy
@@ -8184,7 +8174,7 @@ msgstr "查找区域。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:142
 msgid "Top categories by case"
-msgstr "按案例分列的热门分类"
+msgstr "按案例查看高频分类"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:143
 msgid "Top categories by file"
@@ -8365,7 +8355,7 @@ msgstr "未选择任何编码。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:1582
 msgid "No files, cases found."
-msgstr "未找到文件和案件。"
+msgstr "未找到文件和案例。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:1583
 msgid "Nothing selected"
@@ -8531,9 +8521,8 @@ msgstr "将编码更改为"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:2723
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_graph.py:7054
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/information.py:334
-#, fuzzy
 msgid "Edit memo"
-msgstr "编辑备忘"
+msgstr "编辑备忘录"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:2724
 msgid "Apply additional code"
@@ -10150,7 +10139,7 @@ msgstr "源编码项目跳过、 缺少编码或文件"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/merge_projects.py:512
 #, fuzzy
 msgid "Cases to add"
-msgstr "案件增加:"
+msgstr "案例增加:"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/merge_projects.py:513
 #, fuzzy
@@ -10160,7 +10149,7 @@ msgstr "编码手册中的名称已经在工程中存在。"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/merge_projects.py:514
 #, fuzzy
 msgid "Case file links to add"
-msgstr "案件档案管理器"
+msgstr "案例档案管理器"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/merge_projects.py:521
 #, fuzzy
@@ -10385,7 +10374,7 @@ msgstr "项目菜单快捷键"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/information.py:277
 msgid "Files and Cases menu shortcuts"
-msgstr "文件和案件菜单快捷键"
+msgstr "文件和案例菜单快捷键"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/information.py:278
 #, fuzzy
@@ -10404,7 +10393,7 @@ msgstr "管理文件"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/information.py:281
 msgid "Open Files and Cases menu"
-msgstr "打开文件和案件菜单"
+msgstr "打开文件和案例菜单"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/information.py:281
 #, fuzzy
@@ -10601,9 +10590,8 @@ msgid "Link to file"
 msgstr "链接到文件"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/information.py:305
-#, fuzzy
 msgid "Case file manager"
-msgstr "大小写筛选器"
+msgstr "管理案例文件"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/information.py:305
 #, fuzzy
@@ -10622,7 +10610,6 @@ msgstr "自由文本项目"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/information.py:306
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/information.py:309
-#, fuzzy
 msgid "Add attribute"
 msgstr "添加属性"
 
@@ -10702,15 +10689,15 @@ msgstr "在格式中插入时间戳"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/information.py:322
 msgid "Enter a new speakers name into shortcuts"
-msgstr "在快捷方式中输入新扬声器的名称"
+msgstr "为快捷键设置新的发言人姓名"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/information.py:323
 msgid "Delete speaker names from shortcuts"
-msgstr "从快捷方式中删除发言人姓名"
+msgstr "移除快捷键对应的发言人姓名"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/information.py:324
 msgid "Insert speaker in format[speaker name]"
-msgstr "按[演讲者姓名]格式插入演讲者"
+msgstr "按[发言人姓名]的格式插入发言人"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/information.py:325
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/information.py:449
@@ -10774,7 +10761,7 @@ msgstr "按颜色显示编码"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_sql.py:566
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_sql.py:663
 msgid "Sort ascending"
-msgstr "升序排序"
+msgstr "升序"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/information.py:343
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_exact_matches.py:457
@@ -10783,7 +10770,7 @@ msgstr "升序排序"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_sql.py:568
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_sql.py:665
 msgid "Sort descending"
-msgstr "降序排序"
+msgstr "降序"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/information.py:345
 #, fuzzy
@@ -11156,7 +11143,7 @@ msgstr ""
 "\n"
 "——文件，案例和日记可以有描述其特征的属性(可变).\n"
 "- 它们可用于筛选和组织数据，并根据具体标准进行报告。\n"
-"- 使用此菜单创建和管理此类属性。 它们可直接附在相应工作空间的文件、案件和日记上。\n"
+"- 使用此菜单创建和管理此类属性。 它们可直接附在相应工作空间的文件、案例和日记上。\n"
 "- [帮助:属性] (qualcoder:// help/3.4. - 属性/).\n"
 "\n"
 "\n"
@@ -11255,10 +11242,10 @@ msgstr ""
 "-[帮助:编码PDFs] (qualcoder://help/4.3.) - 编码-Text-on-PDFs/).\n"
 "\n"
 "\n"
-"^ [AI辅助编码](qualcoder://menu/coding/ai aid coding) 互联网档案馆的存檔，存档日期2013-12-21.\n"
+"^ [AI 辅助编码](qualcoder://menu/coding/ai aid coding) 互联网档案馆的存檔，存档日期2013-12-21.\n"
 "\n"
-"- 这加载了文本编码工作空间的一个变体，该变体使用AI来探索您的数据，并为选定的编码建议片段。\n"
-"-[帮助:AI协助编码](qualcoder://help/4.2.-AI-Assisted-Coding/) 互联网档案馆的存檔，存档日期2013-03-02.\n"
+"- 这加载了文本编码工作空间的一个变体，该变体使用AI 来探索您的数据，并为选定的编码建议片段。\n"
+"-[帮助:AI 协助编码](qualcoder://help/4.2.-AI-Assisted-Coding/) 互联网档案馆的存檔，存档日期2013-03-02.\n"
 "\n"
 "\n"
 "^ [编码召集人](qualcoder://menu/coding/code organiser) 互联网档案馆的存檔，存档日期2013-03-02.\n"
@@ -11445,29 +11432,29 @@ msgstr ""
 "- 您也可以使用QualCoder求救。\n"
 "\n"
 "\n"
-"^ [AI专题探索](qualcoder://ai agent tab/new/new topic exploration) 互联网档案馆的存檔，存档日期2013-03-02.\n"
+"^ [AI 专题探索](qualcoder://ai agent tab/new/new topic exploration) 互联网档案馆的存檔，存档日期2013-03-02.\n"
 "\n"
 "- 在整个项目数据中搜索和探讨一个专题或问题。\n"
 "- 此选项打开一个对话框，您可以定义主题并选择要包含在分析中的数据。\n"
 "\n"
 "\n"
-"^ [AI文本分析](qualcoder://ai agent tab/new/new text analysis) 互联网档案馆的存檔，存档日期2013-12-11.\n"
+"^ [AI 文本分析](qualcoder://ai agent tab/new/new text analysis) 互联网档案馆的存檔，存档日期2013-12-11.\n"
 "\n"
 "- 从你的经验材料中详细分析一个选定的文本段落。\n"
 "这将切换到文本编码工作空间，让你选择一个段落进行分析。\n"
 "\n"
 "\n"
-"^ [AI编码分析] (qualcoder://ai agent tab/new/new code analysis) (中文(简体) ).\n"
+"^ [AI 编码分析] (qualcoder://ai agent tab/new/new code analysis) (中文(简体) ).\n"
 "\n"
 "- 与AI 助手商讨论你的编码，比较不同的编码，生成子编码，或者创建报告。\n"
 "- 这将打开一个对话框来选择您想要包含在分析中的编码和数据。\n"
 "\n"
 "\n"
 "□ 其他选项\n"
-"- [AI权限] (qualcoder://ai agent tab/permissions) 左下方的控制让您选择什么\n"
+"- [AI 权限] (qualcoder://ai agent tab/permissions) 左下方的控制让您选择什么\n"
 "AI 助手被允许在您的项目中做。\n"
-"- 打开 [AI菜单] (qualcoder://menu/ai) 以获取更多选项，例如编辑预定义的提示\n"
-"[prompt库](qualcoder://menu/ai/ai prompts),或开始[AI协助编码](qualcoder://menu/ai/ai search and coding)."
+"- 打开 [AI 菜单] (qualcoder://menu/ai) 以获取更多选项，例如编辑预定义的提示\n"
+"[prompt库](qualcoder://menu/ai/ai prompts),或开始[AI 协助编码](qualcoder://menu/ai/ai search and coding)."
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/information.py:671
 #, fuzzy
@@ -11484,11 +11471,11 @@ msgid ""
 msgstr ""
 "< br /> (中文(简体) )\n"
 "\n"
-"** 注:由于AI的设置尚未完成，因此目前无法使用AI 助手。 **\n"
+"** 注:由于AI 的设置尚未完成，因此目前无法使用AI 助手。 **\n"
 "\n"
-"- 启动[AI设置向导](qualcoder://action/ai/ai setup wizard)\n"
+"- 启动[AI 设置向导](qualcoder://action/ai/ai setup wizard)\n"
 "\n"
-"-[帮助:AI设置] (qualcoder://help/2.3. -AI-Setup/) (中文(简体) )."
+"-[帮助:AI 设置] (qualcoder://help/2.3. -AI-Setup/) (中文(简体) )."
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_av_waveform.py:36
 #, fuzzy
@@ -11588,7 +11575,7 @@ msgstr "导入的文件属性值"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/rqda.py:271
 #, fuzzy
 msgid " case linked texts imported"
-msgstr "导入的与案件相关的文本"
+msgstr "导入的与案例相关的文本"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:616
 #, fuzzy
@@ -11666,7 +11653,7 @@ msgstr "新文本分析"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:2022
 msgid "Analyse a piece of text from your empirical data together with the AI."
-msgstr "与AI一起分析经验数据中的一段文字。"
+msgstr "与AI 一起分析经验数据中的一段文字。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:2026
 #, fuzzy
@@ -11780,7 +11767,7 @@ msgstr "未启用 AI"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:4800
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:5506
 msgid "The AI is disabled. Go to \"AI > Setup Wizard\" first."
-msgstr "AI已禁用。请先进入 “AI > 设置向导”。"
+msgstr "AI 已禁用。请先进入 “AI > 设置向导”。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:2570
 #, fuzzy
@@ -11807,7 +11794,7 @@ msgstr "(空即时)"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:3092
 #, fuzzy
 msgid "Whole project corpus (no file, case, or attribute filters)."
-msgstr "整个项目目录(没有文件、案件或属性筛选器)。"
+msgstr "整个项目目录(没有文件、案例或属性筛选器)。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:3096
 #, fuzzy
@@ -11887,7 +11874,7 @@ msgstr "内部规划超时. 请再试一次"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:8847
 #, fuzzy
 msgid "The AI skipped the retrieval steps; retrying planning."
-msgstr "AI跳过检索步骤; 重试规划。"
+msgstr "AI 跳过检索步骤; 重试规划。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:3534
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:3788
@@ -11909,7 +11896,7 @@ msgstr "内部重新规划超时. 请再试一次"
 msgid ""
 "Error: The AI returned an inconsistent retrieval plan without executable "
 "steps. Please try again or choose a different model."
-msgstr "错误:AI返回了一个不一致的检索计划，没有可执行步骤. 请再次尝试或选择不同的模型。"
+msgstr "错误:AI 返回了一个不一致的检索计划，没有可执行步骤. 请再次尝试或选择不同的模型。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:3700
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:4496
@@ -12058,8 +12045,8 @@ msgid ""
 "information will accompany every prompt sent to the AI, resulting in much "
 "more targeted results."
 msgstr ""
-"请注意，强烈建议使用项目备忘录（菜单 “项目 > "
-"项目备忘录”）简短描述项目的研究课题、问题、目标和收集的经验数据。这些信息将伴随发送到AI的每个提示，从而使结果更有针对性"
+"请注意，强烈建议使用项目备忘录（菜单 “项目 > 项目备忘录”）简短描述项目的研究课题、问题、目标和收集的经验数据。这些信息将伴随发送到AI "
+"的每个提示，从而使结果更有针对性"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:4817
 #, fuzzy
@@ -12081,7 +12068,7 @@ msgstr "用户已取消聊天。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:4884
 msgid "Sorry, the AI could could not find any data related to \""
-msgstr "抱歉，AI无法找到任何与以下内容相关的数据"
+msgstr "抱歉，AI 无法找到任何与以下内容相关的数据"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:4891
 msgid "Found related data. Analyzing the most relevant segments closer."
@@ -12167,7 +12154,7 @@ msgstr "将您的问题发送给AI"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:5616
 msgid "Cancel AI generation"
-msgstr "取消AI生成"
+msgstr "取消AI 生成"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:5798
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:5802
@@ -12234,7 +12221,7 @@ msgstr "文件已经存在。您想覆盖它吗？"
 msgid ""
 "The AI is busy generating a response. Click on the button on the right to "
 "stop."
-msgstr "AI正忙着生成回复。点击右侧按钮即可停止。"
+msgstr "AI 正忙着生成回复。点击右侧按钮即可停止。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:6857
 msgid "AI busy"
@@ -12349,7 +12336,7 @@ msgstr "正在修复无效的最终答案格式..."
 msgid ""
 "Error: The AI returned an internal control message instead of a final "
 "answer. Please try again."
-msgstr "错误:AI返回了内部控制消息而不是最后的答案. 请再试一次"
+msgstr "错误:AI 返回了内部控制消息而不是最后的答案. 请再试一次"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:9432
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:9438
@@ -12361,7 +12348,7 @@ msgstr "聊天已被用户取消。 部分答复得到保留。"
 msgid ""
 "Error: The AI returned an empty result. This may indicate that the AI model "
 "is not available at the moment. Try again later or choose a different model."
-msgstr "错误： AI返回的结果为空。这可能表明该AI模型暂时不可用。请稍后再试或选择其他模型。"
+msgstr "错误： AI 返回的结果为空。这可能表明该AI 模型暂时不可用。请稍后再试或选择其他模型。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_chat.py:9481
 msgid ""
@@ -12608,7 +12595,7 @@ msgstr "删除文本编码 {ctid}..."
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_mcp_server.py:614
 #, fuzzy
 msgid "(unnamed case)"
-msgstr "(无名案件)"
+msgstr "(无名案例)"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_mcp_server.py:615
 #, fuzzy, python-brace-format
@@ -12648,12 +12635,12 @@ msgstr "正在审查文本文档列表..."
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_mcp_server.py:654
 #, fuzzy
 msgid "Reviewing the list of cases..."
-msgstr "正在审查案件清单..."
+msgstr "正在审查案例清单..."
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_mcp_server.py:656
 #, fuzzy
 msgid "Reviewing text annotations..."
-msgstr "正在审查案件清单..."
+msgstr "正在审查案例清单..."
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_mcp_server.py:658
 #, fuzzy
@@ -12698,7 +12685,7 @@ msgstr "审查大小写“{名称}”的文本段..."
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_mcp_server.py:685
 #, fuzzy, python-brace-format
 msgid "Reviewing case details for \"{name}\"..."
-msgstr "正在审查“{姓名}”的案件细节..."
+msgstr "正在审查“{姓名}”的案例细节..."
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/ai_mcp_server.py:692
 #, fuzzy, python-brace-format
@@ -12856,7 +12843,7 @@ msgstr "编码文件"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_in_all_files.py:81
 #, fuzzy
 msgid "Coded cases "
-msgstr "编码案件"
+msgstr "编码案例"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_in_all_files.py:83
 #, fuzzy
@@ -12970,7 +12957,7 @@ msgstr "输出重叠"
 msgid ""
 "F4 play/pause  F3 rewind 5s  F5 forward 5s | Ctrl+T timestamp  Ctrl+N new "
 "speaker  Ctrl+1-8 speaker  Alt+Enter next speaker"
-msgstr "转录区域： Ctrl+T（插入时间戳） Ctrl+N（新发言者） Ctrl+1-8（选择发言者） Ctrl+D（删除发言者）"
+msgstr "转录区域： Ctrl+T（插入时间戳） Ctrl+N（新发言人） Ctrl+1-8（选择发言人） Ctrl+D（删除发言人）"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_av.py:167
 #, fuzzy
@@ -12999,12 +12986,12 @@ msgstr "自动保存:每20秒自动保存文本更改。"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_av.py:272
 #, fuzzy
 msgid "Add speaker (Ctrl+N)"
-msgstr "添加扬声器( Ctrl+N)"
+msgstr "添加发言人( Ctrl+N)"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_av.py:275
 #, fuzzy
 msgid "Remove speaker (Ctrl+D)"
-msgstr "删除扬声器( Ctrl+D)"
+msgstr "删除发言人( Ctrl+D)"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_av.py:688
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_av.py:701
@@ -13082,12 +13069,12 @@ msgstr "选择要删除的名称"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:1572
 #, fuzzy
 msgid "Speakers"
-msgstr "发言者"
+msgstr "发言人"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_av.py:1408
 #, fuzzy
 msgid "Double click inserts the speaker at the cursor."
-msgstr "双击在光标处插入扬声器。"
+msgstr "双击在光标处插入发言人。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_av.py:1410
 #, fuzzy
@@ -13103,7 +13090,7 @@ msgstr "右击查看"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_av.py:1510
 #, fuzzy
 msgid "Edit speaker"
-msgstr "发言者"
+msgstr "发言人"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_av.py:1461
 msgid "Speaker name"
@@ -13121,7 +13108,7 @@ msgstr "选择标识符"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_charts.py:118
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_charts.py:136
 msgid "Code frequency"
-msgstr "编码频率"
+msgstr "编码频次"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_charts.py:119
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_charts.py:137
@@ -13510,7 +13497,7 @@ msgstr "无法在自己的子编码下移动编码。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_tree.py:739
 msgid "Add new code"
-msgstr "添加新编码"
+msgstr "新建编码"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_tree.py:842
 #, fuzzy
@@ -13807,11 +13794,11 @@ msgstr "插入大小写 :"
 #, fuzzy
 msgid ""
 " Duplicate case names, either in the file, or with existing project cases"
-msgstr "档案中或现有项目案件中的重复案件名称"
+msgstr "档案中或现有项目案例中的重复案例名称"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/import_survey.py:380
 msgid "Duplicate case names warning"
-msgstr "案件名称重复警告"
+msgstr "案例名称重复警告"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/import_survey.py:381
 #, fuzzy
@@ -15202,7 +15189,7 @@ msgstr "AI 组件加载失败，详情见日志。"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:506
 #, fuzzy
 msgid "Loading AI components..."
-msgstr "下载AI组件"
+msgstr "下载AI 组件"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:536
 msgid ""
@@ -15212,7 +15199,7 @@ msgid ""
 msgstr ""
 "欢迎\n"
 "\n"
-"QualCoder 中的新AI增强功能需要一些额外设置。您想启用 AI 并开始设置吗？您也可以稍后从主窗口的 AI 菜单启动 AI 设置向导。点击 “是 ”立即开始。"
+"QualCoder 中的新AI 增强功能需要一些额外设置。您想启用 AI 并开始设置吗？您也可以稍后从主窗口的 AI 菜单启动 AI 设置向导。点击 “是 ”立即开始。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:542
 msgid "AI Integration"
@@ -15722,13 +15709,13 @@ msgstr "删除中 :"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:3067
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:3084
 msgid "AI Setup Wizard"
-msgstr "AI设置向导"
+msgstr "AI 设置向导"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:3065
 msgid ""
 "The AI is setup and enabled, so there is nothing to do here. Go to AI > "
 "settings to change the current model or other settings."
-msgstr "AI已设置并启用，因此这里没有什么可做的。请转到AI > 设置，更改当前模型或其他设置。"
+msgstr "AI 已设置并启用，因此这里没有什么可做的。请转到AI > 设置，更改当前模型或其他设置。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:3069
 msgid "AI: Setup Wizard"
@@ -15743,23 +15730,23 @@ msgstr "AI 设置完成"
 msgid ""
 "The AI setup is complete. The AI is now reading your project data in the "
 "background."
-msgstr "AI设置完成. AI现在在背景中读取您的项目数据。"
+msgstr "AI 设置完成. AI 现在在背景中读取您的项目数据。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:3081
 #, fuzzy
 msgid "The AI setup is complete and the AI is ready to use."
-msgstr "AI设置完成,AI准备使用。"
+msgstr "AI 设置完成,AI 准备使用。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:3083
 #, fuzzy
 msgid "The AI setup is complete."
-msgstr "AI设置完成。"
+msgstr "AI 设置完成。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:3092
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:3097
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:3179
 msgid "Rebuild AI Memory"
-msgstr "重建AI记忆"
+msgstr "重建文档索引"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:3095
 msgid ""
@@ -15770,7 +15757,7 @@ msgstr "这将重新读取您的所有经验文件，可能需要一些时间。
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:3127
 #, fuzzy
 msgid "AI Analysis"
-msgstr "AI文本分析"
+msgstr "AI 文本分析"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:3163
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:3178
@@ -15788,7 +15775,7 @@ msgstr "请先启用AI，并在设置中进行设置。"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:6656
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:6659
 msgid "AI Search"
-msgstr "AI搜索"
+msgstr "AI 搜索"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:3186
 msgid "This version: "
@@ -16179,7 +16166,7 @@ msgstr "文件导出"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/cases.py:434
 #, fuzzy
 msgid "Attribute added to cases: "
-msgstr "案件增加的属性 :"
+msgstr "案例增加的属性 :"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/cases.py:434
 msgid "type:"
@@ -16187,7 +16174,7 @@ msgstr "类型："
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/cases.py:442
 msgid "Select cases file"
-msgstr "选择案件文件"
+msgstr "选择案例文件"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/cases.py:450
 #, fuzzy
@@ -16197,7 +16184,7 @@ msgstr "您想要导入的数据覆盖已有属性吗 ?"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/cases.py:451
 #, fuzzy
 msgid "Cases exist"
-msgstr "现有案件"
+msgstr "现有案例"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/cases.py:519
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/cases.py:603
@@ -16217,17 +16204,17 @@ msgstr "无法从 csv 文件导入，文件中只有一行"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/cases.py:636
 msgid "Enter case name"
-msgstr "输入案件名称"
+msgstr "输入案例名称"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/cases.py:662
 #, fuzzy
 msgid "Case added: "
-msgstr "案件增加:"
+msgstr "案例增加:"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/cases.py:799
 #, fuzzy
 msgid "Memo for case "
-msgstr "案件备忘录"
+msgstr "案例备忘录"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/cases.py:903
 msgid "View case"
@@ -16239,12 +16226,12 @@ msgstr "点击编辑备忘录"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/cases.py:1038
 msgid "Click to manage files for this case"
-msgstr "点击管理此案件的文件"
+msgstr "点击管理此案例的文件"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/cases.py:1096
 #, fuzzy
 msgid "Viewing text of case: "
-msgstr "查看案件文本 :"
+msgstr "查看案例文本 :"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/cases.py:1143
 msgid "Characters:"
@@ -16294,7 +16281,7 @@ msgstr "3. 文件比较(2份文件)"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_graph_models.py:88
 #, fuzzy
 msgid "4. Case hierarchical"
-msgstr "4. 案件等级"
+msgstr "4. 案例等级"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_graph_models.py:89
 #, fuzzy
@@ -16373,7 +16360,7 @@ msgstr "要显示的最大段 :"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_graph_models.py:858
 #, fuzzy
 msgid "No cases"
-msgstr "无案件"
+msgstr "无案例"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_graph_models.py:858
 #, fuzzy
@@ -16421,7 +16408,7 @@ msgstr "选择两种情况。"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_graph_models.py:1078
 #, fuzzy
 msgid "Both cases are the same. Select two different cases."
-msgstr "两种情况相同。 选择两个不同的案件。"
+msgstr "两种情况相同。 选择两个不同的案例。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_graph_models.py:1172
 #, fuzzy
@@ -16502,14 +16489,14 @@ msgid ""
 "Several markers on one line each start their own turn."
 msgstr ""
 "该模式可能与线中的任何地方相匹配。\n"
-"带有捕获组，第1组是发言人姓名 : ~(\\w+): 检测 QnowSubject\n"
+"带有捕获组，第1组是发言人名称 : ~(\\w+): 检测 QnowSubject\n"
 "没有组合，整个匹配是名称:QQw+:检测QQnowSubject:\n"
 "一条线上有几个标记，每条线开始自己的转弯。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:372
 #, fuzzy
 msgid "Press 'Detect speakers' to scan the selected files."
-msgstr "按“ 检测扬声器” 扫描选中的文件。"
+msgstr "按“ 检测发言人” 扫描选中的文件。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:410
 #, fuzzy
@@ -16531,9 +16518,8 @@ msgstr ""
 "从组合。 请检查access-date=中的日期值 (帮助)。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:610
-#, fuzzy
 msgid "Mark Speakers"
-msgstr "马克演讲者"
+msgstr "标记发言人"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:615
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:1564
@@ -16549,7 +16535,7 @@ msgstr "未找到文本文件。"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:647
 #, fuzzy
 msgid "Select files to scan for speakers"
-msgstr "选择要扫描扬声器的文件"
+msgstr "选择要扫描发言人的文件"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:675
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/special_functions.py:181
@@ -16559,7 +16545,7 @@ msgstr "未选择文件"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:698
 #, fuzzy
 msgid "Settings changed. Press 'Detect speakers' to scan {} files."
-msgstr "设置已更改。 按“ 检测扬声器” 扫描QQ文件。"
+msgstr "设置已更改。 按“ 检测发言人” 扫描QQ文件。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:767
 #, fuzzy
@@ -16608,7 +16594,7 @@ msgstr "输入自定义正则表达式。"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:1018
 #, fuzzy
 msgid "Scanning files for speakers"
-msgstr "选择要扫描扬声器的文件"
+msgstr "选择要扫描发言人的文件"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:1040
 #, fuzzy
@@ -16654,7 +16640,7 @@ msgid ""
 "Extra codes applied to this speaker's turns, in addition to 'code as'.\n"
 "Type new ones (separate several with ';') or pick a previous one from the list to add it."
 msgstr ""
-"除了\"编码是\"之外，这个扬声器的转弯还应用了额外的编码。\n"
+"除了\"编码是\"之外，这个发言人的转弯还应用了额外的编码。\n"
 "键入新的( 将数个与“ ; ” 分开) 或从列表中选择上一个添加。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:1439
@@ -16672,7 +16658,7 @@ msgstr "*=不是每个转弯(不一致). 在预览片段中编辑它们; 它们�
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:1564
 #, fuzzy
 msgid "speakers"
-msgstr "发言者"
+msgstr "发言人"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:1564
 #, fuzzy
@@ -16683,7 +16669,7 @@ msgstr "转弯"
 msgid ""
 "The speaker name cannot be empty. If you want to exclude a speaker from "
 "being marked, deselect the check box on the left."
-msgstr "发言者姓名不能为空。如果您想要从标记中排除某个发言者，请取消选中左侧的复选框。"
+msgstr "发言人姓名不能为空。如果您想要从标记中排除某个发言人，请取消选中左侧的复选框。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:1586
 #, fuzzy
@@ -16698,7 +16684,7 @@ msgstr "取消全选"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:1614
 #, fuzzy
 msgid "No segments for this speaker."
-msgstr "该发言者没有发言段。"
+msgstr "该发言人没有发言段。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:1635
 #, fuzzy
@@ -16749,7 +16735,7 @@ msgstr "正在准备编码段..."
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:1837
 #, fuzzy
 msgid "{} code name(s) already exist outside the Speakers category:"
-msgstr "在“发言者”分类之外已经存在“%s”的代号:"
+msgstr "在“发言人”分类之外已经存在“%s”的代号:"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:1839
 #, fuzzy
@@ -16770,12 +16756,12 @@ msgstr "创建新文件夹"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:1858
 msgid "This contains all the speakers that have been marked in documents."
-msgstr "其中包含文档中标记的所有发言者。"
+msgstr "其中包含文档中标记的所有发言人。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:1869
 #, fuzzy
 msgid "Speakers category could not be found or created."
-msgstr "无法找到或创建发言者分类。"
+msgstr "无法找到或创建发言人分类。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:1892
 #, fuzzy
@@ -16785,12 +16771,12 @@ msgstr "应用止句 :"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:1971
 #, fuzzy
 msgid "Cancelled. No speaker codes were applied."
-msgstr "已经取消。 没有使用扬声器编码。"
+msgstr "已经取消。 没有使用发言人编码。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/speakers.py:2041
 #, fuzzy
 msgid "Speaker code could not be found or created."
-msgstr "找不到或创建扬声器编码。"
+msgstr "找不到或创建发言人编码。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/special_functions.py:121
 msgid "The same project"
@@ -17183,13 +17169,13 @@ msgstr "AI 搜索提示 :"
 msgid ""
 "\n"
 "AI model: "
-msgstr "AI模型 :"
+msgstr "AI 模型 :"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:5029
 msgid ""
 "Do you want to store the AI interpretation in a memo together with the "
 "coding?<br/><br/>"
-msgstr "您想将AI解释与编码一起存储在备忘录中吗？"
+msgstr "您想将AI 解释与编码一起存储在备忘录中吗？"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:5032
 msgid "AI Interpretation"
@@ -17220,13 +17206,13 @@ msgstr "要与文本的可编辑副本合作，请使用管理文件 > “ extra
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:6366
 msgid "Please finish editing the text before starting an AI search."
-msgstr "请完成文本编辑后再开始AI搜索。"
+msgstr "请完成文本编辑后再开始AI 搜索。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:6370
 msgid ""
 "The AI is already performing a search. Please stop it before starting a new "
 "one."
-msgstr "AI已经在执行搜索。请先停止搜索，然后再开始新的搜索。"
+msgstr "AI 已经在执行搜索。请先停止搜索，然后再开始新的搜索。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/code_text.py:6409
 msgid "Searching for related data, please wait..."

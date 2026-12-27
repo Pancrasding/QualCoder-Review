@@ -72,7 +72,7 @@
       <location filename="../src/GUI_UIs/ui_dialog_charts.ui" line="0" />
       <source>If portions of a text file are assigned to a case, the code frequency and total text characters may be incorrect.
 Codings from the entire text file are used for the calculations.</source>
-      <translation>如果将文本文件的部分内容分配给案件，则编码频率和文本字符总数可能不正确。
+      <translation>如果将文本文件的部分内容分配给案例，则编码频率和文本字符总数可能不正确。
 计算时会使用整个文本文件中的编码。</translation>
     </message>
     <message>
@@ -702,7 +702,7 @@ Warning. No Undo option.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_organiser.ui" line="0" />
       <source>Apply</source>
-      <translation>申请</translation>
+      <translation>应用</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_organiser.ui" line="0" />
@@ -810,7 +810,7 @@ Warning. No Undo option.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_ai_edit_prompts.ui" line="0" />
       <source>AI Prompts Library</source>
-      <translation>AI提示库</translation>
+      <translation>AI 提示库</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_ai_edit_prompts.ui" line="0" />
@@ -900,7 +900,7 @@ Warning. No Undo option.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_ai_search.ui" line="0" />
       <source>AI search</source>
-      <translation>AI搜索</translation>
+      <translation>AI 搜索</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_ai_search.ui" line="0" />
@@ -920,17 +920,17 @@ Warning. No Undo option.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_ai_search.ui" line="0" />
       <source>Send not only the name but also the memo associated with a code to the AI?</source>
-      <translation>不仅要向AI发送名称，还要发送与编码相关的备忘录？</translation>
+      <translation>不仅要向AI 发送名称，还要发送与编码相关的备忘录？</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_ai_search.ui" line="0" />
       <source>Send memo to AI</source>
-      <translation>向AI发送备忘录</translation>
+      <translation>向AI 发送备忘录</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_ai_search.ui" line="0" />
       <source>If deselected (default), the AI searches for new material only. Segments already coded with this code are excluded from the results.</source>
-      <translation>如果取消选择（默认值），AI将只搜索新材料。结果中将不包括已用此编码编码的区段。</translation>
+      <translation>如果取消选择（默认值），AI 将只搜索新材料。结果中将不包括已用此编码编码的区段。</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_ai_search.ui" line="0" />
@@ -970,7 +970,7 @@ Warning. No Undo option.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_ai_search.ui" line="0" />
       <source>Give a short description so that the AI can better understand what you are looking for</source>
-      <translation>请提供简短的描述，以便AI更好地理解您的需求</translation>
+      <translation>请提供简短的描述，以便AI 更好地理解您的需求</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_ai_search.ui" line="0" />
@@ -1575,7 +1575,7 @@ If unchecked: Each qualitative answer will be an individual text file within the
     <message>
       <location filename="../src/GUI_UIs/ui_case_file_manager.ui" line="0" />
       <source>Case file manager</source>
-      <translation>案件文件管理器</translation>
+      <translation>管理案例文件</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_case_file_manager.ui" line="0" />
@@ -1585,17 +1585,17 @@ If unchecked: Each qualitative answer will be an individual text file within the
     <message>
       <location filename="../src/GUI_UIs/ui_case_file_manager.ui" line="0" />
       <source>Auto assign file text to case</source>
-      <translation>自动将文件文本分配给案件</translation>
+      <translation>自动将文件文本分配给案例</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_case_file_manager.ui" line="0" />
       <source>Add selected files to case</source>
-      <translation>将选定的文件添加到案件中</translation>
+      <translation>将选定的文件添加到案例中</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_case_file_manager.ui" line="0" />
       <source>Remove selected files from case</source>
-      <translation>从案件中删除选定文件</translation>
+      <translation>解除所选文件与案例的关联</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_case_file_manager.ui" line="0" />
@@ -1638,12 +1638,12 @@ If unchecked: Each qualitative answer will be an individual text file within the
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_cases.ui" line="0" />
       <source>Double click case name to change the name. Click on Memo to edit a memo for the case. Click on Files to link files and file text to the case.</source>
-      <translation>双击案件名称可更改名称。点击备忘录可编辑案件备忘录。点击文件可将文件和文件文本链接到案件。</translation>
+      <translation>双击案例名称可更改名称。点击备忘录可编辑案例备忘录。点击文件可将文件和文件文本链接到案例。</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_cases.ui" line="0" />
       <source>Add case</source>
-      <translation type="unfinished">添加大小写</translation>
+      <translation>添加案例</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_cases.ui" line="0" />
@@ -1655,14 +1655,14 @@ If unchecked: Each qualitative answer will be an individual text file within the
       <source>Import cases
 Import from a csv or xlsx file.
 The file must have a header row and the first column must have the unique case names or identifiers. Subsequent columns are attributes for each case.</source>
-      <translation type="unfinished">导入案件
+      <translation type="unfinished">导入案例
 从 csv 或 xlsx 文件导入。
-文件必须有一个标题行，第一列必须具有独有的大小写名称或标识符. 随后的列是每案例件的属性。</translation>
+文件必须有一个标题行，第一列必须具有独有的大小写名称或标识符. 随后的列是每案例例的属性。</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_cases.ui" line="0" />
       <source>Add attribute</source>
-      <translation type="unfinished">添加属性</translation>
+      <translation>添加属性</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_cases.ui" line="0" />
@@ -1672,7 +1672,7 @@ The file must have a header row and the first column must have the unique case n
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_cases.ui" line="0" />
       <source>Case file manager</source>
-      <translation type="unfinished">案件文件管理器</translation>
+      <translation>管理案例文件</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_cases.ui" line="0" />
@@ -1710,7 +1710,7 @@ The file must have a header row and the first column must have the unique case n
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_av.ui" line="0" />
       <source>File memo</source>
-      <translation type="unfinished">文件备忘</translation>
+      <translation>文件备忘录</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_av.ui" line="0" />
@@ -1957,7 +1957,7 @@ Then a menu of options will open.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_av.ui" line="0" />
       <source>Mark speakers in the transcript</source>
-      <translation type="unfinished">在记录中标出扬声器</translation>
+      <translation type="unfinished">在记录中标出发言人</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_av.ui" line="0" />
@@ -1980,7 +1980,7 @@ Then a menu of options will open.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_colours.ui" line="0" />
       <source>Codes colour scheme. Select colours in order. Select codes. Apply.</source>
-      <translation>编码颜色方案。按顺序选择颜色。选择编码。应用。</translation>
+      <translation>按顺序选颜色，再选编码，点击“应用到所选编码”。</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_colours.ui" line="0" />
@@ -1991,22 +1991,22 @@ Then a menu of options will open.</source>
       <location filename="../src/GUI_UIs/ui_dialog_code_colours.ui" line="0" />
       <location filename="../src/GUI_UIs/ui_dialog_code_colours.ui" line="0" />
       <source>Clear selection</source>
-      <translation>清除选择</translation>
+      <translation>取消选择</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_colours.ui" line="0" />
       <source>Apply colours to codes</source>
-      <translation>为编码添加颜色</translation>
+      <translation>应用到所选编码</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_colours.ui" line="0" />
       <source>Perspective: normal vision</source>
-      <translation>视角：正常视力</translation>
+      <translation>色觉模拟：正常</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_colours.ui" line="0" />
       <source>Change perspective</source>
-      <translation>改变视角</translation>
+      <translation>模拟不同色觉</translation>
     </message>
   </context>
   <context>
@@ -2142,7 +2142,7 @@ Then a menu of options will open.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_image.ui" line="0" />
       <source>File memo</source>
-      <translation type="unfinished">文件备忘</translation>
+      <translation>文件备忘录</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_image.ui" line="0" />
@@ -2205,7 +2205,7 @@ Then a menu of options will open.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_pdf.ui" line="0" />
       <source>Mark speakers</source>
-      <translation type="unfinished">标出扬声器</translation>
+      <translation>标记发言人</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_pdf.ui" line="0" />
@@ -2271,12 +2271,12 @@ Regex 欺骗表: www.rexegg.com/regex- quickstart.html</translation>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_pdf.ui" line="0" />
       <source>Search text</source>
-      <translation type="unfinished">搜索文本</translation>
+      <translation>搜索文本</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_pdf.ui" line="0" />
       <source>Case sensitive</source>
-      <translation type="unfinished">区分大小写</translation>
+      <translation>区分大小写</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_pdf.ui" line="0" />
@@ -2323,7 +2323,7 @@ Click to cycle: hidden, code name, code name and memo</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_pdf.ui" line="0" />
       <source>Export</source>
-      <translation type="unfinished">导出</translation>
+      <translation>导出</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_pdf.ui" line="0" />
@@ -2427,7 +2427,7 @@ odt report:关于编码文本和区域的报告。</translation>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_pdf.ui" line="0" />
       <source>File memo</source>
-      <translation type="unfinished">文件备忘</translation>
+      <translation>文件备忘录</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_pdf.ui" line="0" />
@@ -2648,7 +2648,7 @@ As all assigned positions may be incorrect. </source>
 点击某个位置，在不选择文本的情况下，键入、删除或粘贴文本。
 选择没有下划线的文本，然后删除或粘贴。
 如果所选文本有下划线，请避免选择要删除或粘贴的文本：
-(编码--红色，注释--黄色，案件指定--绿色）
+(编码--红色，注释--黄色，案例指定--绿色）
 因为所有指定的位置都可能不正确。</translation>
     </message>
     <message>
@@ -2723,7 +2723,7 @@ Limited to names up to 63 characters long.
 The name must be at the start of a new line.
 Formatted like below for name detection.
 "Name:", "{Name}, or "[Name]"</source>
-      <translation type="unfinished">标记发言者。
+      <translation type="unfinished">标记发言人。
 名称长度限制为63个字符。
 名称必须位于新行开头。
 名称检测格式如下：
@@ -2757,12 +2757,12 @@ Formatted like below for name detection.
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_text.ui" line="0" />
       <source>Search for text</source>
-      <translation type="unfinished">搜索文本</translation>
+      <translation>查找文本</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_text.ui" line="0" />
       <source>Documents</source>
-      <translation>文件</translation>
+      <translation>文档</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_text.ui" line="0" />
@@ -2787,7 +2787,7 @@ Formatted like below for name detection.
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_text.ui" line="0" />
       <source>File memo</source>
-      <translation type="unfinished">文件备忘</translation>
+      <translation>文件备忘录</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_text.ui" line="0" />
@@ -2802,12 +2802,12 @@ Formatted like below for name detection.
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_text.ui" line="0" />
       <source>AI Assistance</source>
-      <translation>AI援助</translation>
+      <translation>AI 辅助</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_text.ui" line="0" />
       <source>Use the AI to find data</source>
-      <translation>利用AI查找数据</translation>
+      <translation>利用AI 查找数据</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_text.ui" line="0" />
@@ -2817,7 +2817,7 @@ Formatted like below for name detection.
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_text.ui" line="0" />
       <source>&lt;Start AI Search&gt;</source>
-      <translation type="unfinished">&lt;开始AI搜索&gt;</translation>
+      <translation type="unfinished">&lt;开始AI 搜索&gt;</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_code_text.ui" line="0" />
@@ -3000,7 +3000,7 @@ Formatted like below for name detection.
       <location filename="../src/GUI_UIs/ui_edit_text.ui" line="0" />
       <location filename="../src/GUI_UIs/ui_edit_text.ui" line="0" />
       <source>Case sensitive</source>
-      <translation type="unfinished">区分大小写</translation>
+      <translation>区分大小写</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_edit_text.ui" line="0" />
@@ -3259,7 +3259,7 @@ check All journals for searching all journals</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_manage_files.ui" line="0" />
       <source>View file</source>
-      <translation type="unfinished">查看文件</translation>
+      <translation>查看文件</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_manage_files.ui" line="0" />
@@ -3288,7 +3288,7 @@ Text files (from any source) are exported from the text stored in the database a
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_manage_files.ui" line="0" />
       <source>Add attribute</source>
-      <translation type="unfinished">添加属性</translation>
+      <translation>添加属性</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_manage_files.ui" line="0" />
@@ -3382,8 +3382,8 @@ After all text files are imported, remove this file from the project folder and 
 The speaker name must be at the start of a new line and less than 64 characters long.
 Formatted like below for name detection.
 "Name:", "{Name} or "[Name]"</source>
-      <translation type="unfinished">选择文本转录内容以标记发言者。
-发言者姓名必须位于新行开头，且长度不超过64个字符。
+      <translation type="unfinished">选择文本转录内容以标记发言人。
+发言人姓名必须位于新行开头，且长度不超过64个字符。
 姓名检测格式如下：
 “姓名：”, “{姓名} 或 ”[姓名]"</translation>
     </message>
@@ -3807,7 +3807,7 @@ Attribute selection will override files or cases selected in the left-hand-side 
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_report_codings.ui" line="0" />
       <source>Export</source>
-      <translation type="unfinished">导出</translation>
+      <translation>导出</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_report_codings.ui" line="0" />
@@ -4002,7 +4002,7 @@ Select two coders, one file, one code.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_report_compare_coder_file.ui" line="0" />
       <source>Clear selection</source>
-      <translation type="unfinished">清除选择</translation>
+      <translation>取消选择</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_report_compare_coder_file.ui" line="0" />
@@ -4350,7 +4350,7 @@ anga =  it</translation>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_settings.ui" line="0" />
       <source>Used when entering speaker name in transcription</source>
-      <translation type="unfinished">在转录中输入扬声器名时使用</translation>
+      <translation type="unfinished">在转录中输入发言人名时使用</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_settings.ui" line="0" />
@@ -4405,7 +4405,7 @@ anga =  it</translation>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_settings.ui" line="0" />
       <source>enable AI integration</source>
-      <translation>实现AI集成</translation>
+      <translation>实现AI 集成</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_settings.ui" line="0" />
@@ -4488,7 +4488,7 @@ This is an experimental feature. Use it with care.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_settings.ui" line="0" />
       <source>Click to open the ChatGPT sign-in page in your default browser. Use it to authorize QualCoder to access AI models through this account.</source>
-      <translation type="unfinished">点击打开默认浏览器中的 ChatGPT 登录页面。 用它授权QualCoder通过这个账户访问AI模型。</translation>
+      <translation type="unfinished">点击打开默认浏览器中的 ChatGPT 登录页面。 用它授权QualCoder通过这个账户访问AI 模型。</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_settings.ui" line="0" />
@@ -4498,7 +4498,7 @@ This is an experimental feature. Use it with care.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_settings.ui" line="0" />
       <source>Advanced AI Options...</source>
-      <translation>高级AI选项...</translation>
+      <translation>高级AI 选项...</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_settings.ui" line="0" />
@@ -4513,7 +4513,7 @@ This is an experimental feature. Use it with care.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_settings.ui" line="0" />
       <source>Select an available AI model. The large model is used for most of the AI features in QualCoder.</source>
-      <translation>选择可用的AI模型。大型模型用于 QualCoder 中的大部分AI功能。</translation>
+      <translation>选择可用的AI 模型。大型模型用于 QualCoder 中的大部分AI 功能。</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_settings.ui" line="0" />
@@ -4560,12 +4560,12 @@ This is an experimental feature. Use it with care.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_settings.ui" line="0" />
       <source>New AI Profile...</source>
-      <translation>新的AI档案...</translation>
+      <translation>新建 AI 配置…</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_settings.ui" line="0" />
       <source>AI Models:</source>
-      <translation>AI模型：</translation>
+      <translation>AI 模型：</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_settings.ui" line="0" />
@@ -4586,12 +4586,12 @@ This is an experimental feature. Use it with care.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_settings.ui" line="0" />
       <source>Select an available AI model (can be the same as the large model). The fast model is used for simple tasks only.</source>
-      <translation>选择一个可用的AI模型（可以与大型模型相同）。快速模型仅用于简单任务。</translation>
+      <translation>选择一个可用的AI 模型（可以与大型模型相同）。快速模型仅用于简单任务。</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_settings.ui" line="0" />
       <source>Language for AI conversations: </source>
-      <translation>AI对话语言 </translation>
+      <translation>AI 对话语言 </translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_settings.ui" line="0" />
@@ -4604,7 +4604,7 @@ This is an experimental feature. Use it with care.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_speakers.ui" line="0" />
       <source>Mark Speakers</source>
-      <translation>马克扬声器</translation>
+      <translation>标记发言人</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_speakers.ui" line="0" />
@@ -4614,17 +4614,17 @@ This is an experimental feature. Use it with care.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_speakers.ui" line="0" />
       <source>How each speaker is marked at the start of a line: Name: , #Name: , @Name: , [Name] , {Name} , or a custom pattern. Auto-detect picks the format with the most turns.</source>
-      <translation type="unfinished">每个演讲者如何在行首标记: 名称 :, #Name:, @Name:, [Name],{Name},或自定义模式. 自动检测选择最转弯的格式。</translation>
+      <translation type="unfinished">每个发言人如何在行首标记: 名称 :, #Name:, @Name:, [Name],{Name},或自定义模式. 自动检测选择最转弯的格式。</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_speakers.ui" line="0" />
       <source>Detect speakers: scan the selected files with the checked identifiers. Detection only runs when you press this button, so changing identifiers or files with many documents does not freeze the dialog. The scan shows progress and can be cancelled.</source>
-      <translation type="unfinished">检测扬声器:用已检查的标识符扫描所选文件。 检测仅在您按下此按钮时运行，因此更改标识符或带有许多文档的文件不会冻结对话框。 扫描显示进度，可以取消。</translation>
+      <translation type="unfinished">检测发言人:用已检查的标识符扫描所选文件。 检测仅在您按下此按钮时运行，因此更改标识符或带有许多文档的文件不会冻结对话框。 扫描显示进度，可以取消。</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_speakers.ui" line="0" />
       <source>Choose which text files to scan for speakers. You can mark speakers across several files at once.</source>
-      <translation type="unfinished">选择要扫描的文本文件。 您可以同时在多个文件中标记扬声器。</translation>
+      <translation type="unfinished">选择要扫描的文本文件。 您可以同时在多个文件中标记发言人。</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_speakers.ui" line="0" />
@@ -4634,7 +4634,7 @@ This is an experimental feature. Use it with care.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_speakers.ui" line="0" />
       <source>Files currently selected for the speaker scan. Hover to see the full list; use Select files to adjust it.</source>
-      <translation type="unfinished">目前选中用于扬声器扫描的文件。 Hover 查看完整列表; 使用选择文件来调整它。</translation>
+      <translation type="unfinished">目前选中用于发言人扫描的文件。 Hover 查看完整列表; 使用选择文件来调整它。</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_speakers.ui" line="0" />
@@ -4644,7 +4644,7 @@ This is an experimental feature. Use it with care.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_speakers.ui" line="0" />
       <source>Custom regular expression. It must contain one capture group for the speaker name. Example: ^\s*&gt;&gt;\s*(.+?):</source>
-      <translation type="unfinished">自定义正则表达式。 它必须为扬声器名包含一个捕获组. 示例: ^\s*&gt;&gt;\s *(.+?) :</translation>
+      <translation type="unfinished">自定义正则表达式。 它必须为发言人名包含一个捕获组. 示例: ^\s*&gt;&gt;\s *(.+?) :</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_speakers.ui" line="0" />
@@ -4659,32 +4659,32 @@ This is an experimental feature. Use it with care.</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_speakers.ui" line="0" />
       <source>Number of speakers and turns detected with the current identifier and files.</source>
-      <translation type="unfinished">使用当前标识符和文件检测到的扬声器和转弯数。</translation>
+      <translation type="unfinished">使用当前标识符和文件检测到的发言人和转弯数。</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_speakers.ui" line="0" />
       <source>Double-click a "code as" cell to rename a speaker. Give two rows the same "code as" to merge them, for example to fix a typo.</source>
-      <translation type="unfinished">双击“ 编码为” 单元格以重命名扬声器。 给予两行相同的"编码与"以合并它们，例如修正一个typo.</translation>
+      <translation type="unfinished">双击“ 编码为” 单元格以重命名发言人。 给予两行相同的"编码与"以合并它们，例如修正一个typo.</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_speakers.ui" line="0" />
       <source>Tick the speakers to mark. OK creates a code for each one in the “📌 Speakers” category and codes their turns.</source>
-      <translation type="unfinished">将扬声器标记。 请为“演讲者”分类中的每一人创建编码,</translation>
+      <translation type="unfinished">将发言人标记。 请为“发言人”分类中的每一人创建编码,</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_speakers.ui" line="0" />
       <source>Code the whole turn including the speaker label. Uncheck to code only the response text, without the name.</source>
-      <translation type="unfinished">包括扬声器标签 取消选中以只编码回复文本，而无需名称。</translation>
+      <translation type="unfinished">包括发言人标签 取消选中以只编码回复文本，而无需名称。</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_speakers.ui" line="0" />
       <source>Include speaker name</source>
-      <translation type="unfinished">包含发言人姓名</translation>
+      <translation type="unfinished">包含发言人名称</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_speakers.ui" line="0" />
       <source>Ignore time stamps during detection, so they are not mistaken for speaker names. Covers the transcript formats used in Code A/V: [hh:mm:ss] [mm:ss] [hh.mm.ss] [mm.ss] {hh:mm:ss} #hh:mm:ss.sss#, subtitle arrows in SRT (hh:mm:ss,sss --&gt; hh:mm:ss,sss) and WebVTT (hh:mm:ss.sss --&gt; hh:mm:ss.sss, hours optional), and bare hh:mm:ss / mm:ss times.</source>
-      <translation type="unfinished">在检测时忽略时间戳，所以不会被误认为发言人姓名. 覆盖代码A/V:[hh:mm:ss] [mm:s] [mm:s] [mm:s] {hh:mm:s}]#h:mm:s.#,SRT(hh:mm:s,ss-)和WebVTT(hh:mm:s.-,hhh:ss,hmm,hmm,hmm,hmm,hmm,hmm,hmm,hmm,hmm,hmm,hmm,hmm,hmm,hmm/mm:s times,h times,h times,hhh,hmm,hmm,hmm.</translation>
+      <translation type="unfinished">在检测时忽略时间戳，所以不会被误认为发言人名称. 覆盖代码A/V:[hh:mm:ss] [mm:s] [mm:s] [mm:s] {hh:mm:s}]#h:mm:s.#,SRT(hh:mm:s,ss-)和WebVTT(hh:mm:s.-,hhh:ss,hmm,hmm,hmm,hmm,hmm,hmm,hmm,hmm,hmm,hmm,hmm,hmm,hmm,hmm/mm:s times,h times,h times,hhh,hmm,hmm,hmm.</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_speakers.ui" line="0" />
@@ -4864,7 +4864,7 @@ or reduce (negative numbers)</source>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_view_av.ui" line="0" />
       <source>Insert the next speaker automatically on each line break (Alt+Enter inserts one regardless).</source>
-      <translation type="unfinished">在每个换行符上自动插入下一个扬声器(Alt+Enter 任意插入一个).</translation>
+      <translation type="unfinished">在每个换行符上自动插入下一个发言人(Alt+Enter 任意插入一个).</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_view_av.ui" line="0" />
@@ -4875,7 +4875,7 @@ or reduce (negative numbers)</source>
       <location filename="../src/GUI_UIs/ui_dialog_view_av.ui" line="0" />
       <source>green underline = Assigned to case.
 red underline = Assigned to code or annotation</source>
-      <translation>绿色下划线 = 分配给案件。
+      <translation>绿色下划线 = 分配给案例。
 红色下划线 = 分配给编码或注释</translation>
     </message>
     <message>
@@ -4892,7 +4892,7 @@ red underline = Assigned to code or annotation</source>
       <location filename="../src/GUI_UIs/ui_dialog_view_av.ui" line="0" />
       <location filename="../src/GUI_UIs/ui_dialog_view_av.ui" line="0" />
       <source>Case sensitive</source>
-      <translation type="unfinished">区分大小写</translation>
+      <translation>区分大小写</translation>
     </message>
     <message>
       <location filename="../src/GUI_UIs/ui_dialog_view_av.ui" line="0" />
@@ -5132,7 +5132,7 @@ Regex 欺骗表: www.rexegg.com/regex- quickstart.html</translation>
       <source>Avoid selecting sections of text with a combination of not underlined (not coded / annotated / case-assigned) and underlined (coded, annotated, case-assigned).
 Positions of the underlying codes / annotations / case-assigned may not correctly adjust if text is typed over or deleted.
 Do not code this text until you reload Coding - Code Text from the menu bar.</source>
-      <translation>避免选择不加下划线（未编码/注释/案件指定）和加下划线（编码、注释、案件指定）组合的文本部分。
+      <translation>避免选择不加下划线（未编码/注释/案例指定）和加下划线（编码、注释、案例指定）组合的文本部分。
 如果键入或删除文本，底层编码/注释/案例指定的位置可能无法正确调整。
 在重新加载菜单栏中的编码-编码文本之前，请勿对该文本进行编码。</translation>
     </message>
@@ -5140,7 +5140,7 @@ Do not code this text until you reload Coding - Code Text from the menu bar.</so
       <location filename="../src/GUI_UIs/ui_dialog_view_text.ui" line="0" />
       <source>Do not select sections of text with a combination of not underlined (not coded / annotated / case-assigned) and underlined (coded, annotated, case-assigned). Positions of the underlying codes / annotations / case-assigned may not correctly adjust if selected text is typed over or deleted.
 Do not code this text until you reload Coding - Code Text from the menu bar.</source>
-      <translation>请勿选择未加下划线（未编码/注释/案件指定）和加下划线（编码、注释、案件指定）的文本部分。如果键入或删除所选文本，底层编码/注释/案例指定的位置可能无法正确调整。
+      <translation>请勿选择未加下划线（未编码/注释/案例指定）和加下划线（编码、注释、案例指定）的文本部分。如果键入或删除所选文本，底层编码/注释/案例指定的位置可能无法正确调整。
 在重新加载菜单栏中的编码-编码文本之前，请勿对该文本进行编码。</translation>
     </message>
   </context>

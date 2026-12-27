@@ -1,5 +1,7 @@
 # QualCoder Review
 
+**Review 18** · [Downloads / 下载](https://github.com/Pancrasding/QualCoder-Review/releases) · [English guide](docs/README.md) · [中文使用手册](docs/README.zh-CN.md) · [Build checks](https://github.com/Pancrasding/QualCoder-Review/actions/workflows/build.yml)
+
 An independent English and Simplified Chinese edition of [QualCoder 4.0](https://github.com/ccbogel/QualCoder/tree/4.0) for qualitative research.
 
 I’m a PhD student in human geography and urban planning. I used **vibe coding** to adapt QualCoder to the way I analyse Chinese-language interviews. I wanted to read transcripts, compare participants and organise codes without losing my place.
@@ -9,3 +11,22 @@ I’m a PhD student in human geography and urban planning. I used **vibe coding*
 My thanks to Colin Curtain, the QualCoder developers, translators and community for their work. This is an independent modification, with no claim of endorsement. See the [original manual](https://qualcoder.org/), [upstream introduction](UPSTREAM.md) and [LGPL licence](LICENSE.txt).
 
 Based on upstream tag 4.0, commit `b95e021c93eb29a646ee7a8de196c281b7890ddf`. The modifications are distributed under LGPL-3.0-or-later.
+
+## A typical workflow
+
+1. Open **Coding → Code text** and select **Diagram** beside a transcript.
+2. Compare two interview files by colour. Double-click a code to open its passage without losing your place in the diagram.
+3. Edit code and excerpt memos alongside the text. Export file notes to Word, Markdown or plain text.
+4. Apply changes after reviewing the hierarchy. A local draft can recover pending diagram edits after an interruption.
+
+English is the default. To use Simplified Chinese, select **Project → Settings → Language → 简体中文** and restart. You may still encounter English in upstream dialogs. Never include interview files, project archives or identifying screenshots in public issues.
+
+首次启动默认英文。在 **Project → Settings → Language** 选择“简体中文”，重启后生效。可一边阅读访谈一边整理编码，按受访者配色、筛选、定位原文。整理图草稿保存在本机，正式提交前请核对“保存整理”的预览。反馈问题时请用虚构材料。
+
+## Building and contributing
+
+Use Python 3.12 in a clean virtual environment. Follow the [build workflow](.github/workflows/build.yml) for the platform-specific dependency install. Set `PYTHONPATH` to `src` and run `python -m qualcoder` from the repository root. For automated checks, set `QT_QPA_PLATFORM=offscreen`, run `python -m unittest discover tests`, build with `python -m PyInstaller --clean QualCoder-Review.spec` and run the packaged executable with `--review-self-test`. Unset the offscreen option before interactive use.
+
+Review uses a source snapshot of QualCoder. To bring in upstream fixes, compare the baseline tag above with the proposed version, port the relevant changes on a separate branch and test with disposable projects. Pay particular attention to changes in the database schema, code trees and data export. Retain the original authors’ credits.
+
+The Chinese catalogues are under [src/qualcoder/i18n](src/qualcoder/i18n). Review additions use fixed UI labels in [research.py](src/qualcoder/research.py). See the [translation notes](docs/TRANSLATIONS.md) for the current scope and checks.

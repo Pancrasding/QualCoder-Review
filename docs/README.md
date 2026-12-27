@@ -1,0 +1,88 @@
+# QualCoder Review 18 user guide
+
+[简体中文](README.zh-CN.md) · [Downloads and release notes](https://github.com/Pancrasding/QualCoder-Review/releases) · [Original QualCoder manual](https://qualcoder.org/) · [Report an issue](https://github.com/Pancrasding/QualCoder-Review/issues)
+
+This guide supplements the QualCoder 4.0 manual. It follows an interview project from initial coding to cross-participant comparison. A **code** is a label you define. A **coding** is one application of that label to material. An excerpt is the text marked in a particular coding.
+
+## 1. Set up the application
+
+- **Windows x64** — Extract the entire ZIP and open QualCoder-Review.exe. Keep the _internal folder beside it. Drag the title or unused menu space to move the window. Double-click the title to maximise or restore. Set the environment variable `QUALCODER_NATIVE_FRAME=1` before launching if you need the standard Windows frame.
+- **macOS** — Choose the archive matching your processor. An arm64 build is for Apple silicon. Extract it, move the .app to Applications and use the system menu bar at the top of the screen. See the release notes for signing and test coverage.
+- **Language** — A fresh installation starts in English. Choose **Project → Settings → Language**, select English or 简体中文 and restart. Review 18 reuses Review 17 settings. Some untranslated upstream prompts appear in English. Changing language leaves your research material intact.
+- **Projects** — Create a project from Project or open an existing .qda folder. To make a named copy, apply pending edits, close the project and copy the entire folder. Keep the .qda suffix and back up any externally linked media separately. Open the copy to check file and code counts and inspect a few excerpts.
+
+## 2. Try a small interview project
+
+Use two invented interview files. In I1, write “I cycle to class and take the bus when it rains.” In I2, write “On rainy days I take a bus to campus.” Import both in **Manage → Files**, open **Coding → Code text** and select I1.
+
+1. Click **＋Category** in the code tree and create “Daily travel”. Select that category, then **＋Code** to add “Taking the bus in rain”.
+2. Select the relevant phrase in I1 and use the coding menu to mark it with that code. Open I2 and reuse the code, or create a more specific code for later comparison.
+3. Click a tree code to locate its highlighted text. Use the previous and next buttons for multiple hits. Click a margin label to locate the corresponding node. Right-click to copy its name into your notes.
+4. The code tree leaves more space for reading. **Diagram** initially uses about half the workspace. Drag the dividers to customise each view during the session. Press H to toggle the toolbar outside input fields.
+5. Use the up arrow below the transcript to open details. Drag the divider down to collapse. Click an excerpt to open its file and highlight the text.
+
+One code can cover many passages and one passage can have several codes. The tree count reflects references in scope. The diagram shows a bracketed count beside codes with multiple references.
+
+## 3. Keep decisions alongside the data
+
+| What to record | Where to write it | Scope |
+| --- | --- | --- |
+| Concept definition, inclusion and exclusion criteria | Code memo in the details pane | Shared across the project |
+| Why this particular passage matters | Excerpt memo directly below the quotation | One coding |
+| Questions about this interview | File notes on the right | Current file, shared with its memo in Manage |
+| Project description | Project memo in the Project menu | Visible from the sidebar |
+| Decisions over time | Journals in Manage | Separate entries |
+
+Double-click a memo, including **None**, to edit. Click outside the editor or press Ctrl+Enter to save. Esc cancels the edit. Details for existing codes save directly. A new, pending code carries its memo into **Apply changes**. File notes autosave and also have a Save button. Export them as Word, Markdown or plain text. Reopen them from **Manage → File notes**.
+
+In **View context**, blue marks the current excerpt. Hover over other highlights to inspect codes and memos. Right-click an overlap and choose the coding before editing a memo, resizing or unmarking. Keep some original text when resizing. Unmarking removes the selected coding, its excerpt memo and flag while retaining the text and code definition. You can change your own excerpts only.
+
+## 4. Compare participants
+
+Open **Coding → Colour scheme**. Assign colours by file for one transcript per participant. For several participants per file or several transcripts per participant, first create cases in **Manage → Cases** and link their text ranges.
+
+- Assign different colour families to I1 and I2 and save. Participants can share a family for visual grouping. Shades distinguish codes without implying rank. Automatic colours may repeat beyond 16 sources.
+- The original palette changes code colours across the project. Choose colours on the right in order, select codes on the left and apply. Colours cycle. Use **Restore code colours** to return to this display.
+- In Code text, switch to **Diagram** and choose **Multiple…** to check both files. Shared codes appear once with split colours and labels. Double-click an I2 code while reading I1 to open its passage without resetting the comparison, position or zoom. For case and colour-family comparisons use the standalone **Coding → Code organiser**.
+- **Follow current file** limits the view to your active document. Grey categories have no matches here and remain available as destinations. A category count of 2/5 means two codes in scope out of five in the project, including descendants.
+
+## 5. Find and filter
+
+| Control | Behaviour |
+| --- | --- |
+| ★ Important | Right-click to flag the whole code. ☆ means the code only contains important excerpts. The ★ filter requires a whole-code flag. |
+| Has memo | Finds a non-blank code memo or an excerpt memo in scope. All checked filters apply together. |
+| Count | Uses direct text references in scope. Exactly 2 matches two, At least 2 includes two, More than 2 starts at three. |
+| Sort | Orders siblings by name or first occurrence, ascending or descending. First occurrence uses file and text position. |
+| Search | Find codes and categories in the current diagram. Use arrows, Enter or Shift+Enter. Check your scope and reset filters if a known item is missing. |
+
+Use **Interview tree and comparison** or **Memo summary** for broader searches across quotations and notes.
+
+## 6. Organise and apply changes
+
+**Refresh and arrange** redraws links by hierarchy while keeping pending edits, filters and zoom. **Fit to window** scales the entire diagram. **Refresh** rereads the project and may ask to discard changes. Use Refresh and arrange to tidy a crowded canvas.
+
+- **Move** — Right-click a node and search for a destination category by name or parent path. Names are unique project-wide within each type. A code and category may share a name. Use **Locate existing** in a duplicate warning to find the original.
+- **Duplicate** — A code has one direct parent. Use **Duplicate code** to choose a new name and category. A copy retains the memo, colour and importance, excluding subcodes. Optionally copy text and media codings with their excerpt memos. This increases reference counts. The two codes then evolve independently. Consider a memo for alternative interpretations that should leave counts unchanged.
+- **Delete a category** — Select All files and clear filters. Delete category only moves direct children up to the nearest retained ancestor or to the top level. The deleted category’s own memo is removed. Check the confirmation carefully before deleting an entire branch.
+- **Merge** — Apply pending edits first. Select one code and search for a target or Ctrl-select two codes. Confirm the code to keep. A scoped merge reassigns your excerpts in scope and retains the source definition and outside references. Check overlapping case boundaries first. A project-wide merge affects all coders and media, transfers children and removes the source. Back up before confirming an immediate merge.
+- **Apply changes** — Check the preview for moves, renames, additions and deletions. Filters limit visibility. Definitions and hierarchy are project-wide. Cancel the preview to keep working on the diagram.
+
+## 7. Recover after an interruption
+
+The organiser checks for pending code-tree edits roughly every 1.2 seconds. Look for the local draft status. Panning and zooming alone do not create a draft. Changes since the last successful check may be lost.
+
+1. Use the same computer account, coder, project path and organiser entry point. The embedded and standalone organisers keep separate drafts.
+2. Check the scope and timestamp in the prompt. **Recover draft** restores the pending canvas. Review it, then **Apply changes** to write to the project. Successful application clears the draft.
+3. **Later** retains the file and pauses autosave for this session. **Set aside** archives it. If the saved code tree has changed, the application keeps the old draft separate to avoid overwriting newer work.
+4. If recovery fails, copy the draft and the entire project before troubleshooting. Keep the path in the warning. A draft cannot replace the project database.
+
+Drafts are local plain-text files in `~/.qualcoder/review-drafts-v1`. They can contain sensitive names and memos. The draft protects pending organiser edits. File notes, existing memo edits in details, source markings, importance flags and explicitly confirmed immediate merges follow separate save rules.
+
+## 8. Check results and maintain your project
+
+Use Code retrieval to check excerpts, then frequencies, coding matrices and co-occurrences to examine patterns. Check coder, scope and copied references before interpreting counts. Counts of codings do not count unique participants. See the [original manual](https://qualcoder.org/) for PDFs, images, audiovisual coding, journals, attributes, reporting and REFI-QDA exchange.
+
+Keep projects, exports and drafts in approved storage. Some merge and delete operations write a database snapshot to a sibling folder named `Project.qda-review-backups`. Back up the whole project and linked media regularly. AI features are optional. Check your data permissions before sending interview content to external services.
+
+For a bug report include your version, OS, language, entry point, filters and steps to reproduce. Use invented examples and redact names, paths and access keys.
