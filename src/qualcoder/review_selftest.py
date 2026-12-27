@@ -26,6 +26,8 @@ def verify():
     assert qt_labels.translate('MainWindow', 'Code organiser') == '编码整理图'
     with open(app.get_language_file_path('zh', 'mo'), 'rb') as handle:
         labels = gettext.GNUTranslations(handle)
+        assert labels.gettext('Latest Release: ').strip() == '最新版本：'
+        assert labels.gettext('Newer release available: ').strip() == '发现新版本：'
         assert labels.gettext('Cancel') == '取消'
         assert labels.gettext('AI: Ready') == 'AI 就绪'
         assert labels.gettext('AI: Checked all documents, memory is up to date.') == 'AI 已检查全部文件，索引已是最新。'
