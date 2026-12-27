@@ -1,0 +1,69 @@
+name: Stage tested archives on a draft release
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful desktop build run ID
+        required: true
+        type: string
+      tag:
+        description: Existing draft release tag targeting the same commit
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: write
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ inputs.run_id }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Verify provenance and download artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ && "$TAG" =~ ^v[0-9]+\.[0-9]+-review\.[0-9]+$ ]]
+          gh api "repos/$GH_REPO/actions/runs/$RUN_ID" > run.json
+          jq -e --arg repo "$GH_REPO" '.conclusion == "success" and .path == ".github/workflows/build.yml" and .head_branch == "main" and .head_repository.full_name == $repo and (.event == "push" or .event == "workflow_dispatch")' run.json
+          revision=$(jq -r .head_sha run.json)
+          gh release view "$TAG" --json isDraft,targetCommitish | jq -e --arg rev "$revision" '.isDraft and .targetCommitish == $rev'
+          for ext in mo qm; do
+            gh api "repos/$GH_REPO/contents/src/qualcoder/i18n/zh.$ext?ref=$revision" --jq .content | base64 -d > "zh.$ext"
+          done
+          gh run download "$RUN_ID" -n windows-build -D windows
+          gh run download "$RUN_ID" -n mac-build -D mac
+      - name: Verify archives and bundled translations
+        shell: python
+        run: |
+          from pathlib import Path
+          from zipfile import ZipFile
+          import hashlib, plistlib, re
+          packages = {
+              'windows/QualCoder-Review-Windows-x64.zip': 'QualCoder-Review/QualCoder-Review.exe',
+              'mac/QualCoder-Review-macOS-arm64.zip': 'QualCoder-Review.app/Contents/MacOS/QualCoder-Review'
+          }
+          with open('SHA256SUMS.txt', 'w') as checksums:
+              for archive, exe in packages.items():
+                  with ZipFile(archive) as z:
+                      assert z.testzip() is None
+                      assert exe in z.namelist()
+                      assert not any(re.search(r'(?i)(?:^|/)([^/]*\.qda|config-review\d+\.ini|recent_projects.*txt|review-drafts-v1|\.qualcoder)(/|$)', n) or '..' in Path(n).parts or n.startswith('/') for n in z.namelist())
+                      for label in ('zh.mo', 'zh.qm'):
+                          assert any(z.read(n) == Path(label).read_bytes() for n in z.namelist() if n.endswith('qualcoder/i18n/' + label))
+                      if archive.startswith('mac/'):
+                          base = 'QualCoder-Review.app/Contents/'
+                          assert base + '_CodeSignature/CodeResources' in z.namelist()
+                          assert plistlib.loads(z.read(base + 'Info.plist'))['CFBundleIdentifier'] == 'io.github.pancrasding.qualcoderreview'
+                  with open(archive, 'rb') as f:
+                      checksum = hashlib.file_digest(f, 'sha256').hexdigest()
+                  print(checksum, Path(archive).name, sep='  ', file=checksums)
+      - name: Stage verified packages without publishing
+        run: |
+          cat SHA256SUMS.txt
+          gh release upload "$TAG" windows/QualCoder-Review-Windows-x64.zip mac/QualCoder-Review-macOS-arm64.zip SHA256SUMS.txt
