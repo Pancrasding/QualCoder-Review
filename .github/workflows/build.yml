@@ -29,7 +29,6 @@ jobs:
           python -m pip check
           python -m pip freeze > mac-dependencies.txt
       - name: Test and bundle
-        if: hashFiles('QualCoder-Review.spec') != ''
         run: |
           python -m unittest discover tests
           python -m PyInstaller -y --clean QualCoder-Review.spec > "$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
@@ -45,5 +44,46 @@ jobs:
           path: |
             QualCoder-Review-macOS-*.zip
             mac-dependencies.txt
+          compression-level: 0
+          retention-days: 7
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 55
+    env:
+      PYTHONPATH: src
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install -U pip
+          python -m pip install -r requirements.txt
+          if ($LASTEXITCODE) { exit 1 }
+          python -m pip check
+          if ($LASTEXITCODE) { exit 1 }
+          python -m pip freeze > windows-dependencies.txt
+      - name: Test and bundle
+        run: |
+          python -m unittest discover tests
+          if ($LASTEXITCODE) { exit 1 }
+          python -m PyInstaller -y --clean QualCoder-Review.spec
+          if ($LASTEXITCODE) { exit 1 }
+          $exe = 'dist/QualCoder-Review/QualCoder-Review.exe'
+          $process = Start-Process -FilePath $exe -ArgumentList '--review-self-test' -PassThru -WindowStyle Hidden
+          if (!$process.WaitForExit(180000) -or $process.ExitCode -ne 0) { throw 'Bundle test failed' }
+          7z a -tzip -mx=3 QualCoder-Review-Windows-x64.zip ./dist/QualCoder-Review
+          if ($LASTEXITCODE) { exit 1 }
+          Get-FileHash *.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-build
+          path: |
+            QualCoder-Review-Windows-x64.zip
+            windows-dependencies.txt
           compression-level: 0
           retention-days: 7
