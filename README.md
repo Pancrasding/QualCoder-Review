@@ -30,3 +30,7 @@ Use Python 3.12 in a clean virtual environment. Follow the [build workflow](.git
 Review uses a source snapshot of QualCoder. To bring in upstream fixes, compare the baseline tag above with the proposed version, port the relevant changes on a separate branch and test with disposable projects. Pay particular attention to changes in the database schema, code trees and data export. Retain the original authors’ credits.
 
 The Chinese catalogues are under [src/qualcoder/i18n](src/qualcoder/i18n). Review additions use fixed UI labels in [research.py](src/qualcoder/research.py). See the [translation notes](docs/TRANSLATIONS.md) for the current scope and checks.
+
+## Credits and licensing
+
+The [LGPL 3.0](LICENSE.txt) incorporates the [GNU GPL 3.0](GPL-3.0.txt). The original authors and citation are retained in the source and [CITATION.cff](CITATION.cff). For a specific build, see its release notes for the corresponding source revision. Third-party components retain their own licences.
