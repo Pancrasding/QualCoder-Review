@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: QualCoder Review 1.1\n"
+"Project-Id-Version: QualCoder Review 1.1.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-30 15:12+0200\n"
 "PO-Revision-Date: 2026-08-28 13:07+0200\n"
@@ -15472,7 +15472,7 @@ msgstr ""
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:2091
 msgid "Are you sure you want to quit?"
-msgstr "你确定要辞职吗？"
+msgstr "确定要退出 QualCoder Review 吗？"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/__main__.py:2171
 msgid "Enter project name"

@@ -1,6 +1,6 @@
 # QualCoder Review
 
-**QualCoder Review 1.1** · [Downloads / 下载](https://github.com/Pancrasding/QualCoder-Review/releases) · [English guide](docs/README.md) · [中文使用手册](docs/README.zh-CN.md) · [Build checks](https://github.com/Pancrasding/QualCoder-Review/actions/workflows/build.yml)
+**QualCoder Review 1.1.1** · [Downloads / 下载](https://github.com/Pancrasding/QualCoder-Review/releases) · [English guide](docs/README.md) · [中文使用手册](docs/README.zh-CN.md) · [Build checks](https://github.com/Pancrasding/QualCoder-Review/actions/workflows/build.yml)
 
 An independent English and Simplified Chinese edition of [QualCoder 4.0](https://github.com/ccbogel/QualCoder/tree/4.0) for qualitative research.
 

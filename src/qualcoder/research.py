@@ -5353,12 +5353,12 @@ def order_node_menu(menu,actions):
     # Keep the original QActions and callbacks while grouping by intent.
     actions['copy_name']=next((a for a in menu.actions() if a.property('review_copy')),None)
     groups=[
-        ['coded_action','case_action','show_memo_action'],
-        ['rename_action','memo_action','star_action','copy_name','duplicate_action'],
         ['link_code_to_category_action','link_category_under_category_action','link_code_under_code_action',
          'remove_code_from_category_action','remove_code_from_parent_code_action','remove_category_from_category_action',
          'add_sub_code_action','add_code_action'],
         ['local_merge','merge_code_into_code_action','merge_category_into_category_action'],
+        ['coded_action','case_action','show_memo_action','rename_action','memo_action',
+         'star_action','copy_name','duplicate_action'],
         ['delete_action']]
     ordered=[[actions.get(k) for k in group if actions.get(k) and actions[k].isVisible()] for group in groups]
     for a in menu.actions():menu.removeAction(a)

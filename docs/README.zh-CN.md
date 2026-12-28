@@ -1,4 +1,4 @@
-# QualCoder Review 1.1 使用手册
+# QualCoder Review 1.1.1 使用手册
 
 [English](README.md) · [下载与版本说明](https://github.com/Pancrasding/QualCoder-Review/releases) · [QualCoder 原版手册](https://qualcoder.org/) · [反馈问题](https://github.com/Pancrasding/QualCoder-Review/issues)
 

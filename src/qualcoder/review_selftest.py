@@ -28,10 +28,23 @@ def verify():
         labels = gettext.GNUTranslations(handle)
         assert labels.gettext('Latest Release: ').strip() == '最新版本：'
         assert labels.gettext('Newer release available: ').strip() == '发现新版本：'
+        assert labels.gettext('Exit') == '退出'
+        assert labels.gettext('Are you sure you want to quit?') == '确定要退出 QualCoder Review 吗？'
         assert labels.gettext('Cancel') == '取消'
         assert labels.gettext('AI: Ready') == 'AI 就绪'
         assert labels.gettext('AI: Checked all documents, memory is up to date.') == 'AI 已检查全部文件，索引已是最新。'
     from qualcoder.review_chrome import install
+    menu = W.QMenu()
+    actions = {key: menu.addAction(key) for key in (
+        'delete_action', 'rename_action', 'merge_code_into_code_action', 'coded_action',
+        'link_code_to_category_action', 'local_merge', 'case_action', 'add_sub_code_action')}
+    actions['case_action'].setVisible(False)
+    copy = menu.addAction('copy')
+    copy.setProperty('review_copy', True)
+    review.order_node_menu(menu, actions)
+    assert [a.text() for a in menu.actions()] == [
+        'link_code_to_category_action', 'add_sub_code_action', '', 'local_merge',
+        'merge_code_into_code_action', '', 'coded_action', 'rename_action', 'copy', '', 'delete_action']
     main = W.QMainWindow()
     bar = main.menuBar()
     bar.addMenu('Project')
@@ -51,9 +64,11 @@ def verify():
         main.review_header.max_button.click()
         application.processEvents()
         assert main.isMaximized()
+        assert main.review_header.max_button.symbol == 'restore'
         main.review_header.max_button.click()
         application.processEvents()
         assert not main.isMaximized()
+        assert main.review_header.max_button.symbol == 'maximize'
     main.close()
     assert review.ui_text('刷新') == 'Refresh'
     builtins._qc_review_lang = 'zh'

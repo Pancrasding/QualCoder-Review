@@ -5,7 +5,66 @@ from PyQt6 import QtCore as C, QtGui as G, QtWidgets as W
 
 Qt = C.Qt
 Event = C.QEvent.Type
-Style = W.QStyle.StandardPixmap
+
+
+class CaptionButton(W.QToolButton):
+    """Borderless Windows caption symbols, aligned to physical pixels at any DPI."""
+    def __init__(self, parent, symbol, label):
+        super().__init__(parent)
+        self.setFixedSize(46, 32)
+        self.setAutoRaise(True)
+        self.setSymbol(symbol, label)
+
+    def setSymbol(self, symbol, label):
+        self.symbol = symbol
+        self.setToolTip(label)
+        self.setAccessibleName(label)
+        self.update()
+
+    def paintEvent(self, event):
+        painter = G.QPainter(self)
+        ink = self.palette().color(G.QPalette.ColorRole.WindowText)
+        if self.underMouse() or self.isDown() or self.hasFocus():
+            if self.symbol == 'close' and (self.underMouse() or self.isDown()):
+                painter.fillRect(self.rect(), G.QColor('#b50d1b' if self.isDown() else '#c42b1c'))
+                ink = G.QColor('white')
+            else:
+                tint = G.QColor(ink)
+                tint.setAlpha(42 if self.isDown() else 24)
+                painter.fillRect(self.rect(), tint)
+        scale = self.devicePixelRatioF()
+        painter.scale(1 / scale, 1 / scale)
+        size = round(10 * scale)
+        stroke = max(1, round(scale))
+        painter.translate(round((self.width() * scale - size) / 2),
+                          round((self.height() * scale - size) / 2))
+
+        def outline(x, y, width):
+            painter.fillRect(x, y, width, stroke, ink)
+            painter.fillRect(x, y + width - stroke, width, stroke, ink)
+            painter.fillRect(x, y, stroke, width, ink)
+            painter.fillRect(x + width - stroke, y, stroke, width, ink)
+
+        if self.symbol == 'minimize':
+            painter.fillRect(0, (size - stroke) // 2, size, stroke, ink)
+        elif self.symbol == 'maximize':
+            outline(0, 0, size)
+        elif self.symbol == 'restore':
+            offset = round(2 * scale)
+            side = size - offset
+            outline(0, offset, side)
+            painter.fillRect(offset, 0, side, stroke, ink)
+            painter.fillRect(size - stroke, 0, stroke, side, ink)
+            painter.fillRect(offset, 0, stroke, offset, ink)
+            painter.fillRect(side, side - stroke, offset, stroke, ink)
+        else:
+            painter.setRenderHint(G.QPainter.RenderHint.Antialiasing)
+            pen = G.QPen(ink, scale)
+            pen.setCapStyle(Qt.PenCapStyle.FlatCap)
+            painter.setPen(pen)
+            painter.drawLine(0, 0, size, size)
+            painter.drawLine(size, 0, 0, size)
+        painter.end()
 
 
 def install(window, ui):
@@ -33,23 +92,17 @@ class WindowHeader(C.QObject):
         row.setContentsMargins(0, 0, 0, 0)
         row.setSpacing(0)
 
-        def button(icon, text, callback):
-            b = W.QToolButton(controls)
-            b.setAutoRaise(True)
-            b.setFixedSize(44, 31)
-            b.setToolTip(text)
-            b.setAccessibleName(text)
-            b.setIcon(window.style().standardIcon(icon))
+        def button(symbol, text, callback):
+            b = CaptionButton(controls, symbol, text)
             b.clicked.connect(callback)
             row.addWidget(b)
             return b
 
-        button(Style.SP_TitleBarMinButton, _('Minimise'), window.showMinimized)
-        self.max_button = button(Style.SP_TitleBarMaxButton, _('Maximise'), self.toggle)
-        close = button(Style.SP_TitleBarCloseButton, _('Close'), window.close)
-        close.setStyleSheet('QToolButton:hover {background:#df3540}')
+        button('minimize', _('Minimise'), window.showMinimized)
+        self.max_button = button('maximize', _('Maximise'), self.toggle)
+        button('close', _('Close'), window.close)
         bar.setCornerWidget(controls, Qt.Corner.TopRightCorner)
-        bar.setMinimumHeight(31)
+        bar.setMinimumHeight(32)
         self.controls = controls
         window.windowTitleChanged.connect(self.update_title)
         self.grips = []
@@ -89,11 +142,8 @@ class WindowHeader(C.QObject):
         self.update_title()
         w, h = self.win.width(), self.win.height()
         maximised = self.win.isMaximized()
-        icon = Style.SP_TitleBarNormalButton if maximised else Style.SP_TitleBarMaxButton
-        self.max_button.setIcon(self.win.style().standardIcon(icon))
-        name = _('Restore') if maximised else _('Maximise')
-        self.max_button.setToolTip(name)
-        self.max_button.setAccessibleName(name)
+        self.max_button.setSymbol('restore' if maximised else 'maximize',
+                                  _('Restore') if maximised else _('Maximise'))
         for grip, dx, dy in self.grips:
             size = 7 if dx and dy else 3
             grip.setGeometry(7 if not dx else (0 if dx < 0 else w-size),

@@ -2098,12 +2098,16 @@ Click "Yes" to start now.')
         """
 
         if not self.force_quit:
-            reply = QtWidgets.QMessageBox.question(
-                self, 'Message', _("Are you sure you want to quit?"),
-                QtWidgets.QMessageBox.StandardButton.Yes,
-                QtWidgets.QMessageBox.StandardButton.No
-            )
-            if reply != QtWidgets.QMessageBox.StandardButton.Yes:
+            box = QtWidgets.QMessageBox(QtWidgets.QMessageBox.Icon.Question,
+                                        _("Exit"), _("Are you sure you want to quit?"), parent=self)
+            exit_button = box.addButton(_("Exit"), QtWidgets.QMessageBox.ButtonRole.AcceptRole)
+            cancel = box.addButton(_("Cancel"), QtWidgets.QMessageBox.ButtonRole.RejectRole)
+            box.setDefaultButton(cancel)
+            box.setEscapeButton(cancel)
+            box.exec()
+            proceed = box.clickedButton() == exit_button
+            box.deleteLater()
+            if not proceed:
                 event.ignore()
                 return
             if not self.confirm_leave_unsaved():
