@@ -1749,20 +1749,10 @@ class CodeOrganiser(QDialog):
         self.review_load(getattr(self,"review_root",None))
 
     def update_merged_coded_segments(self, old_cid, new_cid):
-        """ Update cid for each coded segment in text, A/V, image.
-        Delete where there is a duplicate Integrity error.
-        """
-
+        """Reassign segments in the existing Apply transaction."""
         cur = self.app.conn.cursor()
-        ct_sql = "select ctid from code_text where cid=?"
-        cur.execute(ct_sql, [old_cid])
-        ct_res = cur.fetchall()
-        for ct in ct_res:
-            try:
-                cur.execute("update code_text set cid=? where ctid=?", [new_cid, ct[0]])
-            except sqlite3.IntegrityError as e_:
-                # print(ct, e_)
-                cur.execute("delete from code_text where ctid=?", [ct[0]])
+        source = cur.execute("select name from code_name where cid=?", (old_cid,)).fetchone()
+        review.merge_text_codings(self.app.conn, old_cid, new_cid, source[0] if source else str(old_cid))
         av_sql = "select avid from code_av where cid=?"
         cur.execute(av_sql, [old_cid])
         av_res = cur.fetchall()

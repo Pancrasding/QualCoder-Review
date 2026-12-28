@@ -1,4 +1,4 @@
-# QualCoder Review 1.1.1 user guide
+# QualCoder Review 1.1.2 user guide
 
 [简体中文](README.zh-CN.md) · [Downloads and release notes](https://github.com/Pancrasding/QualCoder-Review/releases) · [Original QualCoder manual](https://qualcoder.org/) · [Report an issue](https://github.com/Pancrasding/QualCoder-Review/issues)
 
@@ -68,7 +68,7 @@ Use **Interview tree and comparison** or **Memo summary** for broader searches a
 
 ## 6. Organise and apply changes
 
-> If two codes cover exactly the same span in a file, back up the project and merge from the diagram **inside Code text**. The legacy code tree and the unfiltered standalone organiser can discard a duplicate excerpt’s memo or importance flag.
+> From 1.1.2 the tree and both diagrams keep distinct memos and the important flag when merging text codes on the same span, file and coder. Partially overlapping spans stay separate. Back up your project before a merge. This fix cannot restore previously discarded notes.
 
 **Refresh and arrange** redraws links by hierarchy while keeping pending edits, filters and zoom. **Fit to window** scales the entire diagram. **Refresh** rereads the project and may ask to discard changes. Use Refresh and arrange to tidy a crowded canvas.
 

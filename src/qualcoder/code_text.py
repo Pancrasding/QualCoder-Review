@@ -1443,9 +1443,7 @@ class DialogCodeText(QtWidgets.QWidget):
             for file_ in self.files:
                 if file_['id'] != preserved_file['id']:
                     continue
-                for key in ("start", "end", "start_line"):
-                    if key in preserved_file:
-                        file_[key] = preserved_file[key]
+                file_['start'], file_['end'] = review.refreshed_range(preserved_file, file_['characters'])
                 self.load_file(file_)
                 restored = True
                 break
@@ -4639,8 +4637,10 @@ class DialogCodeText(QtWidgets.QWidget):
             self.file_ = None
             review.note_file_changed(self)
             return
-        if "end" not in self.file_:
-            self.file_['end'] = len(file_result['fulltext'])
+        # Manage Files can deliver a source event without rebuilding the file list.
+        length = len(file_result['fulltext'])
+        start, end = review.refreshed_range(self.file_, length)
+        self.file_.update(start=start, end=end, characters=length, fulltext=file_result['fulltext'])
         sql_values.append(int(file_result['id']))
         # Determine start line
         if self.file_['start'] == 0:

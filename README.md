@@ -1,6 +1,6 @@
 # QualCoder Review
 
-**QualCoder Review 1.1.1** · [Downloads / 下载](https://github.com/Pancrasding/QualCoder-Review/releases) · [English guide](docs/README.md) · [中文使用手册](docs/README.zh-CN.md) · [Build checks](https://github.com/Pancrasding/QualCoder-Review/actions/workflows/build.yml)
+**QualCoder Review 1.1.2** · [Downloads / 下载](https://github.com/Pancrasding/QualCoder-Review/releases) · [English guide](docs/README.md) · [中文使用手册](docs/README.zh-CN.md) · [Build checks](https://github.com/Pancrasding/QualCoder-Review/actions/workflows/build.yml)
 
 An independent English and Simplified Chinese edition of [QualCoder 4.0](https://github.com/ccbogel/QualCoder/tree/4.0) for qualitative research.
 
@@ -35,9 +35,9 @@ Based on upstream tag 4.0, commit `b95e021c93eb29a646ee7a8de196c281b7890ddf`. Th
 
 ## Versions / 版本
 
-**Review** refers to revisiting excerpts and checking codes against the transcript. This edition has its own release numbers. [Review 18](https://github.com/Pancrasding/QualCoder-Review/releases/tag/v4.0-review.18) used the old build count. **1.1** succeeds it. A fix can be released as **1.1.1**, a feature update as **1.2** and a major change as **2.0**.
+**Review** refers to revisiting excerpts and checking codes against the transcript. This edition has its own release numbers. [Review 18](https://github.com/Pancrasding/QualCoder-Review/releases/tag/v4.0-review.18) used the old build count. **1.1** succeeds it. A fix can be released as **1.1.2**, a feature update as **1.2** and a major change as **2.0**.
 
-**Review** 指回看原文、复核编码。**1.1** 接续原先按开发轮次命名的 Review 18。后续修复用 **1.1.1**，新增功能用 **1.2**，重大改版用 **2.0**。原版 QualCoder 的版本号单独保留，方便查阅和引用。
+**Review** 指回看原文、复核编码。**1.1** 接续原先按开发轮次命名的 Review 18。后续修复用 **1.1.2**，新增功能用 **1.2**，重大改版用 **2.0**。原版 QualCoder 的版本号单独保留，方便查阅和引用。
 
 English is the default. To use Simplified Chinese, select **Project → Settings → Language → 简体中文** and restart. You may still encounter English in upstream dialogs. Never include interview files, project archives or identifying screenshots in public issues.
 

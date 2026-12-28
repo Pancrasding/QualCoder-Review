@@ -1,7 +1,7 @@
 """Public Review release. Upstream project and database versions are independent."""
 import re
 
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 TAG = "v" + VERSION
 TITLE = "QualCoder Review " + VERSION
 REPOSITORY = "Pancrasding/QualCoder-Review"

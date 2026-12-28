@@ -63,7 +63,6 @@ class DialogJournals(QtWidgets.QDialog):
         self.keypress_timer = datetime.datetime.now()  # Timer to reduce overly sensitive key events
         self.text_changed_flag = False
         self.rows_hidden = False
-        QtWidgets.QDialog.__init__(self)
         self.ui = Ui_Dialog_journals()
         self.ui.setupUi(self)
         self.setWindowFlags(self.windowFlags() & ~QtCore.Qt.WindowType.WindowContextHelpButtonHint)

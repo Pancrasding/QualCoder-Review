@@ -1566,16 +1566,7 @@ class CodeTreeController(QtCore.QObject):
                 target_memo = target_code.get('memo', '') or ''
                 new_memo = (target_memo + merged_block).strip()
                 cur.execute("update code_name set memo=? where cid=?", [new_memo, new_cid])
-                target_code['memo'] = new_memo
-            # Update cid for each coded segment in text, av, image. Delete where there is an Integrity error
-            ct_sql = "select ctid from code_text where cid=?"
-            cur.execute(ct_sql, [old_cid])
-            ct_res = cur.fetchall()
-            for ct in ct_res:
-                try:
-                    cur.execute("update code_text set cid=? where ctid=?", [new_cid, ct[0]])
-                except sqlite3.IntegrityError:
-                    cur.execute("delete from code_text where ctid=?", [ct[0]])
+            review.merge_text_codings(self.app.conn, old_cid, new_cid, item['name'])
             av_sql = "select avid from code_av where cid=?"
             cur.execute(av_sql, [old_cid])
             av_res = cur.fetchall()
@@ -1607,6 +1598,12 @@ class CodeTreeController(QtCore.QObject):
                 keep = [t for t in recent_res[0].split() if not (t.isdigit() and int(t) == old_cid)]
                 cur.execute("update project set recently_used_codes=?", [" ".join(keep), ])
             self.app.conn.commit()
+            if target_code is not None:
+                target_code['memo'] = new_memo
+        except ValueError as error:
+            self.app.conn.rollback()
+            Message(self.app, _("Cannot merge code"), str(error), "warning").exec()
+            return
         except Exception as e_:
             logger.warning(e_)
             self.app.conn.rollback()  # Revert all changes

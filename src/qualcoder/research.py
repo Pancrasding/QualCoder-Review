@@ -1136,6 +1136,38 @@ class Index:
             for n,s in db.execute('select name,jentry from journal'):add(ui_text('日志'),n,s)
         return out
 
+def refreshed_range(previous, length):
+    """Follow edits to the whole file, but preserve an explicitly loaded slice."""
+    start = previous.get('start', 0)
+    end = previous.get('end')
+    if start == 0 and (end is None or end == previous.get('characters')):
+        return 0, length
+    start = min(length, max(0, start))
+    return start, length if end is None else max(start, min(end, length))
+
+
+def merge_text_codings(db, old, new, source_name, refs=None):
+    """Run within the caller's transaction. Match only the exact coding key."""
+    if old == new:
+        raise ValueError(ui_text('请选择不同编码。'))
+    if refs is None:
+        refs = rows(db, 'select * from code_text where cid=?', (old,))
+    for ref in refs:
+        duplicate = rows(db, 'select * from code_text where cid=? and fid=? and pos0=? and pos1=? and owner=?',
+                         (new, ref['fid'], ref['pos0'], ref['pos1'], ref['owner']))
+        if not duplicate:
+            db.execute('update code_text set cid=? where ctid=?', (new, ref['ctid']))
+            continue
+        target = duplicate[0]
+        if (normal(ref['seltext']) != normal(target['seltext']) or
+                (ref['avid'] and target['avid'] and ref['avid'] != target['avid'])):
+            raise ValueError(ui_text('重复片段的原文或媒体链接冲突，已取消。'))
+        db.execute('update code_text set memo=?, important=?, avid=? where ctid=?',
+                   (joinmemo(target['memo'], ref['memo'], source_name),
+                    target['important'] or ref['important'], target['avid'] or ref['avid'], target['ctid']))
+        db.execute('delete from code_text where ctid=?', (ref['ctid'],))
+
+
 def merge(app,index,old,new,local=None):
     if new==old:raise ValueError(ui_text('请选择不同编码。'))
     def apply(db):
@@ -1161,17 +1193,7 @@ def merge(app,index,old,new,local=None):
                 if r['cid']!=old or r['owner']!=app.settings['codername']:
                     raise ValueError(ui_text('仅支持改标当前编码员的片段。'))
                 checked_text(db,r)
-        for r in refs:
-            dup=rows(db,'select * from code_text where cid=? and fid=? and pos0=? and pos1=? and owner=?',
-                (new,r['fid'],r['pos0'],r['pos1'],r['owner']))
-            if dup:
-                d=dup[0]
-                if normal(r['seltext'])!=normal(d['seltext']) or (r['avid'] and d['avid'] and r['avid']!=d['avid']):
-                    raise ValueError(ui_text('重复片段的原文或媒体链接冲突，已取消。'))
-                db.execute('update code_text set memo=?,important=?,avid=? where ctid=?',
-                    (joinmemo(d['memo'],r['memo'],src['name']),d['important'] or r['important'],d['avid'] or r['avid'],d['ctid']))
-                db.execute('delete from code_text where ctid=?',(r['ctid'],))
-            else:db.execute('update code_text set cid=? where ctid=?',(new,r['ctid']))
+        merge_text_codings(db, old, new, src['name'], refs)
         if local is not None:return
         db.execute('update code_name set memo=? where cid=?',(joinmemo(dst['memo'],src['memo'],src['name']),new))
         for table in ('code_image','code_av'):
