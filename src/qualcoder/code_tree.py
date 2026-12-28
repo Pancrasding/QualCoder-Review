@@ -1451,6 +1451,7 @@ class CodeTreeController(QtCore.QObject):
             for code in self.codes:
                 if code['catid'] == catid:
                     cur.execute("update code_name set catid=? where catid=?", [category['catid'], catid])
+            review.memos_ui.A.transfer(self.app.conn, 'cat', catid, category['catid'])
             cur.execute("delete from code_cat where catid=?", [catid])
             # Saved graphs: drop rows pointing at the merged-away category
             cur.execute("delete from gr_cdct_text_item where catid=?", [catid, ])

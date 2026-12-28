@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: QualCoder Review 1.1.2\n"
+"Project-Id-Version: QualCoder Review 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-30 15:12+0200\n"
 "PO-Revision-Date: 2026-08-28 13:07+0200\n"

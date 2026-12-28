@@ -20,7 +20,7 @@ REVIEW_EN = {
     '选择编码所属分类': 'Select a category for the code',
     '选择上级分类': 'Select parent category',
     '请核对以下修改。确认保存后，整个项目的编码树都会更新。': 'Review these changes. Applying them updates the code tree across the project.',
-    '移到分类…': 'Move to category…',
+    '移到/更换分类…': 'Move to or change category…',
     '设为其他编码的子编码…': 'Make a subcode of…',
     '全项目合并编码…': 'Merge codes across project…',
     '新建子编码…': 'New subcode…',
@@ -34,7 +34,7 @@ REVIEW_EN = {
     '仅删除分类（保留编码）…': 'Delete category only (keep codes)…',
     '建立编码副本…': 'Duplicate code…',
     ' 个分类已选中': ' categories selected',
-    '批量移到分类…': 'Move codes to category…',
+    '批量移到/更换分类…': 'Move codes to or change category…',
     '批量设为子编码…': 'Make selected codes subcodes…',
     '批量移到其他分类下…': 'Move categories under…',
     '删除所选编码…': 'Delete selected codes…',
@@ -1083,6 +1083,9 @@ def coded_menu(d,pos):
     return True
 
 
+from . import review_memos as memos_ui
+
+
 class Index:
     """Only fully contained segments belong to a case, matching QC's case report."""
     def __init__(self,app):
@@ -1116,24 +1119,25 @@ class Index:
         def member(kind,i):
             if multi_scope(scope):return scope[0]=='multi_'+kind and i in scope[1]
             return group and scope[0]=='group_'+kind and self.palette.assigned.get((kind,i))==scope[1]
-        def add(kind,where,body,node=None,r=None):
-            if body and body.strip():out.append((kind,where,body,node,r))
+        def add(kind,where,body,node=None,r=None,key=None,owner=None):
+            if body and body.strip():
+                out.append(memos_ui.Note(key or node,kind,where,body,node,r,owner))
         for k,code in self.codes.items():
             if not scope or ('code',k) in ancestors:add(ui_text('编码'),code['name'],code['memo'],('code',k))
         for k,cat in self.cats.items():
             if not scope or ('cat',k) in ancestors:add(ui_text('类别'),cat['name'],cat['memo'],('cat',k))
         for r in refs:
-            add(ui_text('片段'),r['codename']+' · '+source_title(self,r,scope)+' · '+r['filename'],r['memo'],('code',r['cid']),r)
+            add(ui_text('片段'),r['codename']+' · '+' · '.join(dict.fromkeys([source_title(self,r,scope),r['filename']]))+f" [{r['pos0']}–{r['pos1']}]",r['memo'],('code',r['cid']),r,('excerpt',r['ctid']),r['owner'])
         for i,(n,m) in self.cases.items():
-            if not scope or member('case',i) or scope==('case',i) or (scope[0]=='file' and any(j==i for j,_,_ in self.links[scope[1]])):add('Case',n,m)
+            if not scope or member('case',i) or scope==('case',i) or (scope[0]=='file' and any(j==i for j,_,_ in self.links[scope[1]])):add('Case',n,m,key=('case',i))
         for i,(n,m) in self.files.items():
-            if not scope or member('file',i) or scope==('file',i) or (scope[0]=='case' and any(j==scope[1] for j,_,_ in self.links[i])):add(ui_text('文件'),n,m)
-        for r in rows(db,"select fid,pos0,pos1,memo from annotation where coalesce(memo,'')<>''"):
+            if not scope or member('file',i) or scope==('file',i) or (scope[0]=='case' and any(j==scope[1] for j,_,_ in self.links[i])):add(ui_text('文件'),n,m,key=('file',i))
+        for r in rows(db,"select anid,owner,fid,pos0,pos1,memo from annotation where coalesce(memo,'')<>''"):
             if not scope or member('file',r['fid']) or any(member('case',i) for i in self.cases_for(r)) or scope==('file',r['fid']) or (scope[0]=='case' and scope[1] in self.cases_for(r)):
-                add(ui_text('批注'),self.files.get(r['fid'],('?',))[0]+f" [{r['pos0']}–{r['pos1']}]",r['memo'])
+                add(ui_text('批注'),self.files.get(r['fid'],('?',))[0]+f" [{r['pos0']}–{r['pos1']}]",r['memo'],key=('annotation',r['anid']),owner=r['owner'])
         if not scope:
-            for s, in db.execute('select memo from project'):add(ui_text('项目'),ui_text('项目 Memo'),s)
-            for n,s in db.execute('select name,jentry from journal'):add(ui_text('日志'),n,s)
+            for i,s in db.execute('select rowid,memo from project'):add(ui_text('项目'),ui_text('项目 Memo'),s,key=('project',i))
+            for i,n,s,owner in db.execute('select jid,name,jentry,owner from journal'):add(ui_text('日志'),n,s,key=('journal',i),owner=owner)
         return out
 
 def refreshed_range(previous, length):
@@ -1165,6 +1169,7 @@ def merge_text_codings(db, old, new, source_name, refs=None):
         db.execute('update code_text set memo=?, important=?, avid=? where ctid=?',
                    (joinmemo(target['memo'], ref['memo'], source_name),
                     target['important'] or ref['important'], target['avid'] or ref['avid'], target['ctid']))
+        memos_ui.A.transfer(db,'excerpt',ref['ctid'],target['ctid'])
         db.execute('delete from code_text where ctid=?', (ref['ctid'],))
 
 
@@ -1294,7 +1299,7 @@ def table(headers):
     return t
 
 class Review(W.QDialog):
-    def __init__(self,app,parent=None,node=None,tab=0):
+    def __init__(self,app,parent=None,node=None,tab=0,graph=None,pending=False):
         super().__init__(parent)
         self.app=app
         self.setWindowTitle(ui_text('访谈编码树与 Memo  ·  QualCoder'))
@@ -1360,50 +1365,52 @@ class Review(W.QDialog):
         btn(b,ui_text('编辑片段 Memo'),self.edit_ref)
         b.addStretch()
         split.setSizes([650,610])
-        self.library=W.QWidget()
+        self.library=memos_ui.MemoPane(self,graph)
         self.tabs.addTab(self.library,ui_text('Memo 汇总'))
-        v=W.QVBoxLayout(self.library)
-        b=box(v)
-        self.kind=W.QComboBox()
-        self.kind.addItems([ui_text('全部类型'),ui_text('编码'),ui_text('片段'),ui_text('类别'),'Case',ui_text('文件'),ui_text('批注'),ui_text('项目'),ui_text('日志')])
-        b.addWidget(self.kind)
-        self.mcount=label('')
-        b.addWidget(self.mcount)
-        b.addStretch()
-        btn(b,ui_text('定位到编码'),self.locate)
-        btn(b,ui_text('Memo 转新编码…'),self.convert)
-        sp=W.QSplitter()
-        v.addWidget(sp,1)
-        self.list=table([ui_text('类型'),ui_text('所属编码 / 来源'),ui_text('Memo 内容')])
-        self.list.setRootIsDecorated(False)
-        self.list.setColumnWidth(0,75)
-        self.list.setColumnWidth(1,280)
-        sp.addWidget(self.list)
-        self.body=reader()
-        sp.addWidget(self.body)
-        sp.setSizes([720,490])
+        if pending:
+            self.tabs.setTabEnabled(0,False)
+        self.tabs.currentChanged.connect(self.switched)
         b=box(root)
-        b.addWidget(label(ui_text('颜色仅标识来源，不改原编码颜色。编码名、层级与编码 Memo 在全项目共享。片段改标可限定范围。')))
-        b.addStretch()
+        self.hint=label('')
+        b.addWidget(self.hint,1)
         btn(b,ui_text('关闭'),self.accept)
         self.tree.currentItemChanged.connect(self.detail)
         self.passages.currentItemChanged.connect(self.preview)
         self.passages.itemDoubleClicked.connect(lambda *_:safe(self,self.open_ref))
-        self.list.currentItemChanged.connect(self.memo_detail)
-        self.list.itemDoubleClicked.connect(lambda *_:safe(self,self.locate))
         self.reload(node)
         self.scopebox.currentIndexChanged.connect(lambda:self.fill(self.current()))
         self.order.currentIndexChanged.connect(lambda:self.fill(self.current()))
-        self.kind.currentIndexChanged.connect(self.memo_list)
         self.timer=C.QTimer(self)
         self.timer.setSingleShot(True)
-        self.timer.timeout.connect(lambda:self.fill(self.current()))
+        self.timer.timeout.connect(lambda:self.library.filter() if self.tabs.currentIndex()==1 else self.fill(self.current()))
         self.search.textChanged.connect(lambda:self.timer.start(160))
-        self.tabs.setCurrentIndex(tab)
+        with C.QSignalBlocker(self.tabs):self.tabs.setCurrentIndex(tab)
+        self.switched(tab)
+
+    def done(self,result):
+        if self.library.flush():
+            self.timer.stop()
+            super().done(result)
+
+    def switched(self,tab):
+        self.order.setVisible(tab==0)
+        if tab:
+            self.hint.setText(memos_ui.tr('单击 ☆ 标星，双击来源定位。右侧编辑后自动保存。','Click ☆ to star. Double-click a source to locate it. Edits save automatically.')
+                              if self.tabs.isTabEnabled(0) else memos_ui.tr('整理图有草稿，保存整理后可转为新编码。','Apply pending changes to enable code creation.'))
+        else:
+            self.hint.setText(ui_text('颜色仅标识来源，不改原编码颜色。编码名、层级与编码 Memo 在全项目共享。片段改标可限定范围。'))
+        if tab==0 and self.isVisible() and hasattr(self,'timer'):
+            if not self.library.flush():
+                self.tabs.setCurrentIndex(1)
+                return
+            self.library.changed=False
+            self.reload(self.current())
+
     def clear(self):
         self.search.clear()
-        self.kind.setCurrentIndex(0)
+        self.library.clear()
         self.scopebox.setCurrentIndex(0)
+        self.fill(self.current())
     def scope(self):
         data=self.scopebox.currentData()
         return as_scope(data)
@@ -1418,6 +1425,10 @@ class Review(W.QDialog):
         self.ix=Index(self.app)
         self.fill(node)
     def fill(self,node=None):
+        if not self.library.flush():return
+        if self.library.changed:
+            self.ix=Index(self.app)
+            self.library.changed=False
         ix=self.ix
         self.stars=stars(self.app.conn)
         self.refs=ix.filter(self.scope())
@@ -1435,7 +1446,7 @@ class Review(W.QDialog):
         if not self.scope():pool.update(('cat',i) for i in ix.cats)
         keys=include(pool)
         self.memos=ix.memos(self.app.conn,self.scope(),self.refs,keys)
-        self.memo_list()
+        self.library.reset(self.memos,ix,keys)
         self.nodes={k:(ix.codes if k[0]=='code' else ix.cats)[k[1]] for k in keys}
         q=self.search.text().strip().casefold()
         if q:
@@ -1568,26 +1579,12 @@ class Review(W.QDialog):
         cat=int(p[3:]) if p.startswith('cat') else None
         code=int(p[4:]) if p.startswith('code') else None
         self.update_node({'supercatid':cat} if node[0]=='cat' else {'catid':cat,'supercid':code})
-    def memo_list(self,*args):
-        self.list.clear()
-        self.body.clear()
-        q=self.search.text().strip().casefold()
-        for i,(typ,n,m,k,r) in enumerate(self.memos):
-            if self.kind.currentIndex() and typ!=self.kind.currentText():continue
-            if q and q not in (n+' '+m+' '+(r['seltext'] if r else '')).casefold():continue
-            item=W.QTreeWidgetItem([typ,n,compact(m,150)])
-            item.setData(0,ROLE,i)
-            self.list.addTopLevelItem(item)
-        self.list.setCurrentItem(self.list.topLevelItem(0))
-        self.mcount.setText(f"{self.list.topLevelItemCount()}{ui_text(' 条   ·   项目 Memo 和日志在全部范围显示')}")
     def selected_memo(self):
-        it=self.list.currentItem()
-        if not it:raise ValueError(ui_text('请选择 Memo。'))
-        return self.memos[it.data(0,ROLE)]
-    def memo_detail(self,*args):
-        if self.list.currentItem():
-            typ,n,m,k,r=self.selected_memo()
-            self.body.setPlainText(typ+'   ·   '+n+'\n\n'+m+(ui_text('\n\n原文\n')+normal(r['seltext']) if r else ''))
+        if not self.library.flush():raise ValueError(self.library.status.text())
+        n=self.library.active
+        if not n:raise ValueError(ui_text('请选择 Memo。'))
+        return n.kind,n.name,n.text,n.node,n.ref
+
     def locate(self):
         _,_,_,k,r=self.selected_memo()
         if not k:raise ValueError(ui_text('这类 Memo 没有关联的编码节点。'))
@@ -1612,13 +1609,17 @@ class Review(W.QDialog):
         self.tabs.setCurrentIndex(0)
 
 
-def launch(window,tab=0):
+def launch(window,tab=0,graph=None,memo_key=None,focus_node=None,analyse_file=None):
     app=window.app
     if not getattr(app,'project_path','') or not getattr(app,'conn',None):
         raise ValueError(ui_text('请先打开一个 QualCoder 项目。'))
     organisers=[o for o in W.QApplication.allWidgets() if getattr(o,'review_graph',False) and o.app is app and o.isVisible()]
-    for o in organisers:
-        if o.has_unsaved_changes():raise ValueError(ui_text('图中有尚未应用的修改，请先按 Apply 保存再整理。'))
+    if graph is not None and graph not in organisers:organisers.append(graph)
+    pending=any(o.has_unsaved_changes() for o in organisers)
+    if pending and not tab:raise ValueError(ui_text('图中有尚未应用的修改，请先按 Apply 保存再整理。'))
+    if graph is None and organisers:graph=organisers[0]
+    for w in W.QApplication.allWidgets():
+        if isinstance(w,FilePad) and w.app is app and not w.flush(True):return
     if any(getattr(w,'edit_mode',False) is True for w in window.findChildren(W.QDialog)):
         raise ValueError(ui_text('请先退出原文编辑模式。'))
     node=None
@@ -1627,8 +1628,8 @@ def launch(window,tab=0):
             x=getattr(it,'code_or_cat',None)
             if x:node=('code',x['cid']) if x.get('cid') is not None else ('cat',x['catid'])
     rev=getattr(app,'review_revision',0)
-    ui=Review(app,window,node,tab)
-    for o in organisers:
+    ui=Review(app,window,node,tab,graph,pending)
+    for o in ([graph] if graph else []):
         if getattr(o,'review_scope',None):
             if multi_scope(o.review_scope):
                 ui.scopebox.addItem(o.review_filter.currentText(),o.review_scope)
@@ -1636,9 +1637,28 @@ def launch(window,tab=0):
                 if as_scope(ui.scopebox.itemData(j))==o.review_scope:
                     ui.scopebox.setCurrentIndex(j)
                     break
+    if memo_key:
+        p=ui.library
+        c=p.code if focus_node[0]=='code' else p.category
+        for i in range(1,c.count()):
+            if tuple(c.itemData(i))==focus_node:
+                c.setCurrentIndex(i)
+                break
+        for i,n in enumerate(p.results):
+            if n.key==memo_key:
+                p.grid.setCurrentCell(i,2)
+                p.editor.setFocus()
+                break
+    if analyse_file is not None:
+        def start():
+            p=ui.library
+            k=('file',analyse_file)
+            if k in p.panel.items:
+                p.panel.new(source=p.panel.items[k])
+        C.QTimer.singleShot(0,lambda:safe(ui,start))
     ui.exec()
     ui.deleteLater()
-    if rev!=getattr(app,'review_revision',0):
+    if not pending and rev!=getattr(app,'review_revision',0):
         for view in window.findChildren(W.QWidget):
             if getattr(view,'review_text_tree',False) and view.app is app:style_tree(view)
         for org in organisers:
@@ -1654,7 +1674,7 @@ def organizer_setup(o):
     o.ui.gridLayout.addLayout(bar,3,0)
     if not getattr(o,'review_compact',False):
         btn(bar,ui_text('访谈编码树'),lambda:launch(o.window()))
-        btn(bar,ui_text('Memo 汇总'),lambda:launch(o.window(),1))
+        memos_ui.add_button(o,bar)
         key=W.QLabel(ui_text('★ 重要编码\n☆ 含重要片段'))
         key.setToolTip(ui_text('右键编码可标记或取消 ★。☆ 只统计当前范围的重要文本片段。两者都有时显示 ★。'))
         bar.addWidget(key)
@@ -1699,7 +1719,9 @@ def has_table(db):
 def stars(db):
     return {i for i, in db.execute("SELECT cid FROM qc_review_star")} if has_table(db) else set()
 
-def transfer(db,old,new):
+def transfer(db,old,new,copy=False):
+    if not copy:
+        memos_ui.A.transfer(db,'code',old,new)
     # Runs inside the host's merge transaction. Deleted codes never leave stale IDs behind.
     if has_table(db) and old!=new:
         db.execute("INSERT OR IGNORE INTO qc_review_star(cid) SELECT ? FROM qc_review_star WHERE cid=?",(new,old))
@@ -1924,6 +1946,7 @@ def graph_style(item):
     note=f"{ui_text('<div>☆ 当前范围有 ')}{n}{ui_text(' 处重要文本片段</div>')}" if n else ''
     item.setToolTip(('<b>'+escape(detail)+'</b>' if detail else '')+note+tooltip(memo,notes,mark))
     if category:style_category(item)
+    if item.scene():memos_ui.schedule_notes(item.scene().parent)
 
 def graph_text(item):
     memo,notes,mark=graph_info(item)
@@ -2974,6 +2997,7 @@ def apply_filtered(o,items):
             check_category_graphs(db,i)
             db.execute('update code_cat set supercatid=? where supercatid=?',(target,i))
             db.execute('update code_name set catid=? where catid=?',(target,i))
+            memos_ui.A.transfer(db,'cat',i,target)
             db.execute('delete from code_cat where catid=?',(i,))
         for i,t in cats.items():
             if i in merges:continue
@@ -3231,11 +3255,13 @@ def apply_lens(o,pack=False,relink=False):
     else:o.scene._grow_scene_rect_to_items()
     o.scene.update()
     refresh_find(o)
+    memos_ui.schedule_notes(o)
 
 def review_changed(t):
     scene=t.scene()
     o=getattr(scene,'parent',None)
     if not getattr(o,'review_graph',False):return
+    memos_ui.schedule_notes(o)
     if getattr(o,'review_workspace',None):refresh_details(o.review_workspace)
     if o.review_star_only.isChecked() or o.review_memo_only.isChecked() or count_rule(o)[0]:
         state=snapshot(o)
@@ -3416,6 +3442,7 @@ class FilePad(W.QWidget):
         actions=box(layout)
         btn(actions,ui_text('保存'),self.save_now)
         btn(actions,ui_text('导出…'),self.export)
+        btn(actions,memos_ui.tr('＋ 分析','＋ Analyse'),self.analyse)
         self.restore=btn(layout,ui_text('重新载入文件笔记'),self.reload_note)
         self.restore.hide()
         self.timer=C.QTimer(self)
@@ -3427,6 +3454,10 @@ class FilePad(W.QWidget):
     def eventFilter(self,obj,event):
         if event.type()==C.QEvent.Type.FocusOut and self.timer.isActive():self.flush()
         return super().eventFilter(obj,event)
+    def analyse(self):
+        if self.fid is not None and self.flush(True):
+            launch(self.window() if hasattr(self.window(),'app') else self,1,analyse_file=self.fid)
+
     def save_now(self):
         if self.flush(True) and not self.restore.isHidden():
             self.open_file(self.requested)
@@ -3449,6 +3480,8 @@ class FilePad(W.QWidget):
             db=self.conn
             if self.app.conn is not db or db.in_transaction:raise ValueError(ui_text('项目已切换或正在写入，请先导出笔记。'))
             with db:
+                db.execute("BEGIN IMMEDIATE")
+                memos_ui.A.ensure(db)
                 changed=db.execute("update source set memo=? where id=? and coalesce(memo,'')=?",(value,self.fid,self.base)).rowcount
                 if changed!=1:raise ValueError(ui_text('文件笔记已被其他窗口修改或文件已删除。草稿仍在，请先导出以免覆盖。'))
             self.original=self.base=value
@@ -3502,6 +3535,7 @@ def manage_notebooks(window):
     if not getattr(app,'conn',None):raise ValueError(ui_text('请先打开项目。'))
     d=W.QDialog(window)
     d.resize(890,590)
+    d.app=app
     d.setWindowTitle(ui_text('文件笔记 · 与 Files 中的 Memo 同步'))
     lay=W.QVBoxLayout(d)
     split=W.QSplitter()
@@ -3755,6 +3789,7 @@ def switch_workbench(h,graph_cls=None):
         g.ui.groupBox_header.hide()
         g.ui.gridLayout.setContentsMargins(0,0,0,0)
         g.review_workspace=h
+        memos_ui.add_button(g,h.review_inline_line)
         setup_find(g,h.review_inline_line,True)
         g.scene.selectionChanged.connect(lambda:refresh_details(h))
         h.review_stack.addWidget(g)
@@ -4830,6 +4865,10 @@ def sync_detail(h,cid,ctid,value):
             ix.codes[cid]['memo']=value
             old=g._initial_model.get(('code',cid))
             if old:old['memo']=value
+            baseline=g.review_catalog.get(('code',cid))
+            if baseline is not None:
+                baseline.update(memo=value,original_memo=value)
+                if g.review_draft.ready:g.review_draft.base=draft_base(g)
         if ctid:
             for r in ix.refs:
                 if r['ctid']==ctid:r['memo']=value
@@ -4849,6 +4888,8 @@ def sync_detail(h,cid,ctid,value):
             apply_lens(g,relink=True)
             put_view(g,state)
         g.scene.update()
+        g.review_draft.flush()
+        memos_ui.schedule_notes(g)
     style_tree(h)
     refresh_details(h)
 
@@ -5090,6 +5131,7 @@ def tidy_nodes(o):
     o.scene.scene_height=bounds.height()
     o._sync_connection_handles()
     o.scene.update()
+    memos_ui.schedule_notes(o)
 
 def refresh_and_tidy(o):
     """Retain the in-memory graph when the user has pending edits."""
@@ -5265,7 +5307,7 @@ class NamePrompt(W.QDialog):
             self.target=btn(layout,ui_text('归入分类 · 顶层（点击选择）'),self.choose)
             self.refs=W.QCheckBox(ui_text('同时复制全项目的原文及媒体标记（含片段 Memo）'))
             self.refs.setEnabled(clone['cid']>0)
-            self.refs.setChecked(False)
+            self.refs.setChecked(self.refs.isEnabled())
             layout.addWidget(self.refs)
             self.notes=label(ui_text('副本保留编码备忘录、颜色和重要标记，不含子编码。之后可独立修改。\n复制标记会增加引用次数。不复制时，可在“全部文件”查看空副本。'))
             layout.addWidget(self.notes)
@@ -5326,7 +5368,7 @@ class NamePrompt(W.QDialog):
 
 def copy_markings(db,source,dest,include):
     if not source or source<0:return
-    transfer(db,source,dest)
+    transfer(db,source,dest,copy=True)
     if not include:return
     if not db.execute('select 1 from code_name where cid=?',(source,)).fetchone():
         raise ValueError(ui_text('原编码已删除，无法复制标记。请先保存副本，再处理原编码。'))

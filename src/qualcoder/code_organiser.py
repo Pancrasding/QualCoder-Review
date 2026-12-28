@@ -1598,6 +1598,8 @@ class CodeOrganiser(QDialog):
                              f"-> {category['insert_id']}")
                 # Update remaining model code catids and pre-existing category supercatids
                 for model_item in model:
+                    if model_item.get('merged_into_catid') == category['catid']:
+                        model_item['merged_into_catid'] = category['insert_id']
                     if model_item['catid'] == category['catid']:
                         model_item['catid'] = category['insert_id']
                     if model_item['supercatid'] == category['catid']:
@@ -1608,10 +1610,20 @@ class CodeOrganiser(QDialog):
             for item in model:
                 if item['delete'] is True and item['cid'] is None:
                     categories_to_delete.append(item)
+            targets = {x['catid']: x.get('merged_into_catid') for x in categories_to_delete}
             for item in categories_to_delete:
                 model.remove(item)
+                target = targets[item['catid']]
+                seen = set()
+                while target in targets:
+                    if target in seen:
+                        raise ValueError('Circular category merge')
+                    seen.add(target)
+                    target = targets[target]
+                item['merged_into_catid'] = target
             for item in categories_to_delete:
                 logger.debug(f"Category to delete {item['original_name']} {item['catid']}")
+                review.memos_ui.A.transfer(self.app.conn, 'cat', item['catid'], item.get('merged_into_catid'))
                 cur.execute("delete from code_cat where catid=?", [item['catid']])
 
             # Delete pre-existing codes flagged for deletion (canvas 'Delete
@@ -2005,6 +2017,7 @@ class GraphicsScene(QtWidgets.QGraphicsScene):
         never re-anchored or shrunk, so the view does not jump. """
         super(GraphicsScene, self).mouseReleaseEvent(mouse_event)
         self._grow_scene_rect_to_items()
+        review.memos_ui.schedule_notes(self.parent)
         for item in self.items():
             if isinstance(item, LinkGraphicsItem):
                 item.redraw()
@@ -2216,7 +2229,7 @@ class TextGraphicsItem(QtWidgets.QGraphicsTextItem):
         add_code_action = None
         add_sub_code_action = None
         if self.code_or_cat['cid'] is not None:
-            link_code_to_category_action = menu.addAction(review.ui_text('移到分类…'))
+            link_code_to_category_action = menu.addAction(review.ui_text('移到/更换分类…'))
             link_code_under_code_action = menu.addAction(review.ui_text('设为其他编码的子编码…'))
             merge_code_into_code_action = menu.addAction(review.ui_text('全项目合并编码…'))
             if self.code_or_cat['catid'] is not None:
@@ -2353,7 +2366,7 @@ class TextGraphicsItem(QtWidgets.QGraphicsTextItem):
         delete_categories_action = None
 
         if code_items:
-            link_codes_to_category_action = menu.addAction(review.ui_text('批量移到分类…'))
+            link_codes_to_category_action = menu.addAction(review.ui_text('批量移到/更换分类…'))
             link_codes_under_code_action = menu.addAction(review.ui_text('批量设为子编码…'))
         if cat_items:
             link_categories_under_category_action = menu.addAction(review.ui_text('批量移到其他分类下…'))

@@ -1,6 +1,6 @@
 # QualCoder Review
 
-**QualCoder Review 1.1.2** · [Downloads / 下载](https://github.com/Pancrasding/QualCoder-Review/releases) · [English guide](docs/README.md) · [中文使用手册](docs/README.zh-CN.md) · [Build checks](https://github.com/Pancrasding/QualCoder-Review/actions/workflows/build.yml)
+**QualCoder Review 1.2.0** · [Downloads / 下载](https://github.com/Pancrasding/QualCoder-Review/releases) · [English guide](docs/README.md) · [中文使用手册](docs/README.zh-CN.md) · [Build checks](https://github.com/Pancrasding/QualCoder-Review/actions/workflows/build.yml)
 
 An independent English and Simplified Chinese edition of [QualCoder 4.0](https://github.com/ccbogel/QualCoder/tree/4.0) for qualitative research.
 
@@ -22,6 +22,16 @@ An independent English and Simplified Chinese edition of [QualCoder 4.0](https:/
 | **Compare · 对照** | Switch to **Diagram** and select two files. Colours identify participants. Double-click a code to jump to the transcript. 切换到整理图，多选两份访谈，按颜色区分受访者。双击编码可跨文件定位。 |
 | **Write · 记录** | Double-click a code or excerpt memo to edit it. Use file notes on the right for questions to revisit. 双击下方备忘录即可编辑，右侧文件笔记可以记录追问，导出为 Word、Markdown 或纯文本。 |
 | **Organise · 归类** | Right-click a node to move it. Review pending changes before applying them. 右键调整分类和层级，核对后点“保存整理”。未提交的整理图改动会在本机保留草稿。 |
+
+## Memo maps · 从文件笔记到分析图
+
+**Does having ten minutes to spare always mean choosing the river?** Open **Coding → Memo summary**, start an analysis and link the excerpts. Zhou’s change of route after dark challenges that idea. Double-click a card to edit its memo or right-click an excerpt to check the interview.
+
+![An analytical memo with two participants, a comparison and a counterexample](docs/images/code-text-map-en.png)
+
+**有空就会走河边吗？** 在文件笔记点「＋ 分析」，把小林和小周的访谈放到一起。小周天黑后改走有人的街道，这条反例提醒我们还要考虑安全感。右键片段回到上下文，再决定是否调整原来的判断。
+
+[中文分析图](docs/images/code-text-map-zh.png) · [Memo 汇总示例](docs/images/code-text-memos-zh.png) · [Worked example / 双语练习](docs/memo-example.md)
 
 ## About this edition · 关于这个版本
 

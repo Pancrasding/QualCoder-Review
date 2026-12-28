@@ -1,6 +1,7 @@
 """Offline Review bundle checks using only a temporary directory."""
 from qualcoder.review_version import TITLE
 import builtins
+import sqlite3
 import gettext
 from pathlib import Path
 from types import SimpleNamespace
@@ -71,6 +72,37 @@ def verify():
         assert main.review_header.max_button.symbol == 'maximize'
     main.close()
     assert review.ui_text('刷新') == 'Refresh'
+    assert review.ui_text('移到/更换分类…') == 'Move to or change category…'
+    host = W.QWidget()
+    db = sqlite3.connect(':memory:')
+    host.app = SimpleNamespace(conn=db)
+    db.executescript('''
+        CREATE TABLE code_cat(catid, name, supercatid);
+        CREATE TABLE code_name(cid, name, supercid, catid);
+        INSERT INTO code_name VALUES(1, 'Demo', NULL, NULL);
+        CREATE TABLE code_text(ctid INTEGER PRIMARY KEY, cid, memo);
+        INSERT INTO code_text VALUES(1, 1, '测试');
+    ''')
+    for cid in (1, -1):
+        prompt = review.NamePrompt(host, 'code', [], clone=dict(cid=cid, name='Demo'))
+        assert prompt.refs.isChecked() == prompt.refs.isEnabled() == (cid > 0)
+        if cid > 0:
+            review.copy_markings(db, cid, 2, prompt.refs.isChecked())
+            prompt.refs.click()
+            review.copy_markings(db, cid, 3, prompt.refs.isChecked())
+            assert db.execute('SELECT cid, memo FROM code_text ORDER BY cid').fetchall() == [(1, '测试'), (2, '测试')]
+        prompt.reject()
+    from . import review_analysis as analysis
+    from .review_map import MemoMap
+    assert issubclass(MemoMap, W.QDialog)
+    with db:
+        key = analysis.create(db, 'Example', 0, 'Demo', ('excerpt', 1))
+        assert ('excerpt', 1) in analysis.edges(db)[key]
+        db.execute("UPDATE qc_analysis SET memo='example'")
+        assert db.execute('SELECT count(*) FROM qc_revision').fetchone()[0] == 1
+        db.execute('DELETE FROM code_text WHERE ctid=1')
+        assert not analysis.edges(db)[key]
+    db.close()
     builtins._qc_review_lang = 'zh'
     try:
         assert review.ui_text('刷新') == '刷新'

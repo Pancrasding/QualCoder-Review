@@ -1,4 +1,4 @@
-# QualCoder Review 1.1.2 user guide
+# QualCoder Review 1.2.0 user guide
 
 [简体中文](README.zh-CN.md) · [Downloads and release notes](https://github.com/Pancrasding/QualCoder-Review/releases) · [Original QualCoder manual](https://qualcoder.org/) · [Report an issue](https://github.com/Pancrasding/QualCoder-Review/issues)
 
@@ -66,6 +66,30 @@ Open **Coding → Colour scheme**. Assign colours by file for one transcript per
 
 Use **Interview tree and comparison** or **Memo summary** for broader searches across quotations and notes.
 
+### Memo summary and sticky notes
+
+Choose **Coding → Memo summary** or select **Memo** in either diagram. Filter by participant or file, type, category including descendants, and code. Type part of a name to find a category or code. Ctrl+F searches memo text, sources and linked excerpts.
+
+- Click ☆ to star an individual memo. Stars are per coder and project, independent of code and excerpt importance. Apply new nodes before starring their memos.
+- Edit on the right. Edits save after about 700 ms of inactivity, when changing rows or on close. Existing memos save to the project. Draft memos stay in the diagram until you apply changes. Copy unsaved edits before discarding them if another editor has changed the memo.
+- Double-click a source or choose **Show in diagram** to locate its code or category. Without an active diagram, use the comparison tree. Project memos and journals appear in the unfiltered scope.
+- Sticky notes start off. Use the arrow next to **Memo** and choose **Show memo notes**. One preview per node favours starred memos. +2 means two more. Hover for full text or double-click to edit.
+
+### Analytical memos, links and maps
+
+1. A **file note** stays with one transcript. Select **＋ Analyse** beneath it to start a separate question linked to that file. No text is moved. In **Memo summary**, use **＋ Analysis** for an independent memo, or **More → Start analysis from this item** to retain a reference to the current item. Give it a unique title and choose Open, Developing or Synthesised. Edit the title or state in **More**.
+2. Use **＋ Link**. Search across the project and select one or more memos, categories, codes, files or coded text excerpts. An excerpt needs no prior memo. For a claim, choose **Supported by** to add evidence. Use **Counterexample** for material challenging the claim. Use **Related**, **Elaborated by**, **Contrast** or **Developed by** for other connections. Reverse the direction if starting with evidence. Add a short reason. One relation per pair, editable from either side. Apply organiser drafts first.
+3. Expand **Links**, hover for the reason, double-click to follow and use **Back** to return. Following links clears the summary filters, leaving the underlying code diagram unchanged. Right-click to edit or unlink. Use **More → Read excerpt in context** for a passage. Links reference the current source and do not duplicate codings.
+4. **Memo map** starts with the current item and direct links. Select a card and choose **Expand** to follow another step. Scroll to zoom, drag cards to move, drag the background to pan. Double-click a card to edit (confirm with OK), or a line to edit its relationship. Right-click a card to hide it or read an excerpt. Hiding a card leaves the link intact. **Arrange** resets positions. **Save view** stores the visible items and their positions under a project-specific name. Reopen with **Open view**. Text and links are live. Save layout changes manually before leaving. Use **Export PNG** to share a static image.
+5. **More** exports a memo with direct evidence, direct counterexamples only, or the entire connected trail in Word, Markdown or text. The trail follows both directions and includes each reachable memo once. Exports can include other interviews, names and verbatim passages outside the current filter. Review them before sharing.
+6. **More → Revision history** shows earlier text saved after history was enabled. Restoring text creates a new edit. Titles and statuses can be reviewed, but only body text is restored. History does not undo links, layout changes or deletion. Authors edit their own analytical notes. Deleting an analysis removes its history, links and centred views while retaining source notes.
+
+Back up the entire closed project folder before upgrading. Review adds project tables on first use. Earlier text can remain in history after an edit. Restrict access to project copies accordingly. Review-specific data may be lost in exchanges with other tools. Keep the original project alongside any exports.
+
+![Memo summary with linked excerpts](images/code-text-memos-en.png)
+
+[Try the fictional riverside example](memo-example.md)
+
 ## 6. Organise and apply changes
 
 > From 1.1.2 the tree and both diagrams keep distinct memos and the important flag when merging text codes on the same span, file and coder. Partially overlapping spans stay separate. Back up your project before a merge. This fix cannot restore previously discarded notes.
@@ -73,7 +97,7 @@ Use **Interview tree and comparison** or **Memo summary** for broader searches a
 **Refresh and arrange** redraws links by hierarchy while keeping pending edits, filters and zoom. **Fit to window** scales the entire diagram. **Refresh** rereads the project and may ask to discard changes. Use Refresh and arrange to tidy a crowded canvas.
 
 - **Move** — Right-click a node and search for a destination category by name or parent path. Names are unique project-wide within each type. A code and category may share a name. Use **Locate existing** in a duplicate warning to find the original.
-- **Duplicate** — A code has one direct parent. Use **Duplicate code** to choose a new name and category. A copy retains the memo, colour and importance, excluding subcodes. Optionally copy text and media codings with their excerpt memos. This increases reference counts. The two codes then evolve independently. Consider a memo for alternative interpretations that should leave counts unchanged.
+- **Duplicate** — A code has one direct parent. Use **Duplicate code** to choose a new name and category. A copy retains the memo, colour and importance, excluding subcodes. For saved codes, all project text and media codings and their excerpt memos are copied by default. This increases reference counts. Clear the checkbox to copy just the code definition. The two codes then evolve independently. Consider a memo for alternative interpretations that should leave counts unchanged.
 - **Delete a category** — Select All files and clear filters. Delete category only moves direct children up to the nearest retained ancestor or to the top level. The deleted category’s own memo is removed. Check the confirmation carefully before deleting an entire branch.
 - **Merge** — Apply pending edits first. Select one code and search for a target or Ctrl-select two codes. Confirm the code to keep. A scoped merge reassigns your excerpts in scope and retains the source definition and outside references. Check overlapping case boundaries first. A project-wide merge affects all coders and media, transfers children and removes the source. Back up before confirming an immediate merge.
 - **Apply changes** — Check the preview for moves, renames, additions and deletions. Filters limit visibility. Definitions and hierarchy are project-wide. Cancel the preview to keep working on the diagram.
