@@ -1,6 +1,12 @@
 name: Build desktop
 on:
   workflow_dispatch:
+    inputs:
+      mac_runner:
+        description: Apple silicon build environment
+        type: choice
+        default: macos-15
+        options: [macos-15, macos-26]
   push:
     branches: [main]
     paths:
@@ -11,7 +17,7 @@ permissions:
   contents: read
 jobs:
   mac:
-    runs-on: macos-26
+    runs-on: ${{ inputs.mac_runner || 'macos-15' }}
     timeout-minutes: 55
     env:
       PYTHONPATH: src
