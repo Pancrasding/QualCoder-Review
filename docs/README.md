@@ -68,7 +68,7 @@ Use **Interview tree and comparison** or **Memo summary** for broader searches a
 
 ## 6. Organise and apply changes
 
-> If two codes cover exactly the same span in a file, back up the project and merge from the diagram. The legacy code tree can discard a duplicate excerpt’s memo or importance flag.
+> If two codes cover exactly the same span in a file, back up the project and merge from the diagram **inside Code text**. The legacy code tree and the unfiltered standalone organiser can discard a duplicate excerpt’s memo or importance flag.
 
 **Refresh and arrange** redraws links by hierarchy while keeping pending edits, filters and zoom. **Fit to window** scales the entire diagram. **Refresh** rereads the project and may ask to discard changes. Use Refresh and arrange to tidy a crowded canvas.
 
