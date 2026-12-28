@@ -11,6 +11,8 @@
 !/*.spec
 !/docs/
 !/docs/*.md
+!/docs/images/
+!/docs/images/code-text-*.png
 !/tests/
 !/tests/*.py
 !/src/

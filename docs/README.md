@@ -13,6 +13,10 @@ This guide supplements the QualCoder 4.0 manual. It follows an interview project
 
 ## 2. Try a small interview project
 
+![Selecting a code in the tree highlights the passage in the transcript.](images/code-text-tree-en.png)
+
+*Selecting a code in the tree highlights the passage in the transcript.*
+
 Use two invented interview files. In I1, write “I cycle to class and take the bus when it rains.” In I2, write “On rainy days I take a bus to campus.” Import both in **Manage → Files**, open **Coding → Code text** and select I1.
 
 1. Click **＋Category** in the code tree and create “Daily travel”. Select that category, then **＋Code** to add “Taking the bus in rain”.
@@ -39,6 +43,10 @@ In **View context**, blue marks the current excerpt. Hover over other highlights
 
 ## 4. Compare participants
 
+![Compare the two fictional interviews by selecting Riverside detour in the diagram.](images/code-text-diagram-en.png)
+
+*Compare the two fictional interviews by selecting Riverside detour in the diagram.*
+
 Open **Coding → Colour scheme**. Assign colours by file for one transcript per participant. For several participants per file or several transcripts per participant, first create cases in **Manage → Cases** and link their text ranges.
 
 - Assign different colour families to I1 and I2 and save. Participants can share a family for visual grouping. Shades distinguish codes without implying rank. Automatic colours may repeat beyond 16 sources.
@@ -59,6 +67,8 @@ Open **Coding → Colour scheme**. Assign colours by file for one transcript per
 Use **Interview tree and comparison** or **Memo summary** for broader searches across quotations and notes.
 
 ## 6. Organise and apply changes
+
+> If two codes cover exactly the same span in a file, back up the project and merge from the diagram. The legacy code tree can discard a duplicate excerpt’s memo or importance flag.
 
 **Refresh and arrange** redraws links by hierarchy while keeping pending edits, filters and zoom. **Fit to window** scales the entire diagram. **Refresh** rereads the project and may ask to discard changes. Use Refresh and arrange to tidy a crowded canvas.
 
