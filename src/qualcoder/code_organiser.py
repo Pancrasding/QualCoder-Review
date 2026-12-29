@@ -99,7 +99,8 @@ class CodeOrganiser(QDialog):
         self.ui.pushButton_create_code.pressed.connect(self.create_code)
         self.ui.pushButton_import_codebook.setIcon(qta.icon('mdi6.book-arrow-down-outline', options=[{'scale_factor': 1.3}]))
         self.ui.pushButton_import_codebook.pressed.connect(self.import_codebook)
-        self.show_frequencies = False  # [n] coding frequency labels
+        self.show_frequencies = True
+        self.show_code_counts = True
 
         # Set the scene
         self.scene = GraphicsScene(self)  # scene knows its dialog
@@ -218,7 +219,6 @@ class CodeOrganiser(QDialog):
         self.get_refined_model(root_key)
         review.filter_canvas(self,model)
         self.list_graph()
-        if self.show_frequencies:self.apply_frequency_labels()
         # snapshot of the on-screen model for the Apply change preview.
         # Keyed by stable original ids; immune to actions that overwrite original_*
         # fields (e.g. link_code_under_code rewrites original_supercid).
@@ -419,7 +419,9 @@ class CodeOrganiser(QDialog):
         """
 
         global model  # noqa: F824
-        if not self.review_scope:review.graph_index(self.app)
+        if not self.review_scope:
+            review.graph_index(self.app)
+            self.review_scope_notes=self.app.review_graph_notes
         # Order the model by supercatid, subcats, codes
         ordered_model = []
         # a node is "top level" for layout when its PARENT is not present
@@ -697,18 +699,33 @@ class CodeOrganiser(QDialog):
         menu.setStyleSheet("QMenu {font-size:" + str(self.app.settings['fontsize']) + "pt} ")
         #action_print_items = menu.addAction(_("Print items"))
         action_add_category = menu.addAction(review.ui_text('新建分类…'))
-        # coding frequency labels toggle
-        freq_text = review.ui_text('隐藏分类引用次数') if self.show_frequencies else review.ui_text('显示分类引用次数')
-        action_frequencies = menu.addAction(freq_text)
+        counts = menu.addAction(review.ui_text('显示分类引用次数'))
+        counts.setCheckable(True)
+        counts.setChecked(self.show_frequencies)
+        codes = menu.addAction(review.memos_ui.tr('显示编码原文段数', 'Show code excerpt counts'))
+        codes.setCheckable(True)
+        codes.setChecked(self.show_code_counts)
+        only = menu.addAction(self.review_categories_only.text())
+        only.setCheckable(True)
+        only.setChecked(self.review_categories_only.isChecked())
         menu.addSeparator()
         action_fit_center = menu.addAction(review.ui_text('适应窗口'))
         action = menu.exec(self.ui.graphicsView.mapToGlobal(position))
         if action == action_fit_center:
             self.fit_and_center_view()
             return
-        if action == action_frequencies:
-            self.show_frequencies = not self.show_frequencies
-            self.apply_frequency_labels()
+        if action == codes:
+            self.show_code_counts = codes.isChecked()
+            review.apply_lens(self, relink=True)
+            return
+        if action == counts:
+            self.show_frequencies = counts.isChecked()
+            review.refresh_categories(self.scene, self.review_model)
+            review.refresh_graph_links(self.scene)
+            review.memos_ui.schedule_notes(self)
+            return
+        if action == only:
+            self.review_categories_only.setChecked(only.isChecked())
             return
         '''if action == action_print_items:
             print("\nPrint graphics items\n========")
@@ -861,8 +878,6 @@ class CodeOrganiser(QDialog):
         update_graphics_item_models = True
         self.scene.remove_links()
         self.scene.create_links()
-        if getattr(self, 'show_frequencies', False):
-            self.apply_frequency_labels()
         self.scene.update()
 
     def _fit_view_to_items(self):
@@ -1292,75 +1307,6 @@ class CodeOrganiser(QDialog):
         """ CSV codebook: column 1 = Category>>Code>>>SubCode path, column 2 = memo. """
 
         self._parse_path_rows(read_codebook_rows(filepath), stats, policy)
-
-    def apply_frequency_labels(self):
-        """ Show or hide coding-frequency suffixes "[n]" on every node.
-        Counts reflect the hierarchy ON SCREEN (the model being organised) and are
-        UNIQUE per node: a code counts its own codings plus codes already merged into
-        it (never its sub-code descendants); a category totals its whole on-screen
-        subtree, each coding counted exactly once.
-        code_or_cat['name'] is never modified (Apply writes names to the database);
-        only the displayed text carries the suffix. """
-
-        global model  # noqa: F824
-        cur = self.app.conn.cursor()
-        own = dict(self.review_counts) if self.review_scope else {}
-        for table in (() if self.review_scope else ('code_text', 'code_image', 'code_av')):
-            cur.execute(f"select cid, count(*) from {table} group by cid")
-            for cid_, n_ in cur.fetchall():
-                own[cid_] = own.get(cid_, 0) + n_
-
-        def code_own(code_item):
-            base = own.get(code_item['original_cid'], 0)
-            for m_ in model:
-                if m_ is not code_item and m_.get('cid') == code_item['cid'] \
-                        and m_.get('name') == "" and m_.get('original_cid') is not None:
-                    base += own.get(m_['original_cid'], 0)
-            return base
-
-        def code_total(code_item):
-            total = code_own(code_item)
-            for sub in model:
-                if sub.get('cid') is not None and sub.get('name') != "" \
-                        and sub.get('supercid') == code_item['cid']:
-                    total += code_total(sub)
-            return total
-
-        totals = {}
-        for item in model:
-            if item.get('name') == "":
-                continue
-            if item['original_cid'] is not None:
-                # unique per node - own codings (plus codes already
-                # merged INTO this one, which become its codings on Apply); descendant
-                # sub-codes are NOT added, consistent with the graph view
-                totals[('code', item['original_cid'])] = code_own(item)
-        for item in model:
-            if item.get('name') == "" or item['original_cid'] is not None:
-                continue
-            tree = descendant_catids(model, item['catid'])
-            tree.add(item['catid'])
-            total = 0
-            for code_item in model:
-                if code_item.get('cid') is not None and code_item.get('name') != "" \
-                        and code_item.get('catid') in tree:
-                    total += code_total(code_item)
-            totals[('cat', item['original_catid'])] = total
-
-        for gr_item in self.scene.items():
-            if not isinstance(gr_item, TextGraphicsItem):
-                continue
-            coc = gr_item.code_or_cat
-            if coc.get('name') == "":
-                continue
-            key = ('code', coc['original_cid']) if coc['original_cid'] is not None \
-                else ('cat', coc['original_catid'])
-            if self.show_frequencies and key in totals and key[0]=='cat':
-                gr_item.setPlainText(f"{coc['name']} [{totals[key]}]")
-            else:
-                gr_item.setPlainText(coc['name'])
-        review.refresh_graph_links(self.scene)
-        self.scene.update()
 
     def export_image(self):
         """ Export the QGraphicsScene as a PNG image with a transparent background.
@@ -1970,9 +1916,6 @@ class GraphicsScene(QtWidgets.QGraphicsScene):
                         if gr_item.code_or_cat['original_cid'] is None and \
                                 gr_item.code_or_cat['original_catid'] == m_item['original_catid']:
                             gr_item.set_text()
-            # set_text above wipes the "[n]" suffixes; reapply them
-            if self.parent is not None and getattr(self.parent, 'show_frequencies', False):
-                self.parent.apply_frequency_labels()
 
         # independent node movement. Qt natively moves the dragged
         # node (or the whole selection); here we only keep the stored model x/y in
@@ -2403,9 +2346,6 @@ class TextGraphicsItem(QtWidgets.QGraphicsTextItem):
         if scene is not None:
             scene.remove_links()
             scene.create_links()
-            dialog = getattr(scene, 'parent', None)
-            if dialog is not None and getattr(dialog, 'show_frequencies', False):
-                dialog.apply_frequency_labels()
             scene.update()
 
     def multi_link_codes_to_category(self, code_items):

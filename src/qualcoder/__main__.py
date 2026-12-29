@@ -2391,6 +2391,9 @@ Click "Yes" to start now.')
                     
     def project_memo(self):
         """ Give the entire project a memo. """
+        from qualcoder import research
+        if not all(pad.flush(True) for pad in research.project_pads(self.app)):
+            return
         memo = self.app.get_project_memo()
         # If the memo is empty, add a template that defines all the necessary information for the AI  
         if memo is None or memo == '':
@@ -2406,6 +2409,7 @@ Click "Yes" to start now.')
             cur = self.app.conn.cursor()
             cur.execute('update project set memo=?', (ui.memo,))
             self.app.conn.commit()
+            research.refresh_project(self.app)
             self.ui.textEdit.append(_("Project memo entered."))
             self.app.delete_backup = False
 

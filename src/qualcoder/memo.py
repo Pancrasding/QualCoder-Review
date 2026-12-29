@@ -224,8 +224,9 @@ class DialogSelectQuote(QtWidgets.QDialog):
     POS_COL = 3
     TEXT_COL = 4
 
-    def __init__(self, app, entity_type:str, entity_id=None):
+    def __init__(self, app, entity_type:str, entity_id=None, *, visible_text_only=False):
         super(DialogSelectQuote, self).__init__(parent=None)
+        self.visible_text_only = visible_text_only
 
         self.app = app
         self.entity_type = entity_type
@@ -300,9 +301,10 @@ class DialogSelectQuote(QtWidgets.QDialog):
         cur.execute("select caseid, name from cases")
         self.case_names = dict(cur.fetchall())
 
+        text_table = "code_text_visible" if self.visible_text_only else "code_text"
         text_sql = "select code_name.name, source.name, code_text.pos0, code_text.pos1, code_text.seltext, " \
-                   "code_text.cid, code_text.fid, ifnull(code_text.owner,''), ifnull(code_text.memo,'') " \
-                   "from code_text join code_name on code_name.cid=code_text.cid " \
+                   "code_text.cid, code_text.fid, ifnull(code_text.owner,''), ifnull(code_text.memo,''), code_text.ctid " \
+                   f"from {text_table} AS code_text join code_name on code_name.cid=code_text.cid " \
                    "join source on source.id=code_text.fid"
         image_sql = "select code_name.name, source.name, code_image.x1, code_image.y1, " \
                     "code_image.width, code_image.height, ifnull(code_image.memo,''), " \
@@ -353,7 +355,8 @@ class DialogSelectQuote(QtWidgets.QDialog):
             insert += self.detail_line(f"[{pos}]", r[5], r[6], r[1], r[7],
                                        self.segment_cases(r[6], r[2], r[3]))
             self.quotes.append({"type": "text", "code": r[0], "file": r[1], "pos": pos,
-                                "text": text_, "memo": r[8], "insert": insert})
+                                "text": text_, "memo": r[8], "insert": insert, "ctid": r[9],
+                                "identity": (r[5], r[6], r[2], r[3], r[7], text_)})
         cur.execute(image_sql + where_i + order_i, params_i)
         for r in cur.fetchall():
             pos = f"x:{r[2]} y:{r[3]} w:{r[4]} h:{r[5]}"

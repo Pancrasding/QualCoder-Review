@@ -574,6 +574,7 @@ class DialogSettings(QtWidgets.QDialog):
             if len(self.ai_models) > 0:
                 for i in range(len(self.ai_models)):
                     model = self.ai_models[i]
+                    ensure_chatgpt_oauth_profile_defaults(model)
                     self.ui.comboBox_ai_profile.addItem(model['name'])
                     self.ui.comboBox_ai_profile.setItemData(i, model['desc'], QtCore.Qt.ItemDataRole.ToolTipRole)
                 if 0 <= int(self.settings['ai_model_index']) <= (len(self.ai_models) - 1): 

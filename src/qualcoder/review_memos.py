@@ -50,8 +50,9 @@ def transact(app, conn, fn):
         raise ValueError(R.ui_text('项目已切换，未保存。'))
     with conn:
         conn.execute('BEGIN IMMEDIATE')
-        fn(conn)
+        result = fn(conn)
     app.delete_backup = False
+    return result
 
 
 def toggle_star(app, conn, key, coder, on):
@@ -75,14 +76,14 @@ def toggle_star(app, conn, key, coder, on):
     transact(app, conn, save)
 
 
-def store(app, conn, note, value):
+def store(app, conn, note, value, citations=None):
     if note.owner is not None and note.owner != app.settings['codername']:
         raise ValueError(R.ui_text('只能修改自己标记的片段。'))
     if note.draft is not None:
         if (note.draft.get('memo') or '') != note.text or app.conn is not conn:
             raise ValueError(R.ui_text('新编码或 Memo 已发生变化，未覆盖。'))
         note.draft['memo'] = value
-        return
+        return [], []
     kind, item = note.key
     table, pk, column = TABLES[kind]
     def save(db):
@@ -98,12 +99,18 @@ def store(app, conn, note, value):
             args.append(note.owner)
         if db.execute(sql, args).rowcount != 1:
             raise ValueError(R.ui_text('编码或 Memo 已发生变化，未覆盖已有内容。'))
-    transact(app, conn, save)
+        if kind == 'analysis' and citations:
+            return A.link_citations(db, note.key, citations)
+        return [], []
+    return transact(app, conn, save)
 
 
 def sync_views(app, note, value):
     """Advance memo baselines without loading/rearranging the graph or writing pending moves."""
     kind, i = note.key
+    if kind == 'project':
+        R.refresh_project(app)
+        return
     if kind == 'analysis':
         return
     if kind == 'file':
@@ -155,8 +162,6 @@ def sync_views(app, note, value):
     for h in views:
         if not getattr(h, 'review_text_tree', False) or not hasattr(h, 'review_details'):
             continue
-        if kind == 'project':
-            h.review_project.setPlainText(value or R.ui_text('暂无项目 Memo'))
         if kind == 'annotation':
             h.annotations = app.get_annotations()
         if kind in ('code', 'cat', 'excerpt'):
@@ -248,9 +253,12 @@ class MemoPane(W.QWidget):
         self.editor.setTabChangesFocus(True)
         self.editor.setPlaceholderText(tr('选择 Memo，在这里编辑。停止输入后自动保存。',
                                           'Select a memo to edit. Changes save automatically.'))
+        from .review_note_tools import NoteToolbar
+        self.status = R.label('')
+        self.tools = NoteToolbar(right, self.app, self.editor, self.status)
+        layout.addWidget(self.tools)
         layout.addWidget(self.editor, 3)
         status = R.box(layout)
-        self.status = R.label('')
         status.addWidget(self.status, 1)
         self.undo = R.btn(status, tr('放弃本次编辑','Discard edit'), self.revert)
         self.undo.hide()
@@ -276,10 +284,25 @@ class MemoPane(W.QWidget):
         self.category.currentIndexChanged.connect(self.codes)
         self.editor.installEventFilter(self)
 
+    def highlight_memo(self, key):
+        # Leave the code/category selectors open so neighbouring notes stay visible.
+        for row, note in enumerate(self.results):
+            if note.key == key:
+                self.grid.setCurrentCell(row, 2)
+                self.grid.selectRow(row)
+                self.grid.setFocus()
+                self.center_key = key
+                self.resize_timer.start(0)
+                return True
+        return False
+
     def resize_rows(self):
         self.grid.resizeRowsToContents()
         if self.grid.currentItem():
-            self.grid.scrollToItem(self.grid.currentItem())
+            hint = W.QAbstractItemView.ScrollHint
+            center = self.active and self.active.key == getattr(self, 'center_key', None)
+            self.grid.scrollToItem(self.grid.currentItem(), hint.PositionAtCenter if center else hint.EnsureVisible)
+        self.center_key = None
 
     def focus_search(self):
         self.dialog.search.setFocus()
@@ -438,6 +461,7 @@ class MemoPane(W.QWidget):
         self.quote.setPlainText(n.ref['seltext'] if n and n.ref else '')
         allowed = n and n.owner in (None, self.coder)
         self.editor.setReadOnly(not allowed)
+        self.tools.set_note(n.key if n else None)
         self.status.setText(('' if not n else tr('只读 · 其他编码员','Read only · another coder')) if not allowed
                             else tr('随整理图草稿保存','Saved with diagram draft') if n.draft is not None
                             else tr('编辑后自动保存','Autosave on edit'))
@@ -483,15 +507,21 @@ class MemoPane(W.QWidget):
         self.saving = True
         self.delay.stop()
         synced = True
+        linked, stale = [], []
         n = self.active
         value = self.editor.toPlainText()
         try:
             if value != n.text:
-                store(self.app, self.conn, n, value)
+                citations = self.tools.new_citations(n.text, value)
+                linked, stale = store(self.app, self.conn, n, value, citations)
+                self.tools.pending.clear()
                 self.dirty = False
                 self.changed = True
                 try:
                     sync_views(self.app, n, value)
+                    if linked:
+                        self.panel.graph = A.edges(self.conn)
+                        self.panel.update()
                 except Exception:
                     logging.exception('Memo refresh failed')
                     synced = False
@@ -510,6 +540,10 @@ class MemoPane(W.QWidget):
             self.undo.hide()
             if not synced:
                 self.status.setText(R.ui_text('Memo 已保存，请重新打开编码视图查看更新。'))
+            elif stale:
+                self.status.setText(A.stale_message(stale))
+            elif linked:
+                self.status.setText(tr(f'已保存 · 新增 {len(linked)} 条关联', f'Saved · New links: {len(linked)}'))
             elif n.draft is not None:
                 self.status.setText(tr('已更新草稿 · 保存整理后写入项目','Draft updated · Apply to commit'))
             else:
@@ -544,6 +578,30 @@ class MemoPane(W.QWidget):
         g.ui.graphicsView.centerOn(t)
         g.ui.graphicsView.viewport().update()
 
+# Indices 0 and 1 also represent the original draft checkbox values.
+ANY_MEMO, CODE_MEMO, EXCERPT_MEMO = 1, 2, 3
+
+
+def memo_filter():
+    combo = W.QComboBox()
+    combo.addItems([tr('Memo 不限', 'All codes'), tr('有 Memo（任一）', 'Either memo'),
+                    tr('有编码 Memo', 'Code memo'), tr('有片段 Memo', 'Excerpt memo')])
+    combo.setToolTip(tr('按 Memo 类型筛选编码。片段只统计当前范围，任一表示至少有一种。',
+                        'Filter codes by memo type. Either matches one or both. Excerpts follow the current scope.'))
+    return combo
+
+
+def matches_memo(mode, own, excerpts):
+    if not mode:
+        return True
+    has_code = bool((own or '').strip())
+    if mode == CODE_MEMO:
+        return has_code
+    if mode == EXCERPT_MEMO:
+        return bool(excerpts)
+    return has_code or bool(excerpts)
+
+
 def excerpts(g):
     result = defaultdict(list)
     if g.review_scope and g.review_ix:
@@ -562,6 +620,7 @@ class Sticky(W.QGraphicsItem):
     """A display-only child. No changes to node geometry, hit counts or stored positions."""
     def __init__(self, parent, notes):
         super().__init__(parent)
+        self.notes = notes
         self.key, text, star = notes[0]
         self.font = G.QFont(parent.font())
         self.font.setItalic(False)
@@ -589,6 +648,13 @@ class Sticky(W.QGraphicsItem):
     def mousePressEvent(self, event):
         event.accept()
 
+    def contextMenuEvent(self, event):
+        event.accept()
+        g = self.scene().parent
+        menu = W.QMenu()
+        summary_action(menu, g, R.node_key(self.parentItem()), self.notes, g)
+        menu.exec(event.screenPos())
+
     def mouseDoubleClickEvent(self, event):
         g = self.scene().parent
         event.accept()
@@ -596,9 +662,34 @@ class Sticky(W.QGraphicsItem):
         C.QTimer.singleShot(0, lambda: open_notes(g, key, node))
 
 
+def summary_action(menu, host, node, notes, graph=None):
+    if not notes:
+        return None
+    title = tr('在 Memo 汇总中查看', 'Show in memo summary')
+    def jump(key):
+        def show():
+            if sip.isdeleted(host):
+                return
+            window = host.window()
+            if getattr(window, 'app', None) is not host.app:
+                window = host
+            source = host if graph is None and hasattr(host, 'review_files') else None
+            R.safe(host, lambda: R.launch(window, 1, graph, key, node, scope_host=source))
+        C.QTimer.singleShot(0, show)
+
+    if len(notes) == 1:
+        return menu.addAction(title, lambda: jump(notes[0][0]))
+    submenu = menu.addMenu(title)
+    for key, body, _ in notes:
+        kind = tr('片段', 'Excerpt') if key[0] == 'excerpt' else tr('编码', 'Code')
+        label = f"{kind} #{key[1]} · " + R.compact(body, 48).replace('&', '&&')
+        submenu.addAction(label, lambda checked=False, k=key: jump(k))
+    return submenu.menuAction()
+
+
 def open_notes(g, key=None, node=None):
     if not sip.isdeleted(g):
-        R.safe(g, lambda: R.launch(g.window(), 1, g, key, node))
+        R.safe(g, lambda: R.launch(g.window() if hasattr(g.window(), "app") else g, 1, g, key, node))
 
 
 def add_button(g, layout):
@@ -633,7 +724,8 @@ def draw_notes(g):
             g.scene.removeItem(t)
     if not g.note_switch.isChecked():
         return
-    refs = excerpts(g)
+    mode = g.review_memo_only.currentIndex()
+    refs = excerpts(g) if mode != CODE_MEMO else {}
     flags = flagged(g.app.conn, g.app.settings['codername'])
     # Reserve the existing nodes first. Prefer a free space immediately below, then beside.
     visible = [t for t in R.view_nodes(g) if t.isVisible()]
@@ -649,9 +741,9 @@ def draw_notes(g):
         k = R.node_key(t)
         notes = []
         memo = t.code_or_cat.get('memo') or ''
-        if memo.strip():
+        if memo.strip() and (k[0] != 'code' or mode != EXCERPT_MEMO):
             notes.append((k, memo, k in flags))
-        if k[0]=='code':
+        if k[0]=='code' and mode != CODE_MEMO:
             for ref in refs[k[1]]:
                 key = ('excerpt', ref['ctid'])
                 notes.append((key, ref['memo'], key in flags))

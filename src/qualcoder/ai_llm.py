@@ -225,12 +225,21 @@ def is_chatgpt_oauth_profile(model: dict | None) -> bool:
     return is_chatgpt_oauth_api_base(model.get('api_base', ''))
 
 
+# ChatGPT account availability varies. Leave the editable fields available for custom IDs.
+CHATGPT_MODELS = ('gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-sol',
+                  'gpt-6-astra', 'gpt-6-sol', 'gpt-5.6-sol')
+
+
 def ensure_chatgpt_oauth_profile_defaults(model: dict | None) -> None:
     """Normalize a ChatGPT OAuth profile in-place."""
 
     if not is_chatgpt_oauth_profile(model):
         return
     model['api_key'] = NO_API_KEY_NEEDED
+    if model.get('name','').endswith('ChatGPT_Login GPT5.6'):
+        model['name'] = 'OpenAI_ChatGPT_Login'
+    if (model.get('large_model'), model.get('fast_model')) == ('gpt-5.6-sol', 'gpt-5.6-terra'):
+        model.update(large_model=CHATGPT_MODELS[0], fast_model='gpt-6.2-sol', reasoning_effort='high')
 
 
 def _chatgpt_oauth_provider(timeout: float = 5.0) -> _FileChatGPTOAuthTokenProvider:
@@ -297,7 +306,7 @@ def get_available_models(app, api_base: str, api_key: str) -> list:
     """Queries the API and returns a list of all AI models available from this provider."""
     load_ai_runtime_dependencies()
     if is_chatgpt_oauth_api_base(api_base):
-        return []
+        return list(CHATGPT_MODELS)
     msg = None
     if app is not None:
         msg = Message(app, _('AI Models'), _('Loading list of available AI models...'))
@@ -378,16 +387,16 @@ reasoning_effort = low
 api_base = 
 api_key = 
 
-[ai_model_OpenAI_ChatGPT_Login GPT5.6]
+[ai_model_OpenAI_ChatGPT_Login]
 desc = Lets you use your ChatGPT Plus, Pro, or Team account with QualCoder.
 	No API key, no extra cost. Use the "Renew" button to authenticate your account.
     Note that this is experimental, availability may vary. 
 access_info_url = https://chatgpt.com/
-large_model = gpt-5.6-sol
+large_model = gpt-6.3-astra
 large_model_context_window = 272000
-fast_model = gpt-5.6-terra
+fast_model = gpt-6.2-sol
 fast_model_context_window = 272000
-reasoning_effort = medium
+reasoning_effort = high
 api_base = ChatGPT_OAuth
 api_key = <no API key needed>
 
@@ -1712,9 +1721,14 @@ class AiLLM():
         timeout_obj = self._run_timeout(model_kind, purpose)
         http_client = httpx.Client(timeout=timeout_obj)
         llm_params = self._filtered_llm_base_params(factory, base_params)
-        llm_params['timeout'] = timeout_obj
+        # The async SDK can use httpx2, which rejects httpx.Timeout instances.
+        llm_params['timeout'] = timeout_obj.read
         llm_params['http_client'] = http_client
-        llm = factory(**llm_params)
+        try:
+            llm = factory(**llm_params)
+        except Exception:
+            http_client.close()
+            raise
         return llm, http_client
 
     def _unsupported_param_from_message(self, message_text: str) -> str:
@@ -4802,11 +4816,11 @@ class AiLLM():
                 if curr_model['large_model'] == 'claude-opus-4-20250514':
                     self.parent_text_edit.append(_('AI: You are using the outdated Claude Opus 4 model from Anthropic. Consider switching to a newer model, such as Opus 4.1. Go to Project > Settings to change the AI profile and model.'))
                 
+                ensure_chatgpt_oauth_profile_defaults(curr_model)
                 large_model = curr_model['large_model']
                 self.large_llm_context_window = int(curr_model['large_model_context_window'])
                 fast_model = curr_model['fast_model']
                 self.fast_llm_context_window = int(curr_model['fast_model_context_window'])
-                ensure_chatgpt_oauth_profile_defaults(curr_model)
                 api_base = str(curr_model.get('api_base') or '').strip()
                 api_key = curr_model['api_key']
                 is_chatgpt_oauth = is_chatgpt_oauth_api_base(api_base)
@@ -4873,7 +4887,7 @@ class AiLLM():
                     fast_llm_params = large_llm_params.copy()
                     fast_llm_params['model'] = fast_model
                     for model_params in (large_llm_params, fast_llm_params):
-                        if model_params['model'] == 'gpt-6.3-astra':
+                        if model_params['model'].startswith(('gpt-6', 'gpt-5.6')):
                             model_params.pop('temperature', None)
                 else: # OpenAI or compatible API
                     is_azure = False

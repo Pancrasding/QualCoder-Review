@@ -292,6 +292,7 @@ class CodeTreeController(QtCore.QObject):
                 action_star = menu.addAction(review.caption(star_cid in self.host.review_marks))
                 action_star.setToolTip(review.ui_text('只标记整个编码，保留原有重要片段'))
                 review.copy_code_action(menu,review.code_name_for(self.host,star_cid))
+                review.text_summary_action(menu,self.host,star_cid)
                 duplicate_action=menu.addAction(review.ui_text('建立编码副本…'))
                 menu.addSeparator()
         action_add_code_to_category = None

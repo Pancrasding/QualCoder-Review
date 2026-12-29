@@ -45,7 +45,7 @@ def verify():
     review.order_node_menu(menu, actions)
     assert [a.text() for a in menu.actions()] == [
         'link_code_to_category_action', 'add_sub_code_action', '', 'local_merge',
-        'merge_code_into_code_action', '', 'coded_action', 'rename_action', 'copy', '', 'delete_action']
+        'merge_code_into_code_action', '', 'coded_action', review.memos_ui.tr('复制名称到剪贴板','Copy name to clipboard'), 'rename_action', '', 'delete_action']
     main = W.QMainWindow()
     bar = main.menuBar()
     bar.addMenu('Project')
@@ -106,6 +106,43 @@ def verify():
     builtins._qc_review_lang = 'zh'
     try:
         assert review.ui_text('刷新') == '刷新'
+        from . import review_note_tools as tools
+        from .memo import DialogSelectReference
+        previous = getattr(builtins, '_', None)
+        builtins._ = labels.gettext
+        example = sqlite3.connect(':memory:')
+        try:
+            example.executescript('''
+                CREATE TABLE source(id INTEGER PRIMARY KEY, name, memo, risid);
+                INSERT INTO source VALUES(1,'Walks','Example',1);
+                CREATE TABLE project(memo);
+                INSERT INTO project VALUES(NULL);
+                CREATE TABLE ris(risid,tag,longtag,value);
+                INSERT INTO ris VALUES(1,'TI','Title','Walking routes');
+            ''')
+            demo = SimpleNamespace(conn=example,settings={'fontsize':10,'font':'Arial','codername':'Test'})
+            editor = review.FilePad(demo,project=True)
+            def select_reference():
+                dialog = application.activeModalWidget()
+                if isinstance(dialog, DialogSelectReference):
+                    dialog.ui.tableWidget.selectRow(0)
+                    dialog.accept()
+                elif dialog:
+                    dialog.reject()
+
+            QtCore.QTimer.singleShot(0, select_reference)
+            tools.select_material(editor.tools, reference=True)
+            assert editor.flush()
+            body = example.execute('SELECT memo FROM project').fetchone()[0]
+            assert 'Walking routes' in body and '参考文献' in body
+            assert example.execute('SELECT memo FROM source').fetchone()[0] == 'Example'
+            editor.close()
+        finally:
+            example.close()
+            if previous is None:
+                del builtins._
+            else:
+                builtins._ = previous
     finally:
         builtins._qc_review_lang = 'en'
     with TemporaryDirectory() as folder:
@@ -119,7 +156,8 @@ def verify():
         graph.review_filter = W.QComboBox()
         graph.review_order = W.QComboBox()
         graph.review_star_only = W.QCheckBox()
-        graph.review_memo_only = W.QCheckBox()
+        graph.review_memo_only = review.memos_ui.memo_filter()
+        graph.review_memo_only.setCurrentIndex(3)
         graph.review_stamp = W.QLabel()
         graph.review_clock = SimpleNamespace(sync=lambda: None)
         graph.scene = W.QGraphicsScene(graph)
@@ -128,6 +166,7 @@ def verify():
         draft.initialise()
         draft.flush()
         assert draft.read()['changes'][0]['memo'] == '例'
+        assert draft.read()['memo_mode'] == 3
         assert graph.review_catalog[('code', 1)]['name'] == 'A'
         draft.forget()
         assert not draft.path.exists()

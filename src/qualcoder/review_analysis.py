@@ -1,6 +1,7 @@
 """Project-local analytical notes, evidence and named diagram views."""
 from collections import defaultdict, deque
 import json
+import re
 from PyQt6 import QtCore as C, QtWidgets as W
 from . import research as R
 from . import review_memos as M
@@ -128,6 +129,120 @@ def connect(db, key, targets, kind, reason):
                    (token(key), token(other), kind, reason))
 
 
+def link_citations(db, key, citations):
+    """Create neutral links in the same transaction as the analytical memo."""
+    lookups = {
+        'code': 'SELECT name FROM code_name WHERE cid=?',
+        'cat': 'SELECT name FROM code_cat WHERE catid=?',
+        'excerpt': """SELECT cid, fid, pos0, pos1, coalesce(owner,''), coalesce(seltext,'')
+                      FROM code_text_visible WHERE ctid=?""",
+    }
+    linked, stale = [], []
+    source = token(key)
+    for target, identity in citations.items():
+        kind, item = target
+        # The source may have changed (including reuse of a deleted ID) since selection.
+        if db.execute(lookups[kind], (item,)).fetchone() != identity:
+            stale.append(target)
+            continue
+        dest = token(target)
+        if db.execute('SELECT 1 FROM qc_relation WHERE min(a,b)=? AND max(a,b)=?',
+                      tuple(sorted((source, dest)))).fetchone():
+            continue
+        db.execute("INSERT INTO qc_relation(a,b,kind,reason) VALUES(?,?,0,'')", (source, dest))
+        linked.append(target)
+    return linked, stale
+
+
+# Legacy quotations contain a position and attribution, but no database ID.
+QUOTE_START = re.compile(r'^\*\*(?:CODED SEGMENT|原文)[:：]\*\* "', re.M)
+ATTRIBUTION = re.compile(r'^\[(\d+)-(\d+)\] (.+)$', re.M)
+QUOTE_MEMO = re.compile(r'"\n\*\*(?:CODED MEMO|片段备忘录)[:：]\*\* "')
+
+
+def recover_citations(text, names, passages):
+    from .review_note_tools import CITATION
+    targets = {}
+    unresolved = 0
+    text = R.normal(text)
+
+    def scan_labels(fragment):
+        missing = 0
+        for match in CITATION.finditer(fragment):
+            kind = 'code' if match[1] in ('Code', '编码') else 'cat'
+            if len(match[2]) > 19:
+                missing += 1
+                continue
+            key = kind, int(match[2])
+            if names.get(key) == match[3]:
+                targets[key] = (match[3],)
+            else:
+                missing += 1
+        return missing
+
+    offset = 0
+    for start in QUOTE_START.finditer(text):
+        if start.start() < offset:
+            continue
+        unresolved += scan_labels(text[offset:start.start()])
+        offset = start.end()
+        source = ATTRIBUTION.search(text, offset)
+        if not source or QUOTE_START.search(text, offset, source.start()):
+            unresolved += 1
+            continue
+        body = text[offset:source.start()].rstrip('\n')
+        offset = source.end()
+        matches = {}
+        for ctid, name, filename, identity in passages.get((source[1], source[2]), ()):
+            _, _, _, _, owner, quote = identity
+            raw = R.normal(quote)
+            if body != raw + '"' and not (body.startswith(raw) and QUOTE_MEMO.match(body, len(raw))):
+                continue
+            for file_tag, coder_tag, case_tag in [('File: ', 'Coder: ', 'Case: '), ('文件： ', '编码员： ', '案例： ')]:
+                suffix = ', ' + file_tag + filename + (', ' + coder_tag + owner if owner else '') + '.'
+                if source[3].endswith(suffix):
+                    path = source[3][:-len(suffix)].split(', ' + case_tag, 1)[0]
+                    if path == name or path.endswith(' > ' + name):
+                        matches['excerpt', ctid] = identity
+        if len(matches) == 1:
+            targets.update(matches)
+        else:
+            unresolved += 1
+    unresolved += scan_labels(text[offset:])
+    return targets, unresolved
+
+
+def complete_links(db, coder, key=None):
+    """Called inside a write transaction. Only process the current author's analyses."""
+    notes = [n for n in analyses(db) if n.owner == coder and (key is None or n.key == key)]
+    if not notes:
+        return {}, 0, 0
+    names = {('code', i): name for i, name in db.execute('SELECT cid,name FROM code_name')}
+    names.update({('cat', i): name for i, name in db.execute('SELECT catid,name FROM code_cat')})
+    passages = defaultdict(list)
+    if any(QUOTE_START.search(n.text) for n in notes):
+        for tid, cid, fid, a, b, owner, quote, filename in db.execute("""
+                SELECT t.ctid,t.cid,t.fid,t.pos0,t.pos1,t.owner,t.seltext,s.name
+                FROM code_text_visible t JOIN source s ON s.id=t.fid"""):
+            if ('code', cid) in names:
+                identity = (cid, fid, a, b, owner or '', quote or '')
+                passages[str(a), str(b)].append((tid, names['code', cid], filename, identity))
+    added = {}
+    existing = missing = 0
+    for note in notes:
+        targets, unidentified = recover_citations(note.text, names, passages)
+        linked, stale = link_citations(db, note.key, targets)
+        added[note.key] = linked
+        existing += len(targets) - len(linked) - len(stale)
+        missing += unidentified + len(stale)
+    return added, existing, missing
+
+
+def stale_message(stale):
+    return tr('正文已保存。以下来源已更改或不可见，请重新引用。',
+              'Text saved. Reinsert changed or hidden sources. ') + ', '.join(map(token, stale))
+
+
 def analyses(db):
     if not ready(db):
         return []
@@ -156,6 +271,8 @@ def catalogue(p):
             items.setdefault(key, M.Note(key,label,c['name'],'',key))
     for i,(name,_) in ix.files.items():
         items.setdefault(('file',i), M.Note(('file',i),R.ui_text('文件'),name,''))
+    for i,body in db.execute('SELECT rowid,memo FROM project'):
+        items.setdefault(('project',i), M.Note(('project',i),R.ui_text('项目'),R.ui_text('项目 Memo'),body or ''))
     for r in ix.refs:
         key = ('excerpt',r['ctid'])
         if key not in items:
@@ -277,6 +394,10 @@ class Panel:
         menu = W.QMenu(self.menu)
         def add(zh,en,fn):
             return menu.addAction(tr(zh,en),lambda checked=False:R.safe(p,fn))
+        self.complete_current = add('补全当前分析备忘录的关联', 'Complete links for this analysis',
+                                    lambda: self.complete_links(p.active.key))
+        add('补全我的全部分析备忘录关联', 'Complete links for all my analyses', self.complete_links)
+        menu.addSeparator()
         self.derive = add('从当前条目新建分析备忘录…','Start analysis from this item…',lambda:self.new(True))
         self.rename = add('修改标题或分析状态…','Edit title or status…',self.metadata)
         self.delete_action = add('删除分析备忘录…','Delete analytical memo…',self.delete)
@@ -330,6 +451,7 @@ class Panel:
             action.setEnabled(valid)
         self.rename.setVisible(bool(valid and n.stage is not None and n.owner==p.coder))
         self.delete_action.setVisible(self.rename.isVisible())
+        self.complete_current.setVisible(self.rename.isVisible())
         self.source.setVisible(bool(valid and n.ref))
         self.listing.clear()
         links = self.graph[n.key] if valid else {}
@@ -502,11 +624,18 @@ class Panel:
 
     def edit_item(self,key):
         p,n = self.p,self.items[key]
-        d,v = modal(p,caption(n),620,410)
+        from .review_note_tools import NoteToolbar
+        d,v = modal(p,caption(n),680,480)
         editor = W.QPlainTextEdit()
         editor.setPlainText(n.text)
         editor.setReadOnly(n.owner not in (None,p.coder))
-        v.addWidget(editor)
+        status = R.label(tr('只读 · 其他编码员','Read only · another coder') if editor.isReadOnly() else '')
+        tools = NoteToolbar(d, p.app, editor, status)
+        tools.set_note(n.key)
+        v.addWidget(tools)
+        v.addWidget(editor, 3)
+        v.addWidget(status)
+        editor.setFocus()
         if n.ref:
             quote = R.reader()
             quote.setPlainText(n.ref['seltext'])
@@ -515,9 +644,14 @@ class Panel:
         accept_buttons(d,v)
         if d.exec() and not editor.isReadOnly() and editor.toPlainText()!=n.text:
             value = editor.toPlainText()
-            M.store(p.app,p.conn,n,value)
+            citations = tools.new_citations(n.text, value)
+            linked, stale = M.store(p.app, p.conn, n, value, citations)
             M.sync_views(p.app,n,value)
             p.dialog.reload(p.dialog.current())
+            if stale:
+                W.QMessageBox.information(p, 'Memo', stale_message(stale))
+            return linked
+        return []
 
     def history(self):
         p = self.p
@@ -557,6 +691,23 @@ class Panel:
                 return
         if path:
             R.export_note(path,title+' · '+n.name,report(n.key,self.items,self.graph,trail,counter))
+
+    def complete_links(self, key=None, parent=None):
+        p = self.p
+        if not p.flush():
+            return []
+        added, existing, missing = M.transact(p.app, p.conn, lambda db: complete_links(db, p.coder, key))
+        self.graph = edges(p.conn)
+        self.update()
+        if p.active and added.get(p.active.key):
+            self.fold.setChecked(True)
+        count = sum(map(len, added.values()))
+        message = tr(f'已检查 {len(added)} 条分析备忘录。新增 {count} 条关联，跳过已有的 {existing} 条。'
+                     f'有 {missing} 处引用无法唯一匹配。',
+                     f'Checked {len(added)} analyses. Added {count} links, skipped {existing} existing links. '
+                     f'Unmatched or ambiguous citations: {missing}.')
+        W.QMessageBox.information(parent or p, tr('补全关联', 'Complete links'), message)
+        return added.get(key, [])
 
     def open_map(self):
         if self.p.flush():

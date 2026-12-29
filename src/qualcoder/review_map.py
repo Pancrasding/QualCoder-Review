@@ -146,6 +146,8 @@ class MemoMap(W.QDialog):
         self.title = R.label('')
         row.addWidget(self.title,1)
         R.btn(row,tr('＋ 关联','＋ Link'),self.add)
+        self.complete_button = R.btn(row, tr('补全关联','Complete links'), self.complete_links,
+                                     tr('补全中心分析备忘录的引用关联','Link citations in the central analysis'))
         R.btn(row,tr('展开','Expand'),self.expand)
         R.btn(row,tr('整理','Arrange'),self.arrange)
         R.btn(row,tr('适应窗口','Fit'),self.fit)
@@ -177,7 +179,14 @@ class MemoMap(W.QDialog):
     def positions(self):
         return {k:[c.x(),c.y()] for k,c in self.cards.items()}
 
+    def complete_links(self):
+        linked = self.panel.complete_links(self.root, self)
+        if linked:
+            self.expand(linked, origin=self.root)
+
     def render_nodes(self,positions):
+        root = self.panel.items[self.root]
+        self.complete_button.setVisible(root.stage is not None and root.owner == self.panel.p.coder)
         self.incident = {}
         self.cards = {}
         self.scene.clear()
@@ -213,11 +222,12 @@ class MemoMap(W.QDialog):
             self.canvas.resetTransform()
             self.canvas.centerOn(self.cards[self.root])
 
-    def expand(self,keys=None):
+    def expand(self, keys=None, origin=None):
         points = self.positions()
-        for k in (self.panel.graph[self.selected()] if keys is None else keys):
+        origin = origin or self.selected()
+        for k in (self.panel.graph[origin] if keys is None else keys):
             if k not in points and k in self.panel.items:
-                point = self.cards[self.selected()].pos()+Q(435,0)
+                point = self.cards[origin].pos()+Q(435,0)
                 while any(abs(x-point.x())<285 and abs(y-point.y())<150 for x,y in points.values()):
                     point += Q(0,185)
                 points[k] = [point.x(),point.y()]
@@ -225,8 +235,11 @@ class MemoMap(W.QDialog):
         self.fit()
 
     def edit(self,key):
-        self.panel.edit_item(key)
-        self.render_nodes(self.positions())
+        linked = self.panel.edit_item(key)
+        if linked:
+            self.expand(linked, origin=key)
+        else:
+            self.render_nodes(self.positions())
 
     def relate(self,a,b,remove=False):
         self.panel.edit_edge(a,b,remove)

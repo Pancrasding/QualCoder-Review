@@ -1,6 +1,6 @@
 # QualCoder Review
 
-**QualCoder Review 1.2.0** · [Downloads / 下载](https://github.com/Pancrasding/QualCoder-Review/releases) · [English guide](docs/README.md) · [中文使用手册](docs/README.zh-CN.md) · [Build checks](https://github.com/Pancrasding/QualCoder-Review/actions/workflows/build.yml)
+**QualCoder Review 1.3.0** · [Downloads / 下载](https://github.com/Pancrasding/QualCoder-Review/releases) · [English guide](docs/README.md) · [中文使用手册](docs/README.zh-CN.md) · [Build checks](https://github.com/Pancrasding/QualCoder-Review/actions/workflows/build.yml)
 
 An independent English and Simplified Chinese edition of [QualCoder 4.0](https://github.com/ccbogel/QualCoder/tree/4.0) for qualitative research.
 
@@ -22,6 +22,12 @@ An independent English and Simplified Chinese edition of [QualCoder 4.0](https:/
 | **Compare · 对照** | Switch to **Diagram** and select two files. Colours identify participants. Double-click a code to jump to the transcript. 切换到整理图，多选两份访谈，按颜色区分受访者。双击编码可跨文件定位。 |
 | **Write · 记录** | Double-click a code or excerpt memo to edit it. Use file notes on the right for questions to revisit. 双击下方备忘录即可编辑，右侧文件笔记可以记录追问，导出为 Word、Markdown 或纯文本。 |
 | **Organise · 归类** | Right-click a node to move it. Review pending changes before applying them. 右键调整分类和层级，核对后点“保存整理”。未提交的整理图改动会在本机保留草稿。 |
+
+### New in 1.3.0 · 整理图与 Memo 跳转
+
+Right-click a sticky note and choose **Show in memo summary** to highlight it alongside the other memos for that interview. Click any parent in the details pane to focus the diagram without losing your reading position. **Exactly 0** finds codes with no text excerpts across the project.
+
+右键便签，选「在 Memo 汇总中查看」，即可高亮该条目，同时对照本次访谈的其他 Memo。点击「隶属」路径中的任意一级，左图定位，原文留在原处。「恰好 0 段」可找出全项目没有文本标记的编码。
 
 ## Memo maps · 从文件笔记到分析图
 

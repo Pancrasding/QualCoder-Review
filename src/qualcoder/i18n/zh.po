@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: QualCoder Review 1.2.0\n"
+"Project-Id-Version: QualCoder Review 1.2.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-30 15:12+0200\n"
 "PO-Revision-Date: 2026-08-28 13:07+0200\n"
@@ -2387,9 +2387,8 @@ msgstr "类型"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/journals.py:316
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:139
-#, fuzzy
 msgid "Insert quotes"
-msgstr "插入引号"
+msgstr "插入已编码片段"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/journals.py:316
 #, fuzzy
@@ -2398,15 +2397,13 @@ msgstr "未找到此项目的编码片段。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/journals.py:329
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:152
-#, fuzzy
 msgid "Insert reference"
-msgstr "插入引用"
+msgstr "插入参考文献"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/journals.py:329
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:153
-#, fuzzy
 msgid "No references found in this project."
-msgstr "在本工程中找不到参考文献。"
+msgstr "当前项目还没有导入参考文献。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/journals.py:389
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/manage_files.py:1112
@@ -4961,7 +4958,6 @@ msgstr "右键点击标题行隐藏列"
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:445
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_graph.py:5154
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/reports.py:631
-#, fuzzy
 msgid "Text"
 msgstr "文本"
 
@@ -7112,19 +7108,16 @@ msgid "LINKED TEXT: "
 msgstr "链接的文本:"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:140
-#, fuzzy
 msgid "No coded segments found for this item."
-msgstr "未找到此项目的编码片段。"
+msgstr "此范围没有已编码的片段。"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:207
-#, fuzzy
 msgid "Memo export"
-msgstr "邮件导出"
+msgstr "导出备忘录"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:207
-#, fuzzy
 msgid "Memo exported to:"
-msgstr "报告输出至:"
+msgstr "备忘录已导出至："
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:241
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/view_graph.py:8736
@@ -7133,17 +7126,15 @@ msgid "Coded segments"
 msgstr "已编码片段"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:350
-#, fuzzy
 msgid "CODED SEGMENT"
-msgstr "科代德·梅莫"
+msgstr "原文"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:352
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:360
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:368
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:409
-#, fuzzy
 msgid "CODED MEMO"
-msgstr "科代德·梅莫"
+msgstr "片段备忘录"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:383
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:1487
@@ -7160,14 +7151,12 @@ msgstr "位置"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:396
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:449
-#, fuzzy
 msgid "Text / Memo"
-msgstr "文本 / 备忘录"
+msgstr "原文 / 备忘录"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:477
-#, fuzzy
 msgid "Select references"
-msgstr "选择引用"
+msgstr "选择参考文献"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:481
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/report_codes.py:2656
@@ -7176,44 +7165,36 @@ msgid "References"
 msgstr "参考文献"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:491
-#, fuzzy
 msgid "This file"
-msgstr "这个文件"
+msgstr "当前文件"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:491
-#, fuzzy
 msgid "This case"
-msgstr "这案例子"
+msgstr "当前案例"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:492
-#, fuzzy
 msgid "This code"
-msgstr "此编码"
+msgstr "当前编码"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:492
-#, fuzzy
 msgid "This category"
-msgstr "此类"
+msgstr "当前分类"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:497
-#, fuzzy
 msgid "All references"
-msgstr "所有引用"
+msgstr "全部参考文献"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:547
-#, fuzzy
 msgid "REFERENCE"
-msgstr "参考:"
+msgstr "参考文献"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:551
-#, fuzzy
 msgid "Ref id"
-msgstr "编号"
+msgstr "文献编号"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/memo.py:551
-#, fuzzy
 msgid "Reference (APA)"
-msgstr "参考文献(APA)"
+msgstr "参考文献（APA）"
 
 #: /home/qwerty/Bureau/QualCoder/src/qualcoder/refi.py:94
 msgid "Select REFI-QDA file"

@@ -602,7 +602,7 @@ class DialogCodeText(QtWidgets.QWidget):
             self._cancel_ai_search_scope(wait_ms=0)
         except Exception as err:
             logger.debug(f"Could not cancel AI search on close: {err}")
-        if hasattr(self,'review_pad') and not self.review_pad.flush(True):
+        if hasattr(self,'review_pad') and not review.flush_side(self):
             event.ignore()
             return
         event.accept()
@@ -910,6 +910,7 @@ class DialogCodeText(QtWidgets.QWidget):
         menu.setStyleSheet(f"QMenu {{font-size:{self.app.settings['fontsize']}pt}} ")
 
         copy_name = review.copy_code_action(menu,review.code_name_for(self,code["cid"]))
+        summary = review.text_summary_action(menu,self,code['cid'],code.get('ctid'))
         action_unmark = menu.addAction(_("Unmark (U)"))
         action_code_memo = menu.addAction(_("Memo coded text (M)"))
         action_resize = menu.addAction(_("Resize"))
@@ -921,7 +922,7 @@ class DialogCodeText(QtWidgets.QWidget):
         if action is None:
             return
 
-        if action == copy_name:return
+        if action in (copy_name,summary):return
 
         # RRoute to per-ctid variants so every action affects ONLY the
         # exact segment clicked in the margin (no DialogSelectItems re-prompt on
