@@ -1,6 +1,6 @@
 # QualCoder Review
 
-**QualCoder Review 1.3.1** · [Downloads / 下载](https://github.com/Pancrasding/QualCoder-Review/releases) · [English guide](docs/README.md) · [中文使用手册](docs/README.zh-CN.md) · [Build checks](https://github.com/Pancrasding/QualCoder-Review/actions/workflows/build.yml)
+**QualCoder Review 1.4.0** · [Downloads / 下载](https://github.com/Pancrasding/QualCoder-Review/releases) · [English guide](docs/README.md) · [中文使用手册](docs/README.zh-CN.md) · [Build checks](https://github.com/Pancrasding/QualCoder-Review/actions/workflows/build.yml)
 
 An independent English and Simplified Chinese edition of [QualCoder 4.0](https://github.com/ccbogel/QualCoder/tree/4.0) for qualitative research.
 
@@ -47,11 +47,11 @@ Right-click a sticky note and choose **Show in memo summary** to highlight it al
 
 ## Codex plugin · 本地插件
 
-[Download QC Review for Codex 1.0.0](https://github.com/Pancrasding/QualCoder-Review/releases/download/v1.3.1/QC-Review-Codex-1.0.0.zip) · [Setup and permissions / 安装与权限](integrations/codex/README.md)
+[Download QC Review for Codex 1.1.0](https://github.com/Pancrasding/QualCoder-Review/releases/download/v1.4.0/QC-Review-Codex-1.1.0.zip) · [Setup and permissions / 安装与权限](integrations/codex/README.md)
 
-Search codes and excerpt memos in the open project. Sandbox keeps proposals separate. Full access allows edits through QualCoder. Results returned to Codex enter the model context.
+Search codes, excerpts and analytical memos. Read saved maps, trace claims back to interviews and check for counterexamples or gaps. Sandbox keeps proposals separate. Full access allows edits through QualCoder. Results returned to Codex enter the model context.
 
-直接在 Codex 中检索当前项目的编码和片段 Memo。沙盒将建议单独保存，完全访问可通过 QC 写回。返回的材料会进入 Codex 模型上下文。
+在 Codex 中检索编码、片段和独立分析 Memo，查看分析图，从论点追溯原文，也能从原文反查论点、核对反例和证据缺口。沙盒将建议单独保存，完全访问可通过 QC 写回。返回的材料会进入 Codex 模型上下文。
 
 ## About this edition · 关于这个版本
 

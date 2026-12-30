@@ -34,7 +34,7 @@ class TestBridge(unittest.TestCase):
         out = subprocess.check_output([sys.executable, "-I", "-B", str(SCRIPT)],
                                       input=(json.dumps(query)+"\n").encode(), timeout=10)
         tools = json.loads(out)["result"]["tools"]
-        self.assertEqual(len(tools), 12)
+        self.assertEqual(len(tools), 17)
         self.assertNotIn("codes_create_code", [t["name"] for t in tools])
         self.assertNotIn("project_memo", bridge.call("project_get_status", {}))
 

@@ -1,4 +1,4 @@
-# QualCoder Review 1.3.1 使用手册
+# QualCoder Review 1.4.0 使用手册
 
 [English](README.md) · [下载与版本说明](https://github.com/Pancrasding/QualCoder-Review/releases) · [QualCoder 原版手册](https://qualcoder.org/) · [反馈问题](https://github.com/Pancrasding/QualCoder-Review/issues)
 
@@ -138,3 +138,11 @@
 使用 ChatGPT 登录后，默认分析模型为 GPT-6.3 Astra（高推理），快速模型为 GPT-6.2 Sol。可用型号取决于账号权限。先用虚构材料测试。
 
 提交问题时请附版本、操作系统、界面语言、入口、筛选条件和可复现步骤。使用虚构材料，遮盖姓名、文件路径和密钥。
+
+## [Codex 1.1](../integrations/codex/README.md)
+
+### 独立分析 Memo 和证据追溯
+
+试着问「找到关于树荫的论点，分别列出支持和反例，附文件和原文位置。再从反例反查关联的论点。」可按状态或关键词检索，查看历史版本，也可以读已保存的分析图、节点位置、连线方向与理由。请先保存正在编辑的内容。
+
+审查会列出孤立的 Memo、缺少明确支持或没有可见原文路径的论点、已标注的反例，以及引用相同材料的待关联 Memo。按编码找到的原文只是候选材料。每个方向为每个节点返回一条最短路径，最多八步，其他路径可查分析图。完全访问可新增分析 Memo、修改当前编码员的分析 Memo、建立或调整连线。用 Codex 写作时请明确说明需要建立的关联，写回后刷新 QC。

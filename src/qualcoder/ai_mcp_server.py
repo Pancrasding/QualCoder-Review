@@ -49,6 +49,8 @@ from mcp import types
 from mcp.server.context import ServerRequestContext
 from mcp.server.lowlevel import Server
 
+import uuid
+from . import review_evidence
 from .ai_help_index import AiHelpIndex
 from .ai_memo import extract_ai_memo, merge_public_memo
 from .ai_runtime import (
@@ -143,7 +145,7 @@ class AiMcpServer:
         "cases_create_case",
         "cases_link_text_to_case",
     )
-    FULL_ACCESS_WRITE_TOOL_NAMES = (
+    FULL_ACCESS_WRITE_TOOL_NAMES = review_evidence.WRITES + (
         "codes_update_category",
         "codes_update_code",
         "codes_update_text_coding",
@@ -178,6 +180,7 @@ class AiMcpServer:
         self._external_executor: Optional[
             Callable[[Callable[[], ResultT], AiMcpExecutionContext], Awaitable[ResultT]]
         ] = None
+        self.review_session = uuid.uuid4().hex
         self._request_seq = 1
         self._preview_tokens: Dict[str, Dict[str, Any]] = {}
         self._sdk_server = Server(
@@ -215,6 +218,7 @@ class AiMcpServer:
     def reset_project_state(self) -> None:
         """Discard transient state that must not survive a project change."""
 
+        self.review_session = uuid.uuid4().hex
         self._preview_tokens.clear()
 
     @staticmethod
@@ -1665,6 +1669,7 @@ class AiMcpServer:
             ]
         }
         if self.request_source == "external_mcp":
+            payload["tools"].extend(review_evidence.SPECS.values())
             payload["tools"].insert(
                 0,
                 {
@@ -1743,7 +1748,11 @@ class AiMcpServer:
         if self._current_ai_permissions() < required_permission:
             return self._tool_permission_error(tool_name, required_permission)
 
-        if tool_name == "project_get_status":
+        if tool_name in review_evidence.SPECS:
+            if self.request_source != "external_mcp":
+                raise ValueError("Review tools require external MCP.")
+            payload = review_evidence.execute(self, tool_name, arguments)
+        elif tool_name == "project_get_status":
             payload = self._tool_project_get_status()
         elif tool_name == "codes_get_tree":
             payload = {"tool": tool_name, **self._codes_tree()}
@@ -1859,6 +1868,7 @@ class AiMcpServer:
         return {
             "tool": "project_get_status",
             "project_name": project_name,
+            "review_session": self.review_session,
             "project_memo": self._memo_public_text(project_row[1]),
             "active_coder": str(self.app.settings.get("codername", "")),
             "ai_permission_level": permission_names[permission_level],

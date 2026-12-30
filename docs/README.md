@@ -1,4 +1,4 @@
-# QualCoder Review 1.3.1 user guide
+# QualCoder Review 1.4.0 user guide
 
 [简体中文](README.zh-CN.md) · [Downloads and release notes](https://github.com/Pancrasding/QualCoder-Review/releases) · [Original QualCoder manual](https://qualcoder.org/) · [Report an issue](https://github.com/Pancrasding/QualCoder-Review/issues)
 
@@ -142,3 +142,11 @@ Use Code retrieval to check excerpts, then frequencies, coding matrices and co-o
 Keep projects, exports and drafts in approved storage. Some merge and delete operations write a database snapshot to a sibling folder named `Project.qda-review-backups`. Back up the whole project and linked media regularly. AI features are optional. Check your data permissions before sending interview content to external services.
 
 For a bug report include your version, OS, language, entry point, filters and steps to reproduce. Use invented examples and redact names, paths and access keys.
+
+## [Codex 1.1](../integrations/codex/README.md)
+
+### Analytical memos and evidence
+
+Try “Find the claim about shaded paths. Show supporting and conflicting passages with source locations, then trace the counterexample back to my claims.” Search by status or text, inspect revisions, and review saved maps with link directions and reasons. A map is read as data, including saved positions. Unsaved edits are unavailable.
+
+The audit flags isolated notes, missing explicit support, missing paths to visible excerpts, recorded counterexamples and potential links via shared references. A coding or shared reference alone proves nothing. Trace returns one shortest route per node per direction, up to eight steps. Check alternative links on the map. Full access can create an analytical memo, revise the active coder's notes and create or update a relation. Request links explicitly when drafting in Codex. Refresh QC after changes.

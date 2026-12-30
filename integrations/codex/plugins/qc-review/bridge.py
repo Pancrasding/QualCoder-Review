@@ -7,12 +7,13 @@ from http.client import HTTPConnection
 
 PORT = 47363
 DRAFTS = Path.home() / ".qualcoder" / "codex-proposals"
-READ = {"project_get_status", "codes_get_tree", "qualcoder_list_resources",
+READ = {"analysis_list", "analysis_read", "analysis_graph", "analysis_trace", "analysis_audit",
+        "project_get_status", "codes_get_tree", "qualcoder_list_resources",
         "qualcoder_read_resource", "codes_preview_delete_category", "codes_preview_delete_code"}
 CATALOG = json.loads(Path(__file__).with_name("tools.json").read_text(encoding="utf-8"))
 TOOLS = {t["name"]: t for t in CATALOG}
 WRITE = set(TOOLS) - READ
-OFFLINE = "请打开 QC Review 和项目，在项目 → 设置 → AI 集成中允许外部 MCP 访问。检查本机端口 47363。"
+OFFLINE = "请打开 QC Review 和项目，在项目 → 设置 → AI 功能中允许外部 MCP 访问。检查本机端口 47363。"
 
 
 def request(method, params):
@@ -50,7 +51,7 @@ def native(name, args):
 
 def status():
     server = request("initialize", dict(protocolVersion="2025-06-18", capabilities={},
-                     clientInfo=dict(name="QC Review for Codex", version="1.0.0")))
+                     clientInfo=dict(name="QC Review for Codex", version="1.1.0")))
     if server["serverInfo"]["name"] != "qualcoder-mcp":
         raise ValueError("本机端口未连接 QualCoder，已停止。")
     s = native("project_get_status", {})
@@ -142,6 +143,8 @@ def call(name, a):
             s.pop("project_memo", None)
         return dict(s, codex_mode={"full_access":"full_access","sandboxed":"sandbox"}.get(mode,"read_only"))
     if name in READ:
+        if name.startswith("analysis_") and not s.get("review_session"):
+            raise ValueError("分析 Memo 和追溯需要 QC Review 1.4.0 或更高版本。")
         return native(name, a)
     if name == "find_excerpt_memos":
         return excerpt_memos(s, a)
@@ -189,6 +192,9 @@ def call(name, a):
         if op not in WRITE:
             raise ValueError("Unknown change.")
         params = json.loads(a["arguments_json"])
+        if op.startswith("analysis_"):
+            if not s.get("review_session") or not isinstance(params,dict) or params.get("session") != s["review_session"]:
+                raise ValueError("请使用 QC Review 1.4.0 并重新确认当前项目。")
         spec = TOOLS[op]["inputSchema"]
         if not isinstance(params,dict) or params.keys()-spec["properties"].keys() or set(spec.get("required",[]))-params.keys():
             raise ValueError("参数不符，请先查 change_schema。")
@@ -200,7 +206,7 @@ def dispatch(method, params):
     if method == "initialize":
         version = params.get("protocolVersion")
         return dict(protocolVersion=version if version in ("2024-11-05","2025-03-26","2025-06-18","2025-11-25") else "2025-06-18",
-                    capabilities={"tools":{}}, serverInfo={"name":"qc-review","version":"1.0.0"})
+                    capabilities={"tools":{}}, serverInfo={"name":"qc-review","version":"1.1.0"})
     if method == "ping":
         return {}
     if method == "tools/list":
