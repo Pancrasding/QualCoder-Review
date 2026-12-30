@@ -5,7 +5,7 @@ on:
       mac_runner:
         description: Apple silicon build environment
         type: choice
-        default: macos-15
+        default: macos-26
         options: [macos-15, macos-26]
   push:
     branches: [main]
@@ -17,7 +17,7 @@ permissions:
   contents: read
 jobs:
   mac:
-    runs-on: ${{ inputs.mac_runner || 'macos-15' }}
+    runs-on: ${{ inputs.mac_runner || 'macos-26' }}
     timeout-minutes: 55
     env:
       PYTHONPATH: src
@@ -38,6 +38,7 @@ jobs:
           python -m pip freeze > mac-dependencies.txt
       - name: Test and bundle
         run: |
+          test "$(uname -m)" = arm64
           python -m unittest discover tests
           python -m PyInstaller -y --clean QualCoder-Review.spec > "$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
           APP=dist/QualCoder-Review.app
@@ -46,6 +47,11 @@ jobs:
           "$APP/Contents/MacOS/QualCoder-Review" --review-self-test
           tag=$(python src/qualcoder/review_version.py)
           ditto -c -k --sequesterRsrc --keepParent "$APP" "QualCoder-Review-$tag-macOS-$(uname -m).zip"
+          ditto -x -k "QualCoder-Review-$tag-macOS-arm64.zip" "$RUNNER_TEMP/extracted"
+          APP="$RUNNER_TEMP/extracted/QualCoder-Review.app"
+          codesign --verify --deep --strict "$APP"
+          lipo -verify_arch arm64 "$APP/Contents/MacOS/QualCoder-Review"
+          "$APP/Contents/MacOS/QualCoder-Review" --review-self-test
           shasum -a 256 *.zip
       - uses: actions/upload-artifact@v6
         with:

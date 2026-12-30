@@ -49,6 +49,15 @@ def verify():
     main = W.QMainWindow()
     bar = main.menuBar()
     bar.addMenu('Project')
+    from .review_save_as import install as install_save_as
+    project_menu = bar.actions()[0].menu()
+    project_ui = SimpleNamespace(menuProject=project_menu, actionClose_Project=project_menu.addAction("Close"))
+    install_save_as(project_ui, main)
+    assert project_menu.actions()[0] == project_ui.actionSaveProjectAs
+    project_ui.actionClose_Project.setEnabled(False)
+    assert not project_ui.actionSaveProjectAs.isEnabled()
+    project_ui.actionClose_Project.setEnabled(True)
+    assert project_ui.actionSaveProjectAs.isEnabled()
     main.setWindowTitle(TITLE)
     install(main, SimpleNamespace(menubar=bar, horizontalLayout=W.QHBoxLayout()))
     main.resize(1300, 720)
@@ -58,6 +67,13 @@ def verify():
     if hasattr(main, 'review_header'):
         assert main.review_header.title.isVisible()
         assert bar.actionGeometry(bar.actions()[0]).left() >= main.review_header.title.width()
+        main.setWindowTitle(TITLE + ' · 示例访谈.qda')
+        application.processEvents()
+        assert main.review_header.project.text() == '示例访谈.qda'
+        row = bar.actionGeometry(bar.actions()[0]).center().y()
+        assert abs(main.review_header.title.geometry().center().y() - row) <= 1
+        assert abs(main.review_header.project.geometry().center().y() - row) <= 1
+        assert abs(main.review_header.project.geometry().center().x() - bar.width() // 2) <= 2
         main.resize(2300, 800)
         main.setWindowTitle(TITLE + ' · ' + 'Long title ' * 15)
         application.processEvents()
@@ -83,6 +99,17 @@ def verify():
         CREATE TABLE code_text(ctid INTEGER PRIMARY KEY, cid, memo);
         INSERT INTO code_text VALUES(1, 1, '测试');
     ''')
+    for kind in ('code', 'cat'):
+        editor = review.NamePrompt(host, kind, [])
+        editor.show()
+        application.processEvents()
+        height = editor.height()
+        for _cycle in range(12):
+            for name in ('River', 'River ', 'River', ''):
+                editor.lineEdit.setText(name)
+        application.processEvents()
+        assert editor.height() == height
+        editor.reject()
     for cid in (1, -1):
         prompt = review.NamePrompt(host, 'code', [], clone=dict(cid=cid, name='Demo'))
         assert prompt.refs.isChecked() == prompt.refs.isEnabled() == (cid > 0)

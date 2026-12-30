@@ -1,6 +1,6 @@
 # QualCoder Review
 
-**QualCoder Review 1.3.0** · [Downloads / 下载](https://github.com/Pancrasding/QualCoder-Review/releases) · [English guide](docs/README.md) · [中文使用手册](docs/README.zh-CN.md) · [Build checks](https://github.com/Pancrasding/QualCoder-Review/actions/workflows/build.yml)
+**QualCoder Review 1.3.1** · [Downloads / 下载](https://github.com/Pancrasding/QualCoder-Review/releases) · [English guide](docs/README.md) · [中文使用手册](docs/README.zh-CN.md) · [Build checks](https://github.com/Pancrasding/QualCoder-Review/actions/workflows/build.yml)
 
 An independent English and Simplified Chinese edition of [QualCoder 4.0](https://github.com/ccbogel/QualCoder/tree/4.0) for qualitative research.
 
@@ -23,7 +23,13 @@ An independent English and Simplified Chinese edition of [QualCoder 4.0](https:/
 | **Write · 记录** | Double-click a code or excerpt memo to edit it. Use file notes on the right for questions to revisit. 双击下方备忘录即可编辑，右侧文件笔记可以记录追问，导出为 Word、Markdown 或纯文本。 |
 | **Organise · 归类** | Right-click a node to move it. Review pending changes before applying them. 右键调整分类和层级，核对后点“保存整理”。未提交的整理图改动会在本机保留草稿。 |
 
-### New in 1.3.0 · 整理图与 Memo 跳转
+### 1.3.1 · Save Project As / 项目另存为
+
+Use **Project → Save Project As** to continue in a checked copy. The title bar shows the active project. New code and category dialogs keep their size while you type and erase.
+
+用「项目 → 项目另存为」创建副本并切换到新项目。标题栏显示当前项目名。新建编码或分类时，反复输入和退格不会再撑高窗口。
+
+### 1.3.0 · 整理图与 Memo 跳转
 
 Right-click a sticky note and choose **Show in memo summary** to highlight it alongside the other memos for that interview. Click any parent in the details pane to focus the diagram without losing your reading position. **Exactly 0** finds codes with no text excerpts across the project.
 

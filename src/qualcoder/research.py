@@ -1699,9 +1699,17 @@ def main_menu(ui,window):
         from qualcoder.review_version import TITLE as prefix
         if title.startswith(prefix):return
         project=title.removeprefix('QualCoder').strip()
+        import sys
+        if sys.platform == 'darwin' and project:
+            if title.startswith('QualCoder '):
+                window.setWindowTitle(project)
+                window.setWindowFilePath(getattr(window.app, 'project_path', ''))
+            return
         window.setWindowTitle(prefix+(' · '+project if project else ''))
     window.windowTitleChanged.connect(title_changed)
     title_changed(window.windowTitle())
+    from .review_save_as import install as add_save_as
+    add_save_as(ui,window)
     notebook_menu(ui,window)
     for i,name in enumerate((ui_text('访谈编码树与对照…'),ui_text('Memo 汇总…'))):
         action=G.QAction(name,window)
@@ -5626,6 +5634,8 @@ class NamePrompt(W.QDialog):
         for w in [self.message,getattr(self,'notes',None)]:
             if w:
                 width=max(320,self.width()-42)
+                # QLabel.heightForWidth honours the previous minimum. Measure afresh.
+                w.setMinimumHeight(0)
                 w.setMinimumHeight(max(w.heightForWidth(width),w.fontMetrics().lineSpacing()*2)+6)
         self.layout().activate()
         self.resize(self.width(),self.layout().minimumSize().height()+8)

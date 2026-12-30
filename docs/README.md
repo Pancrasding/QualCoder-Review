@@ -1,4 +1,4 @@
-# QualCoder Review 1.3.0 user guide
+# QualCoder Review 1.3.1 user guide
 
 [简体中文](README.zh-CN.md) · [Downloads and release notes](https://github.com/Pancrasding/QualCoder-Review/releases) · [Original QualCoder manual](https://qualcoder.org/) · [Report an issue](https://github.com/Pancrasding/QualCoder-Review/issues)
 
@@ -7,9 +7,10 @@ This guide supplements the QualCoder 4.0 manual. It follows an interview project
 ## 1. Set up the application
 
 - **Windows x64** — Extract the entire ZIP and open QualCoder-Review.exe. Keep the _internal folder beside it. Drag the title or unused menu space to move the window. Double-click the title to maximise or restore. Set the environment variable `QUALCODER_NATIVE_FRAME=1` before launching if you need the standard Windows frame.
-- **macOS** — Choose the archive matching your processor. An arm64 build is for Apple silicon. Extract it, move the .app to Applications and use the system menu bar at the top of the screen. See the release notes for signing and test coverage.
+- **macOS** — Download the arm64 archive for Apple silicon. Extract it, move the .app to Applications and use the system menu bar at the top of the screen. See the release notes for signing and test coverage.
 - **Language** — A fresh installation starts in English. Choose **Project → Settings → Language**, select English or 简体中文 and restart. Version 1.1 keeps settings from Review 17 and 18. Some untranslated upstream prompts appear in English. Changing language leaves your research material intact.
-- **Projects** — Create a project from Project or open an existing .qda folder. To make a named copy, apply pending edits, close the project and copy the entire folder. Keep the .qda suffix and back up any externally linked media separately. Open the copy to check file and code counts and inspect a few excerpts.
+- **Projects** — Use Project to create a project or open an existing .qda folder. Windows shows the project name in the title bar. Hover over a shortened title for its full name. Mac uses the native window title.
+- **Save Project As** — Apply pending diagram edits first. Choose **Project → Save Project As** (Ctrl+Shift+S on Windows or ⌘⇧S on Mac). Enter the new name and choose a parent folder. The app checks the copy and opens it, keeping the original. If the destination already exists, close it before confirming replacement. The previous destination is renamed with a `-before-<timestamp>` suffix. External media remain linked to their original locations. Back them up separately.
 
 ## 2. Try a small interview project
 

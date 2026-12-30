@@ -84,7 +84,13 @@ class WindowHeader(C.QObject):
         window.setWindowFlag(Qt.WindowType.FramelessWindowHint)
         bar.setNativeMenuBar(False)
         self.title = W.QLabel(bar)
-        self.title.setMargin(5)
+        from .review_version import VERSION
+        self.title.setText('QC Review ' + VERSION)
+        self.title.setContentsMargins(8, 0, 12, 0)
+        self.project = W.QLabel(bar)
+        self.project.setTextFormat(Qt.TextFormat.PlainText)
+        self.project.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.project.installEventFilter(self)
         self.title.setAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
         bar.setCornerWidget(self.title, Qt.Corner.TopLeftCorner)
         controls = W.QWidget(bar)
@@ -120,7 +126,20 @@ class WindowHeader(C.QObject):
         window.installEventFilter(self)
         self.title.installEventFilter(self)
         bar.installEventFilter(self)
+        self.align_menu()
         self.sync()
+
+    def align_menu(self):
+        # Qt anchors menu items to the top, even when the caption buttons
+        # make the bar taller. Fill the row using the current font metrics.
+        pad = max(3, (self.max_button.height() - self.bar.fontMetrics().height() + 1) // 2)
+        if getattr(self, '_menu_pad', None) == pad:
+            return
+        self._menu_pad = pad
+        self.bar.setStyleSheet(
+            'QMenuBar::item { padding: %dpx 8px; border: none; background: transparent; }'
+            'QMenuBar::item:selected, QMenuBar::item:pressed {'
+            ' background: palette(highlight); color: palette(highlighted-text); }' % pad)
 
     def toggle(self):
         if self.win.isMaximized():
@@ -130,13 +149,19 @@ class WindowHeader(C.QObject):
 
     def update_title(self):
         text = self.win.windowTitle()
-        # QMenuBar caches the width of its left corner during resize. A stable
-        # width keeps long project titles out of the click area of the first menu.
-        width = 290
-        self.title.setFixedWidth(width)
-        self.title.setTextFormat(Qt.TextFormat.PlainText)
-        self.title.setText(self.title.fontMetrics().elidedText(text, Qt.TextElideMode.ElideRight, max(0, width - 12)))
         self.title.setToolTip(text)
+        name = text.partition(' · ')[2]
+        # Centre on the whole window, moving only when a menu would overlap.
+        edge = max([self.title.width()] + [self.bar.actionGeometry(a).right()
+                                          for a in self.bar.actions() if a.isVisible()]) + 12
+        right = self.bar.width() - self.controls.sizeHint().width() - 12
+        metrics = self.project.fontMetrics()
+        width = max(0, min(right - edge, metrics.horizontalAdvance(name) + 12))
+        x = max(edge, min((self.bar.width() - width) // 2, right - width))
+        self.project.setGeometry(x, 0, width, self.bar.height())
+        self.project.setText(metrics.elidedText(name, Qt.TextElideMode.ElideMiddle, max(0, width - 6)))
+        self.project.setToolTip(name)
+        self.project.setVisible(bool(name) and width >= 32)
 
     def sync(self):
         self.update_title()
@@ -157,6 +182,10 @@ class WindowHeader(C.QObject):
         if obj is self.win:
             if kind in (Event.Resize, Event.Show, Event.WindowStateChange):
                 self.sync()
+        elif obj is self.bar and kind in (Event.Resize, Event.Show, Event.FontChange, Event.ActionChanged):
+            if kind in (Event.FontChange, Event.Show):
+                self.align_menu()
+            self.update_title()
         elif kind in (Event.MouseButtonPress, Event.MouseButtonDblClick) and event.button() == Qt.MouseButton.LeftButton:
             handle = self.win.windowHandle()
             if not handle:
