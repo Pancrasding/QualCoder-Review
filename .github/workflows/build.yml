@@ -50,7 +50,7 @@ jobs:
           ditto -x -k "QualCoder-Review-$tag-macOS-arm64.zip" "$RUNNER_TEMP/extracted"
           APP="$RUNNER_TEMP/extracted/QualCoder-Review.app"
           codesign --verify --deep --strict "$APP"
-          lipo -verify_arch arm64 "$APP/Contents/MacOS/QualCoder-Review"
+          test "$(lipo "$APP/Contents/MacOS/QualCoder-Review" -archs)" = arm64
           "$APP/Contents/MacOS/QualCoder-Review" --review-self-test
           shasum -a 256 *.zip
       - uses: actions/upload-artifact@v6
