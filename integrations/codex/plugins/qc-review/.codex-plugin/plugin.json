@@ -1,0 +1,12 @@
+{
+  "name": "qc-review",
+  "version": "1.0.0",
+  "description": "连接本地 QualCoder Review，查找原文、编码与 Memo，先起草再写回。",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "QC Review",
+    "shortDescription": "检索访谈、编码和 Memo，起草或写回定性分析",
+    "brandColor": "#12645B"
+  }
+}

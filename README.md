@@ -45,6 +45,14 @@ Right-click a sticky note and choose **Show in memo summary** to highlight it al
 
 [中文分析图](docs/images/code-text-map-zh.png) · [Memo 汇总示例](docs/images/code-text-memos-zh.png) · [Worked example / 双语练习](docs/memo-example.md)
 
+## Codex plugin · 本地插件
+
+[Download QC Review for Codex 1.0.0](https://github.com/Pancrasding/QualCoder-Review/releases/download/v1.3.1/QC-Review-Codex-1.0.0.zip) · [Setup and permissions / 安装与权限](integrations/codex/README.md)
+
+Search codes and excerpt memos in the open project. Sandbox keeps proposals separate. Full access allows edits through QualCoder. Results returned to Codex enter the model context.
+
+直接在 Codex 中检索当前项目的编码和片段 Memo。沙盒将建议单独保存，完全访问可通过 QC 写回。返回的材料会进入 Codex 模型上下文。
+
 ## About this edition · 关于这个版本
 
 I’m a PhD student in human geography and urban planning. I used **vibe coding** to adapt QualCoder to the way I analyse Chinese-language interviews. I wanted to read transcripts, compare participants and organise codes without losing my place.

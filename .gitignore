@@ -29,3 +29,15 @@
 *.sqlite*
 *.ini
 __pycache__/
+!/integrations/
+!/integrations/codex/
+!/integrations/codex/**/
+!/integrations/codex/*.py
+!/integrations/codex/README.md
+!/integrations/codex/.agents/plugins/marketplace.json
+!/integrations/codex/plugins/qc-review/.codex-plugin/plugin.json
+!/integrations/codex/plugins/qc-review/skills/qc-review/SKILL.md
+!/integrations/codex/plugins/qc-review/bridge.py
+!/integrations/codex/plugins/qc-review/tools.json
+!/integrations/codex/tests/test_bridge.py
+/integrations/codex/**/.mcp.json
