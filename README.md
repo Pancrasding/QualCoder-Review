@@ -1,6 +1,6 @@
 # QualCoder Review
 
-**QualCoder Review 1.4.0** · [Downloads / 下载](https://github.com/Pancrasding/QualCoder-Review/releases) · [English guide](docs/README.md) · [中文使用手册](docs/README.zh-CN.md) · [Build checks](https://github.com/Pancrasding/QualCoder-Review/actions/workflows/build.yml)
+**QualCoder Review 1.4.3** · [Downloads / 下载](https://github.com/Pancrasding/QualCoder-Review/releases) · [English guide](docs/README.md) · [中文使用手册](docs/README.zh-CN.md) · [Build checks](https://github.com/Pancrasding/QualCoder-Review/actions/workflows/build.yml)
 
 An independent English and Simplified Chinese edition of [QualCoder 4.0](https://github.com/ccbogel/QualCoder/tree/4.0) for qualitative research.
 
@@ -45,9 +45,15 @@ Right-click a sticky note and choose **Show in memo summary** to highlight it al
 
 [中文分析图](docs/images/code-text-map-zh.png) · [Memo 汇总示例](docs/images/code-text-memos-zh.png) · [Worked example / 双语练习](docs/memo-example.md)
 
+### 1.4.3 · Review suggested links / 复核沙盒建议
+
+With a matching local proposal batch, open **Memo summary → Memo map → AI sandbox**. Filter by interview or theme, then select a memo to trace its code and passage. The sandbox controls are currently in Chinese. [Batch format and transfer](docs/sandbox.md)
+
+有本机建议批次时，从「Memo 汇总 → 分析图 → AI 沙盒」进入。先按访谈或主题看总览，再点一条追问核对编码与原文。项目关系与建议分开展示，逐条确认后才写入。整理图使用 `[2]` 表示该编码对应两段文本。[批次格式与换机](docs/sandbox.md)
+
 ## Codex plugin · 本地插件
 
-[Download QC Review for Codex 1.1.0](https://github.com/Pancrasding/QualCoder-Review/releases/download/v1.4.0/QC-Review-Codex-1.1.0.zip) · [Setup and permissions / 安装与权限](integrations/codex/README.md)
+[Download QC Review for Codex 1.1.0](https://github.com/Pancrasding/QualCoder-Review/releases/download/v1.4.3/QC-Review-Codex-1.1.0.zip) · [Setup and permissions / 安装与权限](integrations/codex/README.md)
 
 Search codes, excerpts and analytical memos. Read saved maps, trace claims back to interviews and check for counterexamples or gaps. Sandbox keeps proposals separate. Full access allows edits through QualCoder. Results returned to Codex enter the model context.
 

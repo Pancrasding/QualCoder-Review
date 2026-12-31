@@ -141,7 +141,21 @@ class MemoMap(W.QDialog):
         self.setWindowTitle(tr('Memo 分析图','Memo map'))
         self.setWindowFlag(C.Qt.WindowType.WindowMaximizeButtonHint)
         self.resize(1180,730)
-        v = W.QVBoxLayout(self)
+        from .review_sandbox import Sandbox, batches
+        packs = list(batches(getattr(panel.p.app,'project_name','')))
+        if packs:
+            self.resize(1360,800)
+            tabs = W.QTabWidget()
+            W.QVBoxLayout(self).addWidget(tabs)
+            manual = W.QWidget()
+            tabs.addTab(manual,tr('项目关系','Project links'))
+            self.sandbox = Sandbox(panel,packs,key[1] if key[0]=='excerpt' else None)
+            self.sandbox.changed = lambda:self.render_nodes(self.positions())
+            tabs.addTab(self.sandbox,tr('AI 沙盒','AI sandbox'))
+            tabs.currentChanged.connect(lambda index: R.safe(self,self.sandbox.refresh) if index==1 else None)
+            v = W.QVBoxLayout(manual)
+        else:
+            v = W.QVBoxLayout(self)
         row = R.box(v)
         self.title = R.label('')
         row.addWidget(self.title,1)

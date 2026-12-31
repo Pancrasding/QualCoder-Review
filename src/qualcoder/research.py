@@ -2558,7 +2558,7 @@ def badged(item,text):
         counts=graph.review_counts if getattr(graph,'review_scope',None) else getattr(graph,'review_project_counts',{})
         count=counts.get(cid,getattr(item,'review_direct',0)) if graph is None else counts.get(cid,0)
         first,sep,rest=text.partition('\n')
-        text=first+memos_ui.tr(f' [{count} 段]',f' [{count}]')+sep+rest
+        text=first+f' [{count}]'+sep+rest
     return getattr(item,'review_symbol','')+prefix_sources(getattr(item,'review_sources',()))+text
 
 def single_file(scope):

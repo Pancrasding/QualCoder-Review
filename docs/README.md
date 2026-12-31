@@ -1,4 +1,4 @@
-# QualCoder Review 1.4.0 user guide
+# QualCoder Review 1.4.3 user guide
 
 [简体中文](README.zh-CN.md) · [Downloads and release notes](https://github.com/Pancrasding/QualCoder-Review/releases) · [Original QualCoder manual](https://qualcoder.org/) · [Report an issue](https://github.com/Pancrasding/QualCoder-Review/issues)
 
@@ -150,3 +150,12 @@ For a bug report include your version, OS, language, entry point, filters and st
 Try “Find the claim about shaded paths. Show supporting and conflicting passages with source locations, then trace the counterexample back to my claims.” Search by status or text, inspect revisions, and review saved maps with link directions and reasons. A map is read as data, including saved positions. Unsaved edits are unavailable.
 
 The audit flags isolated notes, missing explicit support, missing paths to visible excerpts, recorded counterexamples and potential links via shared references. A coding or shared reference alone proves nothing. Trace returns one shortest route per node per direction, up to eight steps. Check alternative links on the map. Full access can create an analytical memo, revise the active coder's notes and create or update a relation. Request links explicitly when drafting in Codex. Refresh QC after changes.
+
+### Review follow-up questions (1.4.3)
+
+1. Select a memo in **Coding → Memo summary** and open **Memo map**. A matching [local batch](sandbox.md) adds **Project links** and **AI sandbox** tabs. Opening a map does not call a model or generate proposals.
+2. Use 关联总览 (overview) to filter one batch by interview, theme or response type. Enable 跨访谈对照 for comparisons between interviews. A shared excerpt can lead to different interpretations.
+3. Select a question, then a linked card. Inspect the code, memo and 原文上下文 (source context). Two people may take the same riverside detour for different reasons.
+4. 复制建议 copies text. 手动采纳此线 lets you revise the relation and reason. Confirming writes one attributed link. Existing links, duplicate spans and stale evidence are protected. These review controls are currently in Chinese.
+
+Code labels use `[2]` for two text excerpts in scope. Save pending changes and close the project before copying the entire `.qda` directory. Transfer local batches separately.
